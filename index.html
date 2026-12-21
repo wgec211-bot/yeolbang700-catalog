@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700;800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" type="image/png" href="logo_globe.png">
 <link rel="apple-touch-icon" href="logo_globe.png">
@@ -89,9 +89,9 @@ p{margin:0}
 /* ---------- 머리말 (도록의 판권 머리) ---------- */
 .mast{max-width:1080px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 18px 0;}
 .mast-row{display:flex; align-items:center; gap:10px;}
-/* 상단 로고 — 앤티크 골드 지구본(투명 PNG). 네모 금박 배지 대신 퍼플 위에 은은한 원형 글로우 */
-.seal{display:inline-grid; place-items:center; flex:0 0 auto; width:48px; height:48px; border-radius:50%; background:radial-gradient(circle at 50% 48%, rgba(243,217,164,.20) 0%, rgba(243,217,164,.07) 44%, rgba(243,217,164,0) 70%);}
-.seal img{display:block; width:48px; height:48px; object-fit:contain; filter:drop-shadow(0 3px 8px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(232,184,109,.28));}
+/* 상단 로고 — 비둘기+앤티크 골드 지구본(투명 PNG). 네모 금박 배지 대신 퍼플 위에 은은한 원형 글로우 */
+.seal{display:inline-grid; place-items:center; flex:0 0 auto; width:60px; height:60px; border-radius:50%; background:radial-gradient(circle at 50% 48%, rgba(243,217,164,.20) 0%, rgba(243,217,164,.07) 44%, rgba(243,217,164,0) 70%);}
+.seal img{display:block; width:60px; height:60px; object-fit:contain; filter:drop-shadow(0 3px 8px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(232,184,109,.28));}
 .eyebrow{font-size:12.5px; letter-spacing:.02em; color:var(--ink-2); font-weight:500;}
 .mast h1{
   margin:14px 0 0;
@@ -388,7 +388,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
 
   <header class="mast">
     <div class="mast-row">
-      <span class="seal" aria-hidden="true"><img src="logo_globe.png" alt="" width="48" height="48"></span>
+      <span class="seal" aria-hidden="true"><img src="logo_globe.png" alt="" width="60" height="60"></span>
       <span class="eyebrow">출판사 전자책 도서 카탈로그</span>
     </div>
     <h1>한결사 <em>·</em> 날개미디어</h1>
