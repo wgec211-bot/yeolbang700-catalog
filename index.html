@@ -228,9 +228,7 @@ p{margin:0}
   display:inline-flex; align-items:center; gap:5px; cursor:pointer;
   transition:background .12s, color .12s, border-color .12s, transform .1s;
 }
-.chip .n{font-family:inherit; font-weight:700; font-size:13.5px; color:var(--ink-2); letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
 .chip[aria-pressed="true"]{background:#FFFFFF; color:#2B213E; border-color:#FFFFFF;}
-.chip[aria-pressed="true"] .n{color:#2B213E; opacity:.68;}
 .chip:active{transform:scale(.97);}
 .controls-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:5px;}
 .countline{font-size:13.5px; color:var(--ink-2); white-space:nowrap;}
@@ -435,7 +433,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
       </div>
       <p class="author-intro">그는 20세에 길을 걷던 중 성령을 체험했고 전국과 세계를 다니며 집회를 인도하고 있다. 29세에 첫 책 『성령님과 교제법』을 출간한 뒤 『김열방의 두뇌개발비법』 등 1,000권이 넘는 책을 출간했다. 베스트셀러 작가이자 강연가다.</p>
       <dl class="author-meta">
-        <div><dt>전화</dt><dd><a href="tel:+821020358865">010.2035.8865</a></dd></div>
+        <div><dt>전화</dt><dd><a href="tel:+8224167869">02-416-7869</a></dd></div>
         <div><dt>메일</dt><dd><a class="js-author-mail" href="mailto:wgec21@daum.net">wgec21@daum.net</a></dd></div>
         <div><dt>홈페이지</dt><dd><a href="https://www.yeolbang700.com">www.yeolbang700.com</a></dd></div>
       </dl>
@@ -466,13 +464,13 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
         </button>
       </div>
       <div class="chips" id="chips" role="group" aria-label="분류 고르기">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">전체 <span class="n">1,067</span></button>
-        <button type="button" class="chip" data-filter="pub:한결사" aria-pressed="false">한결사 <span class="n">417</span></button>
-        <button type="button" class="chip" data-filter="pub:날개미디어" aria-pressed="false">날개미디어 <span class="n">167</span></button>
-        <button type="button" class="chip" data-filter="tag:기독교" aria-pressed="false">기독교 <span class="n">574</span></button>
-        <button type="button" class="chip" data-filter="cat:자기계발" aria-pressed="false">자기계발 <span class="n">8</span></button>
-        <button type="button" class="chip" data-filter="fmt:EPUB" aria-pressed="false">EPUB <span class="n">505</span></button>
-        <button type="button" class="chip" data-filter="fmt:PDF" aria-pressed="false">PDF <span class="n">79</span></button>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-filter="pub:한결사" aria-pressed="false">한결사</button>
+        <button type="button" class="chip" data-filter="pub:날개미디어" aria-pressed="false">날개미디어</button>
+        <button type="button" class="chip" data-filter="tag:기독교" aria-pressed="false">기독교</button>
+        <button type="button" class="chip" data-filter="cat:자기계발" aria-pressed="false">자기계발</button>
+        <button type="button" class="chip" data-filter="fmt:EPUB" aria-pressed="false">EPUB</button>
+        <button type="button" class="chip" data-filter="fmt:PDF" aria-pressed="false">PDF</button>
       </div>
       <div class="controls-row">
         <p class="countline" id="countline" aria-live="polite"><b>1,067</b>권</p>
@@ -498,8 +496,8 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
     <footer class="colophon">
       <i aria-hidden="true"></i>
       한결사 · 날개미디어 전자책 도서 — 김열방 1,067권 · 김사라 43권 · 합계 1,110권 (2026년 12월 21일 『김열방 저서 1067권 전자책 구입안내』 기준). 실제 표지 1,037종은 출판사 최종본 표지, ISBN은 국립중앙도서관 신청 접수분 100종 중 이 목록에서 확인된 100종만 표기했습니다.
-      <br>구입문의 · 박미혜 사무장 <b>010.5445.3679</b> (전화·문자) &nbsp;|&nbsp; 입금계좌 · 카카오뱅크 <b>3333-14-9030927</b> (한결사)
-      <br>한결사 · wgec21@daum.net · 010-2035-8865 &nbsp;|&nbsp; 날개미디어 · wgec@naver.com · 010-2961-8865
+      <br>책주문 · 박미혜 사무장 <b>010-5445-3679</b> (전화·문자) &nbsp;|&nbsp; 입금계좌 · 카카오뱅크 <b>3333-14-9030927</b> (한결사)
+      <br>대표전화 <a href="tel:+8224167869">02-416-7869</a> &nbsp;|&nbsp; 한결사 wgec21@daum.net &nbsp;|&nbsp; 날개미디어 wgec@naver.com
     </footer>
   </main>
 </div>
@@ -534,10 +532,10 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
     <p class="desc" id="shDesc"></p>
 
     <div class="buy">
-      <h3>구입 문의 · 입금 계좌</h3>
+      <h3>책주문 · 입금 계좌</h3>
       <p class="note" id="shBuyNote">입금 확인 후 EPUB 즉시 발송</p>
       <div class="btns">
-        <a class="btn-main" href="tel:+821054453679">전화 구입문의 · 010-5445-3679</a>
+        <a class="btn-main" href="tel:+821054453679">전화 책주문 · 010-5445-3679</a>
       </div>
       <div class="acct">
         <div class="acct-main">
@@ -547,12 +545,12 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
         </div>
         <button type="button" class="copybtn" id="copyAcct" data-copy="3333-14-9030927">계좌 복사</button>
       </div>
-      <p class="contact">구입문의 · 박미혜 사무장 <b>010.5445.3679</b> (전화·문자)</p>
+      <p class="contact">책주문 · 박미혜 사무장 <b>010-5445-3679</b> (전화·문자)</p>
       <div class="mailrow">
         <a class="mailbtn js-mailto" data-pub="한결사" href="mailto:wgec21@daum.net">이메일 문의 · 한결사 wgec21@daum.net</a>
         <a class="mailbtn js-mailto" data-pub="날개미디어" href="mailto:wgec@naver.com">이메일 문의 · 날개미디어 wgec@naver.com</a>
       </div>
-      <p class="contact">한결사 · wgec21@daum.net · 010-2035-8865<br>날개미디어 · wgec@naver.com · 010-2961-8865</p>
+      <p class="contact">대표전화 <a href="tel:+8224167869">02-416-7869</a><br>한결사 wgec21@daum.net · 날개미디어 wgec@naver.com</p>
     </div>
 
     <div class="stores">
@@ -811,19 +809,6 @@ window.__onCatalogSheet = function(b){
     mWhoEl.textContent = state.grp === "k" ? "김열방 저서" : state.grp === "s" ? "김사라 저서" : "김열방 · 김사라 전체";
   }
 
-  function updateChipCounts(){
-    Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function(c){
-      var f = c.dataset.filter;
-      var n = 0;
-      for(var i=0; i<BOOKS.length; i++){
-        var b = BOOKS[i];
-        if(inGrp(b, state.grp) && matchFilter(b, f)) n++;
-      }
-      var span = c.querySelector(".n");
-      if(span) span.textContent = n.toLocaleString("ko-KR");
-    });
-  }
-
   function render(){
     var list = queryList();
     var slice = list.slice(0, state.shown);
@@ -857,7 +842,6 @@ window.__onCatalogSheet = function(b){
       t.setAttribute("aria-pressed", t.dataset.grp === g ? "true" : "false");
     });
     updateHero();
-    updateChipCounts();
     render();
   }
 
@@ -1069,7 +1053,6 @@ window.__onCatalogSheet = function(b){
 
   /* 첫 상태: 김열방 1,067권 */
   updateHero();
-  updateChipCounts();
   render();
 })();
 </script>
