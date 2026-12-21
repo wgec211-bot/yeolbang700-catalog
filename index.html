@@ -221,11 +221,11 @@ p{margin:0}
 .search input:focus{border-color:var(--gold); box-shadow:0 0 0 3px var(--focus);}
 .search input::-webkit-search-cancel-button{display:none;}
 .clear{position:absolute; right:2px; width:44px; height:44px; border:0; background:none; color:#52525B; display:grid; place-items:center; cursor:pointer; border-radius:50%;}
-.chips{display:flex; gap:7px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+.chips{display:flex; gap:5px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
 .chips::-webkit-scrollbar{display:none}
 .chip{
-  flex:0 0 auto; min-height:44px; padding:0 14px; border-radius:22px; border:1px solid rgba(24,24,27,.12);
-  background:#F4F4F6; color:#18181B; font-size:14px; font-weight:600;
+  flex:0 0 auto; min-height:44px; padding:0 10px; border-radius:22px; border:1px solid rgba(24,24,27,.12);
+  background:#F4F4F6; color:#18181B; font-size:13.5px; font-weight:600; white-space:nowrap;
   display:inline-flex; align-items:center; gap:5px; cursor:pointer;
   transition:background .12s, color .12s, border-color .12s, transform .1s;
 }
@@ -476,14 +476,12 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
         </button>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="분류 고르기">
+      <div class="chips" id="chips" role="group" aria-label="저자·출판사 고르기">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-filter="kim" aria-pressed="false">김열방</button>
+        <button type="button" class="chip" data-filter="sara" aria-pressed="false">김사라</button>
         <button type="button" class="chip" data-filter="pub:한결사" aria-pressed="false">한결사</button>
         <button type="button" class="chip" data-filter="pub:날개미디어" aria-pressed="false">날개미디어</button>
-        <button type="button" class="chip" data-filter="tag:기독교" aria-pressed="false">기독교</button>
-        <button type="button" class="chip" data-filter="cat:자기계발" aria-pressed="false">자기계발</button>
-        <button type="button" class="chip" data-filter="fmt:EPUB" aria-pressed="false">EPUB</button>
-        <button type="button" class="chip" data-filter="fmt:PDF" aria-pressed="false">PDF</button>
       </div>
       <div class="controls-row">
         <p class="countline" id="countline" aria-live="polite"><b>1,067</b>권</p>
@@ -560,7 +558,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
       </div>
       <p class="contact">책주문 · 박미혜 사무장 <b>010-5445-3679</b> (전화·문자)</p>
       <div class="mailrow">
-        <a class="mailbtn js-mailto" data-pub="한결사" href="mailto:wgec21@daum.net">이메일 문의 · 한결사 wgec21@daum.net</a>
+        <a class="mailbtn js-mailto" data-pub="한결사" href="mailto:wgec21@daum.net">이메일 문의 · wgec21@daum.net</a>
       </div>
       <p class="contact">대표전화 <a href="tel:+8224167869">02-416-7869</a><br>한결사 · 날개미디어 wgec21@daum.net</p>
     </div>
@@ -817,13 +815,9 @@ window.__onCatalogSheet = function(b){
     return g === "all" ? true : b.grp === g;
   }
   function matchFilter(b, f){
-    if(f === "all") return true;
-    var i = f.indexOf(":");
-    var kind = f.slice(0, i), val = f.slice(i + 1);
-    if(kind === "pub") return b.pub === val;
-    if(kind === "tag") return b.tg === val;
-    if(kind === "cat") return b.ct === val;
-    if(kind === "fmt"){ return val === "EPUB" ? b.fmt === "EPUB" : (b.fmt === "PDF" || b.fmt === "PDFS"); }
+    /* 출판사 칩만 목록을 추가로 거른다. 전체·김열방·김사라 칩은 상단 탭(grp)과 연동한다. */
+    if(f === "pub:한결사") return b.pub === "한결사";
+    if(f === "pub:날개미디어") return b.pub === "날개미디어";
     return true;
   }
   function queryList(){
@@ -875,7 +869,7 @@ window.__onCatalogSheet = function(b){
       moreBtn.textContent = "다음 " + Math.min(PAGE, remain) + "권 보기 · 남은 " + remain.toLocaleString("ko-KR") + "권";
     }
     var searching = state.q.trim() !== "";
-    var filtered = searching || state.filter !== "all";
+    var filtered = searching || state.filter.indexOf("pub:") === 0;
     var base = META.grpCount[state.grp];
     if(!filtered){
       countEl.innerHTML = "<b>" + list.length.toLocaleString("ko-KR") + "</b>권";
@@ -884,18 +878,29 @@ window.__onCatalogSheet = function(b){
     }
   }
 
+  function syncChips(){
+    Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function(c){
+      c.setAttribute("aria-pressed", c.dataset.filter === state.filter ? "true" : "false");
+    });
+  }
+  function syncTabs(){
+    Array.prototype.forEach.call(gtabsEl.querySelectorAll(".gtab"), function(t){
+      t.setAttribute("aria-pressed", t.dataset.grp === state.grp ? "true" : "false");
+    });
+  }
   function setGrp(g, opts){
     state.grp = g;
     state.shown = PAGE;
-    if(!opts || !opts.keepFilter){
+    if(opts && opts.resetFilter){
       state.filter = "all";
-      Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function(c){
-        c.setAttribute("aria-pressed", c.dataset.filter === "all" ? "true" : "false");
-      });
+    } else if(state.filter === "kim" && g !== "k"){
+      state.filter = "all";
+    } else if(state.filter === "sara" && g !== "s"){
+      state.filter = "all";
     }
-    Array.prototype.forEach.call(gtabsEl.querySelectorAll(".gtab"), function(t){
-      t.setAttribute("aria-pressed", t.dataset.grp === g ? "true" : "false");
-    });
+    /* 출판사 칩(한결사·날개미디어)은 상단 탭을 바꿔도 유지된다 */
+    syncTabs();
+    syncChips();
     updateHero();
     render();
   }
@@ -915,11 +920,17 @@ window.__onCatalogSheet = function(b){
   chipsEl.addEventListener("click", function(e){
     var btn = e.target.closest(".chip");
     if(!btn) return;
-    state.filter = btn.dataset.filter; state.shown = PAGE;
-    Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function(c){
-      c.setAttribute("aria-pressed", c === btn ? "true" : "false");
-    });
-    render();
+    var f = btn.dataset.filter;
+    state.shown = PAGE;
+    if(f === "kim"){
+      /* 김열방 칩 = 김열방 저서 탭(1,067권) — 상단 탭 활성 상태도 함께 연동 */
+      state.filter = "kim"; setGrp("k");
+    } else if(f === "sara"){
+      /* 김사라 칩 = 김사라 저서 탭(43권) */
+      state.filter = "sara"; setGrp("s");
+    } else {
+      state.filter = f; syncChips(); render();
+    }
   });
   gtabsEl.addEventListener("click", function(e){
     var btn = e.target.closest(".gtab");
@@ -928,7 +939,7 @@ window.__onCatalogSheet = function(b){
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-grp-jump]"), function(btn){
     btn.addEventListener("click", function(){
-      setGrp(btn.dataset.grpJump);
+      setGrp(btn.dataset.grpJump, {resetFilter:true});
       var controls = document.getElementById("controls");
       try{ controls.scrollIntoView({behavior:"smooth", block:"start"}); }catch(err){ controls.scrollIntoView(); }
     });
@@ -947,9 +958,7 @@ window.__onCatalogSheet = function(b){
   });
   document.getElementById("emptyReset").addEventListener("click", function(){
     qEl.value = ""; clearEl.hidden = true; state.q = ""; state.filter = "all"; state.shown = PAGE;
-    Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function(c){
-      c.setAttribute("aria-pressed", c.dataset.filter === "all" ? "true" : "false");
-    });
+    syncChips();
     render();
   });
 
