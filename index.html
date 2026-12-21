@@ -5,8 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>김열방 저서 주문하기</title>
+<meta name="description" content="한결사 · 날개미디어가 펴낸 김열방 1,067권 · 김사라 43권 · 합계 1,110권의 전자책 도서 목록. 표지 1,067종, 통합본 8권, 종이책 62종, 10% 할인가를 확인하고 이메일 wgec21@daum.net 또는 문자로 주문할 수 있습니다.">
 <meta property="og:title" content="김열방 저서 주문하기">
+<meta property="og:description" content="한결사 · 날개미디어가 펴낸 김열방 1,067권 · 김사라 43권 · 합계 1,110권의 전자책 도서 목록. 표지 1,067종, 통합본 8권, 종이책 62종, 10% 할인가를 확인하고 이메일 wgec21@daum.net 또는 문자로 주문할 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.yeolbang700.com/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="김열방 저서 주문하기">
+<meta name="twitter:description" content="한결사 · 날개미디어가 펴낸 김열방 1,067권 · 김사라 43권 · 합계 1,110권의 전자책 도서 목록. 표지 1,067종, 통합본 8권, 종이책 62종, 10% 할인가를 확인하고 이메일 wgec21@daum.net 또는 문자로 주문할 수 있습니다.">
+<link rel="alternate" hreflang="ko" href="https://www.yeolbang700.com/">
+<link rel="alternate" hreflang="en" href="https://www.yeolbang700.com/en/">
+<link rel="alternate" hreflang="ja" href="https://www.yeolbang700.com/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.yeolbang700.com/zh/">
+<link rel="alternate" hreflang="ru" href="https://www.yeolbang700.com/ru/">
+<link rel="alternate" hreflang="he" href="https://www.yeolbang700.com/he/">
+<link rel="alternate" hreflang="es" href="https://www.yeolbang700.com/es/">
+<link rel="alternate" hreflang="pt" href="https://www.yeolbang700.com/pt/">
+<link rel="alternate" hreflang="fr" href="https://www.yeolbang700.com/fr/">
+<link rel="alternate" hreflang="de" href="https://www.yeolbang700.com/de/">
+<link rel="alternate" hreflang="vi" href="https://www.yeolbang700.com/vi/">
+<link rel="alternate" hreflang="id" href="https://www.yeolbang700.com/id/">
+<link rel="alternate" hreflang="th" href="https://www.yeolbang700.com/th/">
+<link rel="alternate" hreflang="x-default" href="https://www.yeolbang700.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -386,6 +407,63 @@ main{max-width:1080px; margin:0 auto;}
 .colophon, .more, .store-note, .buy .note{font-variant-numeric:tabular-nums;}
 .breakdown b, .author-meta dd, .facts dd, .buy .contact, .buy .contact b, .bookid, .colophon, .more{letter-spacing:-.02em;}
 a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
+
+/* ---------- 언어 선택기 (🌐 현재 언어 ▾) ---------- */
+.mast-row{flex-wrap:wrap; row-gap:4px;}
+.langpick{position:relative; margin-inline-start:auto; flex:0 0 auto; align-self:center;}
+.langpick-btn{display:inline-flex; align-items:center; gap:4px; min-height:40px; padding:0 10px 0 8px; border-radius:999px; border:1px solid rgba(24,24,27,.14); background:#FFFFFF; color:#18181B; font-size:12.5px; font-weight:700; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.05);}
+.langpick-btn:active{transform:scale(.97);}
+.langpick-btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.langpick-btn .lp-globe{font-size:13px; line-height:1;}
+.langpick-btn .lp-cur{font-size:12.5px;}
+.langpick-btn .lp-caret{width:12px; height:12px; color:#52525B; margin-inline-start:1px;}
+.langpick-menu{position:absolute; inset-inline-end:0; top:calc(100% + 6px); z-index:80; min-width:178px; max-width:min(82vw, 250px); max-height:66vh; overflow-y:auto; margin:0; padding:6px; list-style:none; background:#FFFFFF; border:1px solid rgba(24,24,27,.12); border-radius:14px; box-shadow:0 14px 36px rgba(0,0,0,.18); -webkit-overflow-scrolling:touch;}
+.langpick-menu li{margin:0;}
+.langpick-menu a{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:42px; padding:0 12px; border-radius:9px; color:#18181B; text-decoration:none; font-size:14px; font-weight:600; white-space:nowrap;}
+.langpick-menu a:hover,.langpick-menu a:active{background:#F4F4F6;}
+.langpick-menu a[aria-selected="true"]{background:#F4F4F6; font-weight:800;}
+.langpick-menu a[aria-selected="true"]::after{content:"✓"; color:#8C6621; font-size:13px;}
+.langpick-menu a .lp-native{unicode-bidi:isolate;}
+.langpick-menu a .lp-code{font-size:11px; font-weight:700; color:#71717A; letter-spacing:.04em; margin-inline-start:auto;}
+
+/* ---------- 다국어 페이지 보조 ---------- */
+.edition-note{display:inline-block; margin:10px 0 0; padding:6px 11px; border-radius:9px; background:#F6F6F8; border:1px solid rgba(24,24,27,.08); font-size:12.5px; font-weight:600; color:#3F3F46; line-height:1.45; word-break:keep-all;}
+.lang-note{margin:12px 0 0; padding:7px 11px; border-radius:9px; background:#F6F6F8; border:1px solid rgba(24,24,27,.08); font-size:12.5px; font-weight:600; color:#3F3F46; line-height:1.45; word-break:keep-all;}
+html:not([lang="ko"]) .chips{flex-wrap:wrap; overflow-x:visible; row-gap:5px; justify-content:flex-start;}
+@media (max-width:420px){ html:not([lang="ko"]) .chips{gap:4px; justify-content:flex-start;} html:not([lang="ko"]) .chip{padding:0 9px; font-size:13px; letter-spacing:-.01em;} }
+html:not([lang="ko"]) .controls-row{flex-wrap:wrap; row-gap:4px;}
+html:not([lang="ko"]) .gtab{padding:0 13px; font-size:14px; gap:5px;}
+html:not([lang="ko"]) .gtab .n{font-size:13px;}
+.krdom{margin-top:12px; padding:10px 12px; border-radius:12px; background:#FFFFFF; border:1px solid rgba(24,24,27,.12);}
+.krdom summary{min-height:40px; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#3F3F46; cursor:pointer; list-style:none; word-break:keep-all;}
+.krdom summary::-webkit-details-marker{display:none;}
+.krdom summary::before{content:"▸"; font-size:11px; color:#8C6621; flex:0 0 auto;}
+.krdom[open] summary::before{content:"▾";}
+.krdom .btns{margin-top:4px;}
+.btn-sub{display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:6px 12px; border-radius:12px; border:1px solid rgba(24,24,27,.16); background:#FFFFFF; color:#18181B; text-decoration:none; font-size:14px; font-weight:700; text-align:center; word-break:keep-all;}
+.btn-sub:active{background:#F4F4F6;}
+.krdom .acct{margin-top:10px;}
+.krdom .contact{margin-top:8px;}
+
+/* ---------- RTL (עברית) ---------- */
+[dir="rtl"] .book,[dir="rtl"] .notice-card,[dir="rtl"] .psrc-links a{text-align:right;}
+[dir="rtl"] .closebtn{right:auto; left:8px;}
+[dir="rtl"] .sheet-info{padding-right:0; padding-left:36px;}
+[dir="rtl"] .notice-sheet h2{padding-right:0; padding-left:36px;}
+[dir="rtl"] .search .lens{left:auto; right:14px;}
+[dir="rtl"] .search input{padding:0 42px 0 48px;}
+[dir="rtl"] .clear{right:auto; left:2px;}
+[dir="rtl"] .breakdown{border-left:0; border-right:1px solid var(--rule-2); padding-left:0; padding-right:12px;}
+[dir="rtl"] .nc-arrow{transform:scaleX(-1);}
+[dir="rtl"] .book .name,[dir="rtl"] .cover.gen .gtitle,[dir="rtl"] #shTitle,[dir="rtl"] #shDesc,[dir="rtl"] #shIsbn,[dir="rtl"] #shKey,[dir="rtl"] .bookid,[dir="rtl"] .cover.gen .gauthor{unicode-bidi:isolate; direction:ltr; text-align:right;}
+[dir="rtl"] .book .meta .by{unicode-bidi:plaintext;}
+[dir="rtl"] .pr,[dir="rtl"] .was,[dir="rtl"] .disc,[dir="rtl"] .acct-num,[dir="rtl"] .acct-num b{unicode-bidi:isolate; direction:ltr;}
+[dir="rtl"] .notice-body{text-align:right;}
+[dir="rtl"] .notice-body bdi,[dir="rtl"] .notice-body .ltr{unicode-bidi:isolate; direction:ltr;}
+[dir="rtl"] .notice-body h3,[dir="rtl"] .notice-body p{unicode-bidi:plaintext;}
+[dir="rtl"] .mast h1,[dir="rtl"] .feature-cap h2,[dir="rtl"] .author-info h2,[dir="rtl"] .sheet-info h2,[dir="rtl"] .notice-card .nc-title,[dir="rtl"] .notice-sheet h2,[dir="rtl"] .paperbox h3,[dir="rtl"] .buy h3,[dir="rtl"] .empty strong{text-align:right;}
+[dir="rtl"] .author-meta dt,[dir="rtl"] .facts dt,[dir="rtl"] .paperfacts dt{text-align:right;}
+
 </style>
 </head>
 <body>
@@ -395,6 +473,7 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
     <div class="mast-row">
       <span class="seal" aria-hidden="true"><img src="logo_globe.png" alt="" width="60" height="60"></span>
       <span class="eyebrow">출판사 전자책 도서 카탈로그</span>
+      <nav class="langpick" id="langpick" aria-label="Language"><button type="button" class="langpick-btn" id="langpickBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langpickMenu"><span class="lp-globe" aria-hidden="true">🌐</span><span class="lp-cur">한국어</span><svg class="lp-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langpick-menu" id="langpickMenu" role="listbox" aria-label="Language" hidden><li role="none"><a role="option" href="./" lang="ko" hreflang="ko" aria-selected="true"><span class="lp-native">한국어</span><span class="lp-code">KO</span></a></li><li role="none"><a role="option" href="en/" lang="en" hreflang="en"><span class="lp-native">English</span><span class="lp-code">EN</span></a></li><li role="none"><a role="option" href="ja/" lang="ja" hreflang="ja"><span class="lp-native">日本語</span><span class="lp-code">JA</span></a></li><li role="none"><a role="option" href="zh/" lang="zh-Hans" hreflang="zh-Hans"><span class="lp-native">中文（简体）</span><span class="lp-code">ZH</span></a></li><li role="none"><a role="option" href="ru/" lang="ru" hreflang="ru"><span class="lp-native">Русский</span><span class="lp-code">RU</span></a></li><li role="none"><a role="option" href="he/" lang="he" hreflang="he"><span class="lp-native">עברית</span><span class="lp-code">HE</span></a></li><li role="none"><a role="option" href="es/" lang="es" hreflang="es"><span class="lp-native">Español</span><span class="lp-code">ES</span></a></li><li role="none"><a role="option" href="pt/" lang="pt" hreflang="pt"><span class="lp-native">Português</span><span class="lp-code">PT</span></a></li><li role="none"><a role="option" href="fr/" lang="fr" hreflang="fr"><span class="lp-native">Français</span><span class="lp-code">FR</span></a></li><li role="none"><a role="option" href="de/" lang="de" hreflang="de"><span class="lp-native">Deutsch</span><span class="lp-code">DE</span></a></li><li role="none"><a role="option" href="vi/" lang="vi" hreflang="vi"><span class="lp-native">Tiếng Việt</span><span class="lp-code">VI</span></a></li><li role="none"><a role="option" href="id/" lang="id" hreflang="id"><span class="lp-native">Bahasa Indonesia</span><span class="lp-code">ID</span></a></li><li role="none"><a role="option" href="th/" lang="th" hreflang="th"><span class="lp-native">ภาษาไทย</span><span class="lp-code">TH</span></a></li></ul></nav>
     </div>
     <h1>김열방 저서 주문하기</h1>
     <div class="counts">
@@ -1274,6 +1353,20 @@ window.__onCatalogSheet = function(b){
   /* 첫 상태: 김열방 1,067권 */
   updateHero();
   render();
+})();
+</script>
+<script>
+/* 🌐 언어 선택 드롭다운 열고 닫기 (바깥 클릭 · Esc 로 닫힘) */
+(function(){
+  var wrap = document.getElementById("langpick");
+  if(!wrap) return;
+  var btn = document.getElementById("langpickBtn");
+  var menu = document.getElementById("langpickMenu");
+  function close(){ if(menu.hidden) return; menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  function open(){ menu.hidden = false; btn.setAttribute("aria-expanded", "true"); }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
+  document.addEventListener("click", function(e){ if(!wrap.contains(e.target)) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
 })();
 </script>
 </body>
