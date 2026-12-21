@@ -478,12 +478,12 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
         </button>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="저자·출판사 고르기">
+      <div class="chips" id="chips" role="group" aria-label="저자·도서 종류 고르기">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
         <button type="button" class="chip" data-filter="kim" aria-pressed="false">김열방</button>
         <button type="button" class="chip" data-filter="sara" aria-pressed="false">김사라</button>
-        <button type="button" class="chip" data-filter="pub:한결사" aria-pressed="false">한결사</button>
-        <button type="button" class="chip" data-filter="pub:날개미디어" aria-pressed="false">날개미디어</button>
+        <button type="button" class="chip" data-filter="bundle" aria-pressed="false">통합본</button>
+        <button type="button" class="chip" data-filter="paper" aria-pressed="false">종이책</button>
       </div>
       <div class="controls-row">
         <p class="countline" id="countline" aria-live="polite"><b>1,067</b>권</p>
@@ -499,8 +499,8 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
   <main>
     <ul class="grid" id="grid" aria-label="도서 목록"></ul>
     <div class="empty" id="empty" hidden>
-      <strong>찾는 책이 없습니다</strong>
-      제목의 일부나 지은이 이름으로 다시 찾아보세요.
+      <strong id="emptyTitle">찾는 책이 없습니다</strong>
+      <span id="emptyDesc">제목의 일부나 지은이 이름으로 다시 찾아보세요.</span>
       <br><button type="button" id="emptyReset">검색과 고르기 풀기</button>
     </div>
     <div class="morewrap" id="morewrap" hidden>
@@ -743,7 +743,10 @@ window.__onCatalogSheet = function(b){
       ct: r[6], tg: r[7], fmt: r[8], date: r[9], desc: r[10], isbn: r[11] || "",
       cover: r[12] || "", grp: g, no: r[14], sq: r[15] || "",
       m: h % 6, pal: pal[h % pal.length],
-      hay: squash(r[2] + " " + r[3] + " " + (r[4] || ""))
+      hay: squash(r[2] + " " + r[3] + " " + (r[4] || "")),
+      /* 통합본 칩: 제목·설명·태그에 통합본/합본/전집 · 종이책 칩: paperback/종이책 */
+      isBundle: /통합본|합본|전집/.test(norm(r[2] + " " + r[10] + " " + r[6] + " " + r[7])),
+      isPaper: /paperback|종이책/.test(norm(r[2] + " " + r[10] + " " + r[6] + " " + r[7]))
     };
     BOOKS.push(b);
     BY_ID[b.id] = b;
@@ -802,6 +805,8 @@ window.__onCatalogSheet = function(b){
 
   var gridEl = document.getElementById("grid");
   var emptyEl = document.getElementById("empty");
+  var emptyTitleEl = document.getElementById("emptyTitle");
+  var emptyDescEl = document.getElementById("emptyDesc");
   var moreWrap = document.getElementById("morewrap");
   var moreBtn = document.getElementById("more");
   var countEl = document.getElementById("countline");
@@ -817,9 +822,9 @@ window.__onCatalogSheet = function(b){
     return g === "all" ? true : b.grp === g;
   }
   function matchFilter(b, f){
-    /* 출판사 칩만 목록을 추가로 거른다. 전체·김열방·김사라 칩은 상단 탭(grp)과 연동한다. */
-    if(f === "pub:한결사") return b.pub === "한결사";
-    if(f === "pub:날개미디어") return b.pub === "날개미디어";
+    /* 통합본·종이책 칩만 목록을 추가로 거른다. 전체·김열방·김사라 칩은 상단 탭(grp)과 연동한다. */
+    if(f === "bundle") return b.isBundle;
+    if(f === "paper") return b.isPaper;
     return true;
   }
   function queryList(){
@@ -865,13 +870,19 @@ window.__onCatalogSheet = function(b){
     var slice = list.slice(0, state.shown);
     gridEl.innerHTML = slice.map(tileHTML).join("");
     emptyEl.hidden = list.length !== 0;
+    var soonMsg = "";
+    if(state.q.trim() === "" && (state.filter === "bundle" || state.filter === "paper")){
+      soonMsg = state.filter === "bundle" ? "통합본 목록을 준비 중이에요" : "종이책 목록을 준비 중이에요";
+    }
+    emptyTitleEl.textContent = soonMsg || "찾는 책이 없습니다";
+    emptyDescEl.textContent = soonMsg ? "조금만 기다려 주세요. 곧 정리해서 올려 드릴게요." : "제목의 일부나 지은이 이름으로 다시 찾아보세요.";
     moreWrap.hidden = list.length <= state.shown;
     if(list.length > state.shown){
       var remain = list.length - state.shown;
       moreBtn.textContent = "다음 " + Math.min(PAGE, remain) + "권 보기 · 남은 " + remain.toLocaleString("ko-KR") + "권";
     }
     var searching = state.q.trim() !== "";
-    var filtered = searching || state.filter.indexOf("pub:") === 0;
+    var filtered = searching || state.filter === "bundle" || state.filter === "paper";
     var base = META.grpCount[state.grp];
     if(!filtered){
       countEl.innerHTML = "<b>" + list.length.toLocaleString("ko-KR") + "</b>권";
@@ -900,7 +911,7 @@ window.__onCatalogSheet = function(b){
     } else if(state.filter === "sara" && g !== "s"){
       state.filter = "all";
     }
-    /* 출판사 칩(한결사·날개미디어)은 상단 탭을 바꿔도 유지된다 */
+    /* 통합본·종이책 칩은 상단 탭을 바꿔도 유지된다 */
     syncTabs();
     syncChips();
     updateHero();
