@@ -1,0 +1,25 @@
+{
+  "name": "김열방 저서 주문하기",
+  "short_name": "김열방 도서",
+  "description": "한결사 · 날개미디어 전자책 도서 카탈로그 — 김열방 1,067권 · 김사라 43권",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
