@@ -19,29 +19,30 @@
      2) 활판 인쇄로 접은 출판사 도서 목록 — 크림빛 한지, 잉크빛 남회색 활자, 붉은 인장
      3) 도서관 카드 서랍의 색인 카드 — 마닐라 색 카드, 타자기 활자, 날짜 도장
    고른 것: (2)의 종이 위에 (1)의 선반을 얹은 '한결사 · 날개미디어 서가 도록'.
-     — 바탕은 인쇄 도서 목록의 크림 이보리 종이(#F4EEDF), 글자는 잉크빛 차콜 남색(#20262E),
+     — 바탕은 시원한 쿨그레이(#F2F3F5), 카드·시트·검색창은 흰 종이(#FFFFFF), 글자는 잉크빛 차콜 남색(#20262E),
        인장은 인주 빨강(#A33327), 맨 위 선반 판만 호두나무(#6E4B34).
+       책 표지는 배경과 또렷이 갈리도록 얇은 테두리와 입체 그림자를 두른다.
      — 모든 책이 종이 위에 인쇄되듯 놓이고, 맨 위 선반에만 실제 표지 12종이
        나무 판 위에 세워져 있다. 책을 누르면 도록의 낱장(책 소개 시트)이 위로 올라온다.
      — 어두운 화면에서는 같은 종이에 불을 끈 색(먹빛 남색 바탕에 종이빛 글자)으로 바뀐다.
    ============================================================================ */
 
 :root{
-  --paper:#F4EEDF;
-  --paper-2:#EBE2CE;
-  --card:#FBF6EA;
-  --buy:#F1E7D3;
+  --paper:#F2F3F5;
+  --paper-2:#E5E8ED;
+  --card:#FFFFFF;
+  --buy:#F2F4F7;
   --ink:#20262E;
-  --ink-2:#5B5A52;
-  --rule:#D3C7AE;
-  --rule-2:#BFB193;
+  --ink-2:#5B6472;
+  --rule:#DCE0E6;
+  --rule-2:#C3C9D3;
   --seal:#A33327;
   --seal-ink:#FFF6E8;
   --focus:rgba(163,51,39,.28);
   --wood:#6E4B34;
   --wood-hi:#9C7049;
   --wood-dark:#4A3020;
-  --paper-a:rgba(244,238,223,.93);
+  --paper-a:rgba(242,243,245,.93);
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -73,7 +74,7 @@ body{
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   color:var(--ink);
   background-color:var(--paper);
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.29  0 0 0 0 0.2  0 0 0 0.06 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.14  0 0 0 0 0.18  0 0 0 0 0.24  0 0 0 0.04 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
   line-height:1.45;
   -webkit-font-smoothing:antialiased;
   overflow-x:clip;
@@ -130,10 +131,11 @@ p{margin:0}
 .shelfbook{flex:0 0 auto; display:block; padding:0; margin:0; border:0; background:none; cursor:pointer; scroll-snap-align:start; border-radius:3px;}
 .shelfbook img{
   display:block; height:164px; width:auto; border-radius:2px 4px 4px 2px;
-  box-shadow:0 1px 1px rgba(40,25,12,.4), 0 11px 15px -9px rgba(40,25,12,.62);
+  border:1px solid rgba(15, 23, 42, 0.09);
+  box-shadow:0 6px 16px rgba(15, 23, 42, 0.12), 0 2px 4px rgba(15, 23, 42, 0.06);
   transition:transform .16s ease, box-shadow .16s ease;
 }
-.shelfbook:active img{transform:translateY(3px); box-shadow:0 1px 1px rgba(40,25,12,.45), 0 4px 8px -6px rgba(40,25,12,.55);}
+.shelfbook:active img{transform:translateY(3px); box-shadow:0 2px 6px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.08);}
 .shelfbook:focus-visible{outline:2px solid var(--seal); outline-offset:3px;}
 .plank{
   position:relative; height:13px; margin:0 10px; border-radius:2px;
@@ -204,15 +206,17 @@ main{max-width:1080px; margin:0 auto;}
 .book .meta .pr{font-family:"Bodoni Moda",Hahmlet,serif; letter-spacing:0;}
 
 .cover.real{display:block; position:relative; border-radius:2px 4px 4px 2px; overflow:hidden;
-  box-shadow:0 1px 1px rgba(40,25,12,.35), 0 8px 12px -8px rgba(40,25,12,.55);}
+  border:1px solid rgba(15, 23, 42, 0.09);
+  box-shadow:0 6px 16px rgba(15, 23, 42, 0.12), 0 2px 4px rgba(15, 23, 42, 0.06);}
 .cover.real img{display:block; width:100%; height:auto;}
 
 .cover.gen{
   position:relative; aspect-ratio:2/3; container-type:inline-size; overflow:hidden;
   display:flex; flex-direction:column; padding:9.5% 9% 8%;
   background:var(--cbg,#F5EDDC); color:var(--cink,#23262B);
+  border:1px solid rgba(15, 23, 42, 0.09);
   border-radius:2px 4px 4px 2px;
-  box-shadow:0 1px 1px rgba(40,25,12,.3), 0 8px 12px -8px rgba(40,25,12,.5), inset 0 0 0 1px rgba(30,20,10,.06), inset 3px 0 5px -3px rgba(30,20,10,.22);
+  box-shadow:0 6px 16px rgba(15, 23, 42, 0.12), 0 2px 4px rgba(15, 23, 42, 0.06), inset 3px 0 5px -3px rgba(15, 23, 42, .18);
 }
 .cover.gen .gpub{position:relative; z-index:1; font-size:7.4px; font-size:7.4cqw; font-weight:600; letter-spacing:.13em; opacity:.86; line-height:1; white-space:nowrap;}
 .cover.gen .grule{position:relative; z-index:1; height:1px; background:currentColor; opacity:.3; margin-top:4.6cqw;}
