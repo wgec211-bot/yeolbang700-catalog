@@ -389,9 +389,11 @@ main{max-width:1080px; margin:0 auto;}
 .buy{margin-top:18px; padding:16px; border-radius:14px; background:var(--buy); border:1px solid rgba(24,24,27,.10);}
 .buy h3{margin:0; font-family:Hahmlet,"Noto Serif","Noto Serif KR",serif; font-size:18px; font-weight:700; letter-spacing:-.01em; color:var(--card-ink);}
 .buy .note{margin:4px 0 12px; font-size:13.5px; color:var(--card-ink-2);}
-.buy .btns{display:grid; grid-template-columns:1fr; gap:8px;}
-.btn-main{display:flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:6px 12px; border-radius:13px; background:#2B213E; color:#FFFFFF; text-decoration:none; font-size:16px; font-weight:700; letter-spacing:.01em; text-align:center; word-break:keep-all; box-shadow:0 6px 14px -9px rgba(43,33,62,.45);}
+.buy .btns{display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px;}
+.btn-main{display:flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:6px 12px; border-radius:13px; background:#2B213E; color:#FFFFFF; text-decoration:none; font-size:16px; font-weight:700; letter-spacing:.01em; text-align:center; word-break:keep-all; white-space:nowrap; box-shadow:0 6px 14px -9px rgba(43,33,62,.45);}
 .btn-main:active{transform:translateY(1px);}
+.btn-sub{display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:6px 12px; border-radius:12px; border:1px solid rgba(24,24,27,.16); background:#FFFFFF; color:#18181B; text-decoration:none; font-size:14px; font-weight:700; text-align:center; word-break:keep-all;}
+.btn-sub:active{background:#F4F4F6;}
 .acct{margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; border-radius:12px; background:#FFFFFF; border:1px solid rgba(24,24,27,.12);}
 .acct-main{min-width:0; flex:1; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:8px; row-gap:2px;}
 .acct .bank{font-size:13px; font-weight:700; color:#2B213E;}
@@ -402,9 +404,6 @@ main{max-width:1080px; margin:0 auto;}
 .copybtn:active{transform:translateY(1px);}
 .buy .contact{margin-top:9px; font-size:13px; color:var(--card-ink-2); line-height:1.55; word-break:break-word;}
 .buy .contact b{color:var(--card-ink); font-weight:700;}
-.mailrow{display:grid; grid-template-columns:1fr; gap:7px; margin-top:11px;}
-.mailbtn{display:flex; align-items:center; justify-content:center; min-height:44px; padding:4px 10px; border:1px solid rgba(24,24,27,.16); border-radius:11px; background:#FFFFFF; color:#18181B; text-decoration:none; font-size:13px; font-weight:600; text-align:center; word-break:break-all;}
-.mailbtn:active{background:#F4F4F6;}
 .stores{margin-top:16px;}
 .stores .lbl{margin-bottom:7px; font-size:12.5px; color:var(--card-ink-2); font-weight:600;}
 .store-row{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;}
@@ -677,25 +676,20 @@ html:not([lang="ko"]) .gtab .n{font-size:13px;}
     <div class="buy">
       <h3>Commande d'eBook · Paiement</h3>
       <p class="note" id="shBuyNote">Pour les lecteurs à l’étranger : les instructions de paiement (PayPal / virement international) seront envoyées par e-mail.</p>
-      <div class="btns">
-        <a class="btn-main js-mailto" data-pub="한결사" href="mailto:wgec211@gmail.com">Commander par e-mail · <bdi dir="ltr">wgec211@gmail.com</bdi></a>
+      <div class="acct">
+        <div class="acct-main">
+          <span class="bank">KakaoBank</span>
+          <strong class="acct-num" id="shAcct">3333-14-9030927</strong>
+          <span class="holder">(Hangyeolsa)</span>
+        </div>
+        <button type="button" class="copybtn" id="copyAcct" data-copy="3333-14-9030927">Copier le compte</button>
       </div>
-      <details class="krdom">
-        <summary>Pour les lecteurs en Corée — virement bancaire / commande par SMS</summary>
-        <div class="btns">
-          <a class="btn-sub js-sms" href="sms:+821054453679">Commander par SMS · 010-5445-3679</a>
-        </div>
-        <div class="acct">
-          <div class="acct-main">
-            <span class="bank">KakaoBank</span>
-            <strong class="acct-num" id="shAcct">3333-14-9030927</strong>
-            <span class="holder">(Hangyeolsa)</span>
-          </div>
-          <button type="button" class="copybtn" id="copyAcct" data-copy="3333-14-9030927">Copier le compte</button>
-        </div>
-        <p class="contact">Commandes · Mihye Park, responsable de bureau <b>010-5445-3679</b> (téléphone/SMS)</p>
-      </details>
-      <p class="contact">Tél. <a href="tel:+8224167869"><bdi dir="ltr">02-416-7869</bdi></a><br>Hangyeolsa · Wingmedia <bdi dir="ltr">wgec211@gmail.com</bdi></p>
+      <div class="btns">
+        <a class="btn-main js-mailto" data-pub="한결사" href="mailto:wgec211@gmail.com">Commander par e-mail</a>
+        <a class="btn-sub js-sms" href="sms:+821054453679">Commander par SMS · 010-5445-3679</a>
+      </div>
+      <p class="contact">Commandes · Mihye Park, responsable de bureau <b>010-5445-3679</b> (téléphone/SMS)</p>
+      <p class="contact">Tél. <a href="tel:+8224167869"><bdi dir="ltr">02-416-7869</bdi></a> · <bdi dir="ltr">wgec211@gmail.com</bdi></p>
     </div>
 
     <div class="stores">
