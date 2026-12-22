@@ -1378,7 +1378,7 @@ window.__onCatalogSheet = function(b){
     } else if(b.grp === "o"){
       elBookId.textContent = ((typeof window.__LOC__ !== "undefined" && window.__LOC__) ? window.__LOC__.chip_other : "그외") + " · " + (b.pub || "");
     } else if(b.grp === "t"){
-      elBookId.textContent = ((typeof window.__LOC__ !== "undefined" && window.__LOC__) ? window.__LOC__.chip_translation : "번역본") + " · " + (b.pub || "");
+      elBookId.textContent = ((typeof window.__LOC__ !== "undefined" && window.__LOC__) ? window.__LOC__.chip_translation : "번역본") + " · " + ((typeof window.__locPub === "function") ? window.__locPub(b.pub) : (b.pub || ""));
     } else {
       var totalOfGrp = META.grpCount[b.grp];
       elBookId.textContent = LOC.bookid_grp.replace("{grp}", grpLabel(b.grp)).replace("{no}", b.no).replace("{total}", totalOfGrp.toLocaleString("en-US"));
