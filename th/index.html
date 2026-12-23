@@ -214,9 +214,8 @@ p{margin:0}
 @media (max-width:420px){ .chips{gap:3px; justify-content:space-between;} .chip{padding:0 8px; font-size:13px; letter-spacing:-.02em;} }
 .chip[aria-pressed="true"]{background:#18181B; color:#FFFFFF; border-color:#18181B;}
 .chip:active{transform:scale(.97);}
-/* ---------- 번역본 하위 필터: 언어별 칩 한 줄 (번역본 탭이 활성일 때만 표시) ---------- */
-.subchips{display:flex; align-items:center; gap:5px; overflow-x:auto; padding:4px 0 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
-.subchips::-webkit-scrollbar{display:none}
+/* ---------- 번역본 하위 필터: 언어별 칩 2줄 줄바꿈 (번역본 탭이 활성일 때만 표시) ---------- */
+.subchips{display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:4px 0 2px;}
 .subchips[hidden]{display:none;}
 .subchip{
   position:relative; flex:0 0 auto; min-height:32px; padding:0 10px; border-radius:16px;
@@ -231,7 +230,7 @@ p{margin:0}
 .subchip[aria-pressed="true"] .n{color:#FFFFFF; opacity:.82;}
 .subchip:active{transform:scale(.97);}
 .subchip:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
-@media (max-width:420px){ .subchips{gap:4px;} .subchip{padding:0 9px; font-size:12px;} }
+@media (max-width:420px){ .subchips{gap:6px;} .subchip{padding:0 9px; font-size:12px;} }
 .controls-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:5px;}
 .countline{font-size:13.5px; color:var(--ink-2); white-space:nowrap;}
 .countline b{font-family:inherit; font-size:18px; font-weight:800; color:var(--gold-2); letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
