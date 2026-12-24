@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>결제 완료 — 한결사 도서 주문</title>
+<meta name="description" content="한결사 도서 카탈로그 카드·간편결제 완료 안내 — 주문 내용을 이메일·문자·카카오톡으로 보내 주세요.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="logo_globe.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============================================================================
+   ybbm.net 결제 완료 안내 (페이앱 PayApp returnurl) — 2026-12-24
+   - 카탈로그(ybbm.net)와 같은 화이트 미니멀: 순백 바탕 · 먹색 글자 · 딥 앤틱 브론즈 포인트 · 딥 로열 퍼플 버튼
+   - 390px 모바일 최적화 + 데스크톱 중앙 정렬(최대 480px)
+   - 직전 주문(ybbm_last_order_v1)을 읽어 주문번호·상품명·금액과 메일·문자 본문을 자동으로 채운다
+   ============================================================================ */
+:root{
+  --paper:#FFFFFF;
+  --paper-2:#F6F6F8;
+  --ink:#18181B;
+  --ink-2:#52525B;
+  --rule:rgba(24,24,27,.10);
+  --rule-2:rgba(24,24,27,.16);
+  --gold:#8C6621;
+  --purple:#2B213E;
+  --focus:rgba(140,102,33,.28);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; background:var(--paper);}
+html,body{margin:0; padding:0;}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  color:var(--ink); background:var(--paper); line-height:1.5;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  overflow-x:clip;
+}
+[hidden]{display:none !important}
+a{color:inherit}
+p{margin:0}
+button{font:inherit; color:inherit;}
+
+.wrap{
+  max-width:480px; margin:0 auto;
+  padding:calc(16px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
+  min-height:100vh; min-height:100dvh;
+  display:flex; flex-direction:column;
+}
+
+/* 머리말 — 카탈로그의 로고 배지 + 이름 */
+.mast{display:flex; align-items:center; gap:10px;}
+.seal{display:inline-grid; place-items:center; flex:0 0 auto; width:56px; height:56px; border-radius:14px; padding:5px; background:var(--purple); box-shadow:0 4px 12px rgba(0,0,0,.12);}
+.seal img{display:block; width:46px; height:46px; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.32));}
+.mast-txt{min-width:0;}
+.mast-txt .eyebrow{display:block; font-size:12px; letter-spacing:.02em; color:var(--ink-2); font-weight:500;}
+.mast-txt .brand{display:block; margin-top:1px; font-family:Hahmlet,"Noto Serif KR",serif; font-size:17px; font-weight:700; letter-spacing:-.01em; color:var(--ink);}
+
+/* 본문 카드 */
+.card{flex:1 0 auto; margin-top:20px;}
+.tick{width:66px; height:66px; margin:4px auto 0; border-radius:50%; background:var(--purple); display:grid; place-items:center; box-shadow:0 10px 22px -12px rgba(43,33,62,.65);}
+.tick svg{display:block; width:34px; height:34px;}
+h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif; font-weight:700; font-size:clamp(24px, 7vw, 30px); line-height:1.24; letter-spacing:-.02em; word-break:keep-all; color:var(--ink);}
+.lead{margin:7px 0 0; text-align:center; font-size:15.5px; font-weight:700; color:var(--gold); letter-spacing:-.01em; word-break:keep-all;}
+
+/* 직전 주문 카드 (저장돼 있을 때만) */
+.order{margin-top:18px; padding:8px 14px; border-radius:14px; background:var(--paper-2); border:1px solid var(--rule);}
+.orow{display:flex; align-items:center; gap:8px; padding:8px 0; font-size:13.5px; line-height:1.4;}
+.orow + .orow{border-top:1px solid var(--rule);}
+.olbl{flex:0 0 50px; font-size:12px; font-weight:600; color:var(--ink-2); letter-spacing:.01em;}
+.oval{min-width:0; flex:1; font-weight:700; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;}
+.oval.num{font-variant-numeric:tabular-nums; letter-spacing:.02em;}
+.ocopy{flex:0 0 auto; min-height:32px; padding:0 11px; border-radius:9px; border:1px solid rgba(24,24,27,.16); background:#FFFFFF; color:var(--ink-2); font-size:11.5px; font-weight:600; cursor:pointer; -webkit-appearance:none; appearance:none;}
+.ocopy:active{background:#F4F4F6;}
+.ocopy:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.miss{margin-top:16px; padding:11px 13px; border-radius:12px; background:var(--paper-2); border:1px solid var(--rule); font-size:13px; line-height:1.55; color:var(--ink-2); text-align:center; word-break:keep-all;}
+
+/* 안내 문구 */
+.guide{margin-top:16px; font-size:13.5px; line-height:1.66; color:var(--ink); word-break:keep-all;}
+.guide b{font-weight:700; color:var(--purple);}
+.guide .g-sub{display:block; color:var(--ink-2); font-size:12.5px; line-height:1.55;}
+.guide .g-go{display:block; margin-top:7px; font-weight:700;}
+
+/* 버튼 3개 */
+.btns{display:flex; flex-direction:column; gap:9px; margin-top:18px;}
+.btn-main, .btn-sub{display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; text-align:center; word-break:keep-all; letter-spacing:-.01em; -webkit-appearance:none; appearance:none;}
+.btn-main{min-height:56px; padding:8px 14px; border-radius:14px; background:var(--purple); color:#FFFFFF; font-size:16.5px; font-weight:700; letter-spacing:.01em; box-shadow:0 6px 14px -9px rgba(43,33,62,.45);}
+.btn-main:active{transform:translateY(1px);}
+.btn-sub{min-height:52px; padding:8px 14px; border-radius:14px; border:1px solid var(--rule-2); background:#FFFFFF; color:var(--ink); font-size:15px; font-weight:700;}
+.btn-sub:active{background:#F4F4F6;}
+.btn-main:focus-visible, .btn-sub:focus-visible, .back:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.btn-kakao{gap:7px; border-color:#E6CC4F; background:#FFFEF6;}
+.btn-kakao:active{background:#FFF8CC;}
+.btn-kakao svg{flex:0 0 auto; display:block; width:20px; height:20px;}
+.back{display:flex; align-items:center; justify-content:center; min-height:48px; margin-top:10px; border-top:1px solid var(--rule); color:var(--gold); font-size:14px; font-weight:700; text-decoration:underline; text-underline-offset:3px; word-break:keep-all;}
+
+.contact{margin-top:6px; font-size:12.5px; line-height:1.6; color:var(--ink-2); text-align:center; word-break:break-word; font-variant-numeric:tabular-nums;}
+.contact b{color:var(--ink); font-weight:700;}
+
+.toast{position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom)); transform:translate(-50%, 8px); z-index:80; width:max-content; max-width:calc(100vw - 32px); padding:10px 14px; border-radius:12px; background:rgba(24,24,27,.94); color:#FFFFFF; font-size:13.5px; font-weight:600; line-height:1.45; text-align:center; word-break:keep-all; box-shadow:0 10px 24px -10px rgba(0,0,0,.45); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s ease, transform .2s ease, visibility 0s linear .2s;}
+.toast.on{opacity:1; visibility:visible; transform:translate(-50%, 0); transition:opacity .2s ease, transform .2s ease, visibility 0s;}
+
+/* 데스크톱 — 가운데 정렬된 흰 카드 */
+@media (min-width:560px){
+  .wrap{padding-top:44px; padding-bottom:40px;}
+  .card{padding:28px 26px 8px; border:1px solid var(--rule); border-radius:20px; box-shadow:0 14px 36px -26px rgba(0,0,0,.28);}
+  .tick{margin-top:0;}
+  .contact{margin-top:8px;}
+}
+@media (max-width:360px){
+  .guide{font-size:13px;}
+  .btn-main{font-size:15.5px;}
+  .btn-sub{font-size:14.5px;}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="mast">
+    <span class="seal" aria-hidden="true"><img src="logo_globe.png" alt="" width="46" height="46"></span>
+    <span class="mast-txt">
+      <span class="eyebrow">한결사 · 날개미디어 도서 카탈로그</span>
+      <span class="brand">김열방 저서 주문하기</span>
+    </span>
+  </header>
+
+  <section class="card" aria-labelledby="paidTitle">
+    <div class="tick" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 12.6l4.3 4.3L19 7.4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h1 id="paidTitle">결제가 완료되었습니다!</h1>
+    <p class="lead">주문을 마무리해 주세요</p>
+
+    <div class="order" id="orderBox" hidden>
+      <div class="orow"><span class="olbl">주문번호</span> <b class="oval num" id="oNo"></b><button type="button" class="ocopy" id="oCopy">복사</button></div>
+      <div class="orow"><span class="olbl">상품명</span> <span class="oval" id="oTitle"></span></div>
+      <div class="orow"><span class="olbl">금액</span> <b class="oval num" id="oPrice"></b></div>
+    </div>
+    <p class="miss" id="missNote" hidden>직전 주문 정보를 불러오지 못했어요.<br>아래 버튼으로 주문번호와 도서를 적어 보내 주세요.</p>
+
+    <p class="guide" id="guideText">결제 내역을 확인한 뒤 <b>24시간 이내 이메일로 EPUB 파일</b>을 보내 드립니다. <span class="g-sub">(종이책: 영업일 기준 3~5일 출고 / 신간 선주문 10일 · 무료배송)</span> <span class="g-go">아래 버튼으로 주문 내용을 한 번만 보내 주세요!</span></p>
+
+    <div class="btns">
+      <a class="btn-main" id="mailBtn" href="mailto:wgec211@gmail.com">전자책 주문 메일 보내기</a>
+      <a class="btn-sub btn-kakao" id="kakaoBtn" href="http://pf.kakao.com/_jwhNX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.2A3.2 3.2 0 0 1 7.2 3h9.6A3.2 3.2 0 0 1 20 6.2v7.6a3.2 3.2 0 0 1-3.2 3.2H11l-4.6 4v-4H7.2A3.2 3.2 0 0 1 4 13.8V6.2z" fill="#FEE500" stroke="#3C1E1E" stroke-width="1.5" stroke-linejoin="round"/></svg>한결사 카톡 문의</a>
+      <a class="btn-sub" id="smsBtn" href="sms:01054453679">문자로 주문 보내기</a>
+    </div>
+
+    <a class="back" id="homeLink" href="https://ybbm.net/">도서 목록으로 돌아가기</a>
+  </section>
+
+  <p class="contact">책주문 · 박미혜 사무장 <b>010-5445-3679</b> (전화·문자)</p>
+  <p class="contact">대표전화 <a href="tel:+8224167869">02-416-7869</a> · wgec211@gmail.com</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* 페이앱 결제창에서 '카드로 결제하기'를 누를 때 카탈로그(template.html)가 저장한 직전 주문:
+     ybbm_last_order_v1 = { orderNo, title, price, type: "single"|"cart", items: [{ id, name, price }], t } */
+  var LAST_ORDER_KEY = "ybbm_last_order_v1";
+  var MAIL_TO = "wgec211@gmail.com";
+  var SMS_TO = "01054453679";
+
+  function won(n){ return Number(n).toLocaleString("ko-KR") + "원"; }
+
+  function loadOrder(){
+    try{
+      var raw = localStorage.getItem(LAST_ORDER_KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || typeof o !== "object") return null;
+      var no = (typeof o.orderNo === "string") ? o.orderNo.trim() : "";
+      var title = (typeof o.title === "string") ? o.title.trim() : "";
+      var price = Math.round(Number(o.price));
+      var items = [];
+      if(Array.isArray(o.items)){
+        for(var i = 0; i < o.items.length; i++){
+          var it = o.items[i];
+          if(it && typeof it.name === "string" && it.name.trim()){
+            items.push({ name: it.name.trim(), price: Math.max(0, Math.round(Number(it.price) || 0)) });
+          }
+        }
+      }
+      if(!title && items.length) title = items[0].name;
+      if(!no && !title) return null;
+      return {
+        orderNo: no,
+        title: title,
+        price: (isFinite(price) && price > 0) ? price : 0,
+        type: (o.type === "cart") ? "cart" : "single",
+        items: items
+      };
+    }catch(err){ return null; }
+  }
+
+  var order = loadOrder();
+
+  var box = document.getElementById("orderBox");
+  var miss = document.getElementById("missNote");
+  var oNo = document.getElementById("oNo");
+  var oTitle = document.getElementById("oTitle");
+  var oPrice = document.getElementById("oPrice");
+  var oCopy = document.getElementById("oCopy");
+  var mailBtn = document.getElementById("mailBtn");
+  var smsBtn = document.getElementById("smsBtn");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function toast(msg){
+    if(!toastEl || !msg) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2600);
+  }
+  function copyText(text){
+    var ok = false;
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    }catch(err){ ok = false; }
+    if(!ok && navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(text); ok = true; }catch(err2){}
+    }
+    return ok;
+  }
+
+  /* ---------- 주문 카드 (저장돼 있을 때만 값 채움) ---------- */
+  var copyLine = "";
+  if(order){
+    if(box){
+      box.hidden = false;
+      oNo.textContent = order.orderNo || "—";
+      oTitle.textContent = order.title || "—";
+      oPrice.textContent = order.price > 0 ? won(order.price) : "—";
+    }
+    if(miss) miss.hidden = true;
+    copyLine = [order.orderNo, order.title, order.price > 0 ? won(order.price) : ""].filter(Boolean).join(" · ");
+  } else {
+    if(box) box.hidden = true;
+    if(miss) miss.hidden = false;
+  }
+
+  /* ---------- 메일 본문 ---------- */
+  function mailSubject(){
+    var t = (order && order.title) ? order.title : "도서 주문";
+    var no = (order && order.orderNo) ? (" · " + order.orderNo) : "";
+    return "[ybbm.net 주문] " + t + no;
+  }
+  function mailBody(){
+    var lines = ["안녕하세요, 아래 도서를 카드·간편결제로 결제했습니다.", ""];
+    if(!order){
+      lines.push("- 주문번호: ", "- 책 제목: ", "- 금액: ");
+    } else if(order.type === "cart" && order.items.length > 1){
+      lines.push("- 주문번호: " + order.orderNo);
+      lines.push("- 도서 (" + order.items.length + "권):");
+      for(var i = 0; i < order.items.length; i++){
+        lines.push("  " + (i + 1) + ". " + order.items[i].name + " — " + won(order.items[i].price));
+      }
+      lines.push("- 합계 금액: " + (order.price > 0 ? won(order.price) : ""));
+    } else if(order.type === "cart" && order.items.length === 1){
+      lines.push("- 주문번호: " + order.orderNo);
+      lines.push("- 책 제목: " + order.items[0].name);
+      lines.push("- 금액: " + (order.price > 0 ? won(order.price) : ""));
+    } else {
+      lines.push("- 주문번호: " + order.orderNo);
+      lines.push("- 책 제목: " + order.title);
+      lines.push("- 금액: " + (order.price > 0 ? won(order.price) : ""));
+    }
+    lines.push("- 결제 방식: 카드·간편결제 (페이앱 결제 완료)");
+    lines.push("- 받으실 파일: EPUB (이 이메일로 회신)");
+    lines.push("", "감사합니다!");
+    return lines.join("\n");
+  }
+  if(mailBtn){
+    mailBtn.setAttribute("href", "mailto:" + MAIL_TO + "?subject=" + encodeURIComponent(mailSubject()) + "&body=" + encodeURIComponent(mailBody()));
+  }
+
+  /* ---------- 문자 본문 ---------- */
+  function smsBody(){
+    var lines = ["[ybbm.net 주문] 카드·간편결제로 결제했습니다."];
+    if(!order){
+      lines.push("주문번호: ", "책 제목: ", "금액: ");
+    } else if(order.type === "cart" && order.items.length > 1){
+      lines.push("주문번호: " + order.orderNo);
+      lines.push("책 제목: " + order.title + " (" + order.items.length + "권)");
+      for(var i = 0; i < order.items.length; i++){
+        lines.push((i + 1) + ". " + order.items[i].name + " — " + won(order.items[i].price));
+      }
+      lines.push("금액: " + (order.price > 0 ? won(order.price) : ""));
+    } else {
+      lines.push("주문번호: " + order.orderNo);
+      lines.push("책 제목: " + order.title);
+      lines.push("금액: " + (order.price > 0 ? won(order.price) : ""));
+    }
+    lines.push("EPUB 파일을 보내 주세요.");
+    return lines.join("\n");
+  }
+  var isiOS = /iPhone|iPad|iPod/.test(navigator.userAgent || "");
+  if(smsBtn){
+    smsBtn.setAttribute("href", "sms:" + SMS_TO + (isiOS ? "&body=" : "?body=") + encodeURIComponent(smsBody()));
+  }
+
+  /* ---------- 주문 1줄 복사 ---------- */
+  if(oCopy) oCopy.addEventListener("click", function(){
+    if(!copyLine) return;
+    var ok = copyText(copyLine);
+    toast(ok ? "복사했습니다 ✓" : "복사하지 못했습니다. 길게 눌러 복사해 주세요");
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4cf7888087642e0987c239196146cc9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
