@@ -170,6 +170,8 @@ p{margin:0}
 .author-info .kicker{color:#8C6621; letter-spacing:.05em;}
 .author-info h2{margin:2px 0 0; font-family:Hahmlet,"Noto Serif","Noto Serif KR",serif; font-weight:800; font-size:clamp(30px, 7.4vw, 42px); line-height:1.12; letter-spacing:-.01em; color:#18181B;}
 .roles{list-style:none; margin:12px 0 0; padding:0; font-size:13.5px; line-height:1.66; color:#3F3F46; word-break:keep-all;}
+/* 2026-12-26: 5줄 약력 마지막 줄(천재협회 회장, 저술가 (1,165권))이 좁은 폰에서도 한 줄에 들어오도록 모바일만 미세 조정 */
+@media (max-width:480px){ .roles{font-size:13px;} .author-top{gap:12px;} }
 .author-meta{display:flex; flex-wrap:wrap; gap:4px 20px; margin:14px 0 0; padding-top:12px; border-top:1px solid rgba(24,24,27,.10); font-size:13.5px;}
 .author-meta > div{display:flex; gap:8px;}
 .author-meta dt{margin:0; color:var(--card-ink-2); font-weight:600;}
