@@ -2141,21 +2141,29 @@ window.__onCatalogCart = function(items, ono){
     return false;
   }
   function copyShareUrl(url, done){
+    /* 미니앱 화면(웹뷰)에서는 navigator.clipboard 가 막혀 있어(계좌 복사와 같은 이유) 임시 선택 상자 +
+       execCommand("copy") 를 먼저 쓴다. ybbm.net 웹에서는 clipboard API 를 먼저 쓰고 실패하면 같은 폴백으로 간다. */
     function sync(){
       var ok = false;
       try{ ok = copyTextSync(url); }catch(err){ ok = false; }
       done(!!ok);
     }
-    if(navigator.clipboard && navigator.clipboard.writeText){
+    function viaClipboard(){
+      if(!(navigator.clipboard && navigator.clipboard.writeText)) return false;
       try{
         var pr = navigator.clipboard.writeText(url);
-        if(pr && pr.then){
-          pr.then(function(){ done(true); }, function(){ sync(); });
-          return;
-        }
+        if(pr && pr.then){ pr.then(function(){ done(true); }, function(){ sync(); }); return true; }
       }catch(err){}
+      return false;
     }
-    sync();
+    var h = String(location.hostname || "").toLowerCase();
+    if(h === "ybbm.net" || h === "www.ybbm.net"){
+      if(viaClipboard()) return;
+    }
+    var ok = false;
+    try{ ok = copyTextSync(url); }catch(err){ ok = false; }
+    if(ok){ done(true); return; }
+    if(!viaClipboard()){ done(false); }
   }
   function onShareClick(){
     var b = (openId !== null) ? BY_ID[openId] : null;
