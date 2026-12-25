@@ -2314,7 +2314,11 @@ window.__onCatalogCart = function(items, ono){
   /* 책 전용 딥링크(?book=<id>) — 있으면 그 책 상세 시트를 바로 연다. 없는 ID면 조용히 일반 카탈로그 */
   var dlBook = readBookParam();
   if(dlBook !== null){
-    if(BY_ID[dlBook]){ openSheet(BY_ID[dlBook]); }
+    if(BY_ID[dlBook]){
+      openSheet(BY_ID[dlBook]);
+      /* 공유 링크로 바로 열 때는 openSheet 의 닫기 버튼 포커스 링이 화면에 보이지 않게 곧바로 포커스만 뗀다 */
+      setTimeout(function(){ try{ if(document.activeElement && document.activeElement.id === "shClose") document.activeElement.blur(); }catch(e){} }, 140);
+    }
     else { clearBookParam(); }
   }
 })();
