@@ -362,6 +362,13 @@ main{max-width:1080px; margin:0 auto;}
 .grabber{flex:0 0 auto; width:40px; height:5px; border-radius:3px; background:rgba(24,24,27,.20); margin:8px auto 0; opacity:.9;}
 .closebtn{position:absolute; top:8px; right:8px; width:44px; height:44px; border-radius:50%; border:0; background:var(--card); color:var(--card-ink); display:grid; place-items:center; cursor:pointer; z-index:2;}
 .closebtn:focus-visible{outline:2px solid #2B213E; outline-offset:2px;}
+/* 2026-12-26 상세 시트 상단 고정 줄: 닫기(×) 바로 왼쪽 '공유' 버튼 — 한 줄 */
+.sheet-head{flex:0 0 auto; height:52px;}
+.sharebtn{position:absolute; top:8px; right:56px; height:44px; padding:0 13px 0 11px; border-radius:999px; border:1px solid rgba(24,24,27,.14); background:#FFFFFF; color:#18181B; display:inline-flex; align-items:center; gap:5px; font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.01em; line-height:1; white-space:nowrap; cursor:pointer; z-index:2; box-shadow:0 2px 6px rgba(0,0,0,.05);}
+.sharebtn:active{transform:scale(.97);}
+.sharebtn:focus-visible{outline:2px solid #2B213E; outline-offset:2px;}
+.sharebtn svg{flex:0 0 auto; display:block; width:15px; height:15px; color:#2B213E;}
+.sharebtn span{display:block; line-height:1;}
 .sheet-scroll{overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:2px 20px calc(26px + env(safe-area-inset-bottom));}
 .sheet-top{display:flex; gap:16px; align-items:flex-start; padding-top:6px;}
 .sheet-cover{flex:0 0 auto; width:108px;}
@@ -695,6 +702,11 @@ body.has-cart{padding-bottom:calc(88px + env(safe-area-inset-bottom)) !important
   <button type="button" class="closebtn" id="shClose" aria-label="닫기">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
   </button>
+  <button type="button" class="sharebtn" id="shShare">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M12 4L8 8M12 4l4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="shShareLbl">공유</span>
+  </button>
+  <div class="sheet-head" aria-hidden="true"></div>
   <div class="sheet-scroll" id="shScroll">
     <div class="sheet-top">
       <div class="sheet-cover" id="shCover"></div>
@@ -2093,10 +2105,108 @@ window.__onCatalogCart = function(items, ono){
   function closeSheet(){
     if(openId === null) return;
     openId = null;
+    clearBookParam();
     sheet.classList.remove("on");
     sheet.setAttribute("aria-hidden", "true");
     if(openNoticeIdx === null && !cartOpen){ backdrop.classList.remove("on"); document.body.classList.remove("locked"); }
     if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+
+  /* ---------- 공유 · 링크 복사 · 책 전용 딥링크 (?book=<id>) — 2026-12-26 ---------- */
+  var SHARE_PUBLIC_BASE = "https://ybbm.net/";
+  /* 공유 URL 기준 주소 — ybbm.net에서는 지금 언어 경로(/en/ 등)를 그대로 두고,
+     피클 미니앱 등 다른 곳에서 열렸을 때는 카톡으로 받은 상대가 바로 열 수 있는 공개 도메인으로 만든다. */
+  function shareBaseUrl(){
+    var h = String(location.hostname || "").toLowerCase();
+    if(h === "ybbm.net" || h === "www.ybbm.net"){
+      var p = location.pathname || "/";
+      p = p.replace(/\/index\.html?$/i, "/");
+      if(p.charAt(p.length - 1) !== "/") p += "/";
+      return location.protocol + "//" + location.host + p;
+    }
+    return SHARE_PUBLIC_BASE;
+  }
+  function bookShareUrl(b){
+    return shareBaseUrl() + "?book=" + encodeURIComponent(b.id);
+  }
+  function shareAuthor(b){
+    var a = b.author || "";
+    return (typeof window.__locAuthor === "function") ? window.__locAuthor(a) : a;
+  }
+  function canShareSheet(){
+    if(!navigator.share) return false;
+    var ua = navigator.userAgent || "";
+    if(/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+    if(/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1) return true;   /* iPadOS */
+    return false;
+  }
+  function copyShareUrl(url, done){
+    function sync(){
+      var ok = false;
+      try{ ok = copyTextSync(url); }catch(err){ ok = false; }
+      done(!!ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{
+        var pr = navigator.clipboard.writeText(url);
+        if(pr && pr.then){
+          pr.then(function(){ done(true); }, function(){ sync(); });
+          return;
+        }
+      }catch(err){}
+    }
+    sync();
+  }
+  function onShareClick(){
+    var b = (openId !== null) ? BY_ID[openId] : null;
+    if(!b) return;
+    var url = bookShareUrl(b);
+    var author = shareAuthor(b);
+    var text = author ? (b.name + " - " + author) : b.name;
+    logStat("share", { id: b.id, name: b.name });
+    if(canShareSheet()){
+      var started = false;
+      try{
+        var res = navigator.share({ title: b.name, text: text, url: url });
+        if(res && res.then){
+          started = true;
+          res.then(function(){}, function(err){
+            var nm = (err && err.name) || "";
+            if(nm === "AbortError") return;   /* 공유 취소는 조용히 무시 */
+            copyShareUrl(url, function(ok){
+              showOrderToast(ok ? orderLoc("share_copied", "링크를 복사했어요")
+                                : orderLoc("share_copy_fail", "링크를 복사하지 못했습니다"));
+            });
+          });
+        }
+      }catch(err){
+        if(((err && err.name) || "") === "AbortError") return;
+        started = false;
+      }
+      if(started) return;
+    }
+    copyShareUrl(url, function(ok){
+      showOrderToast(ok ? orderLoc("share_copied", "링크를 복사했어요")
+                        : orderLoc("share_copy_fail", "링크를 복사하지 못했습니다"));
+    });
+  }
+  function readBookParam(){
+    try{
+      var m = /[?&]book=([^&#]*)/.exec(location.search || "");
+      if(!m) return null;
+      var v = m[1].replace(/\+/g, " ");
+      try{ v = decodeURIComponent(v); }catch(err){}
+      return v;
+    }catch(err){ return null; }
+  }
+  function clearBookParam(){
+    try{
+      var s = location.search || "";
+      if(!/[?&]book(=|&|$)/.test(s)) return;
+      var rest = s.replace(/^\?/, "").split("&").filter(function(x){ return x && !/^book(=|$)/.test(x); });
+      var u = location.pathname + (rest.length ? "?" + rest.join("&") : "") + (location.hash || "");
+      if(window.history && window.history.replaceState) window.history.replaceState(null, "", u);
+    }catch(err){}
   }
 
   /* ---------- 공지 게시판 (공지 칩) ---------- */
@@ -2165,6 +2275,8 @@ window.__onCatalogCart = function(items, ono){
     }
   });
   document.getElementById("shClose").addEventListener("click", closeSheet);
+  var shShareBtn = document.getElementById("shShare");
+  if(shShareBtn) shShareBtn.addEventListener("click", onShareClick);
   backdrop.addEventListener("click", function(){
     if(openNoticeIdx !== null) closeNotice();
     if(openId !== null) closeSheet();
@@ -2184,6 +2296,12 @@ window.__onCatalogCart = function(items, ono){
   updateHero();
   render();
   initCart();
+  /* 책 전용 딥링크(?book=<id>) — 있으면 그 책 상세 시트를 바로 연다. 없는 ID면 조용히 일반 카탈로그 */
+  var dlBook = readBookParam();
+  if(dlBook !== null){
+    if(BY_ID[dlBook]){ openSheet(BY_ID[dlBook]); }
+    else { clearBookParam(); }
+  }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4cf7888087642e0987c239196146cc9"}'></script><!-- End Cloudflare Web Analytics -->

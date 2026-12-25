@@ -363,6 +363,13 @@ main{max-width:1080px; margin:0 auto;}
 .grabber{flex:0 0 auto; width:40px; height:5px; border-radius:3px; background:rgba(24,24,27,.20); margin:8px auto 0; opacity:.9;}
 .closebtn{position:absolute; top:8px; right:8px; width:44px; height:44px; border-radius:50%; border:0; background:var(--card); color:var(--card-ink); display:grid; place-items:center; cursor:pointer; z-index:2;}
 .closebtn:focus-visible{outline:2px solid #2B213E; outline-offset:2px;}
+/* 2026-12-26 상세 시트 상단 고정 줄: 닫기(×) 바로 왼쪽 '공유' 버튼 — 한 줄 */
+.sheet-head{flex:0 0 auto; height:52px;}
+.sharebtn{position:absolute; top:8px; right:56px; height:44px; padding:0 13px 0 11px; border-radius:999px; border:1px solid rgba(24,24,27,.14); background:#FFFFFF; color:#18181B; display:inline-flex; align-items:center; gap:5px; font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.01em; line-height:1; white-space:nowrap; cursor:pointer; z-index:2; box-shadow:0 2px 6px rgba(0,0,0,.05);}
+.sharebtn:active{transform:scale(.97);}
+.sharebtn:focus-visible{outline:2px solid #2B213E; outline-offset:2px;}
+.sharebtn svg{flex:0 0 auto; display:block; width:15px; height:15px; color:#2B213E;}
+.sharebtn span{display:block; line-height:1;}
 .sheet-scroll{overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:2px 20px calc(26px + env(safe-area-inset-bottom));}
 .sheet-top{display:flex; gap:16px; align-items:flex-start; padding-top:6px;}
 .sheet-cover{flex:0 0 auto; width:108px;}
@@ -696,6 +703,11 @@ body.has-cart{padding-bottom:calc(88px + env(safe-area-inset-bottom)) !important
   <button type="button" class="closebtn" id="shClose" aria-label="ปิด">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
   </button>
+  <button type="button" class="sharebtn" id="shShare">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M12 4L8 8M12 4l4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="shShareLbl">แชร์</span>
+  </button>
+  <div class="sheet-head" aria-hidden="true"></div>
   <div class="sheet-scroll" id="shScroll">
     <div class="sheet-top">
       <div class="sheet-cover" id="shCover"></div>
@@ -842,7 +854,7 @@ window.__CATALOG__ = {"meta":{"asof":"2026-12-25","asof_ko":"2026년 12월 25일
 window.__NOTICES__ = [{"id": "speaker-invitation", "title": "แบบฟอร์มขอเชิญวิทยากร — ศิษยาภิบาลคิม ยอลบัง", "date": "8 ธันวาคม 2026", "datetime": "2026-12-08", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/804a21ae-1cf3-4d57-af1e-0ac0a69f4ce6", "html": "<p>หากต้องการเชิญศิษยาภิบาลคิม ยอลบัง ไปยังการประชุมคริสตจักร สัมมนาพันธกิจพระวิญญาณบริสุทธิ์ หรือการบรรยายพิเศษเรื่องการเขียนและจัดพิมพ์หนังสือ โปรดดาวน์โหลดแบบฟอร์มด้านล่างแล้วกรอกให้ครบถ้วน</p><p>โปรดระบุชื่อกิจกรรม วันเวลาที่ต้องการ สถานที่ กลุ่มผู้เข้าร่วมและจำนวนผู้เข้าร่วม หัวข้อการบรรยาย แล้วส่งมาที่ wgec211@gmail.com เราจะตรวจสอบกำหนดการแล้วตอบกลับไป</p>", "files": [{"label": "ดาวน์โหลดแบบฟอร์ม Word", "url": "https://hangyeolsa.wgec21.chatgpt.site/downloads/kim-yeolbang-speaker-invitation.docx", "primary": true}, {"label": "ดาวน์โหลดแบบฟอร์ม PDF", "url": "https://hangyeolsa.wgec21.chatgpt.site/downloads/kim-yeolbang-speaker-invitation.pdf"}, {"label": "ดูตัวอย่างแบบฟอร์ม", "image": "../notice_invitation.jpg", "alt": "ตัวอย่างแบบฟอร์มขอเชิญวิทยากร คิม ยอลบัง"}]}, {"id": "reader-iphone", "title": "วิธีอ่านหนังสืออิเล็กทรอนิกส์ (iPhone)", "date": "21 ธันวาคม 2026", "datetime": "2026-12-21", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/4cc38ebd-3279-4cd6-9018-fe2bc8a6ebac", "html": "<p>นี่คือวิธีอ่านอีบุ๊ก EPUB ของ Hangyeolsa · Wingmedia ที่ได้รับผ่าน KakaoTalk อีเมล หรือ SMS บน iPhone ก่อนอื่นโปรดตรวจสอบว่าชื่อไฟล์ลงท้ายด้วย .epub หรือไม่ ต่างจากหนังสือที่ซื้อจาก Kyobo ไฟล์จะไม่เข้าชั้นหนังสือโดยอัตโนมัติ — เพียงเปิดไฟล์ที่ได้รับโดยตรง</p><h3>① บันทึกไฟล์จากเมล KakaoTalk หรือข้อความ</h3><p>แตะไฟล์ .epub ที่แนบมาใน KakaoTalk เมล หรือข้อความ เพื่อบันทึกลง iPhone ใน KakaoTalk ให้กดไฟล์ค้างไว้หรือแตะปุ่ม «···» ที่มุมขวาบน แล้วเลือก «ส่งไปยังแอปอื่น» หรือ «บันทึกไปยังไฟล์» หากได้รับทางอีเมล ให้แตะไฟล์เพื่อบันทึก</p><h3>② ค้นหาหนังสือในแอป «ไฟล์»</h3><p>เปิดแอป «ไฟล์» บนหน้าจอหลัก (ไอคอนโฟลเดอร์สีน้ำเงิน) แล้วค้นหาหนังสือที่เพิ่งบันทึกใน «ล่าสุด» หรือ «ดาวน์โหลด»</p><h3>③ แตะ «แชร์» → เลือก «หนังสือ (Books)»</h3><p>แตะไฟล์หนังสือหรือกดค้างไว้ แตะปุ่ม «แชร์» (สี่เหลี่ยมที่มีลูกศรชี้ขึ้น) แล้วเลือก «หนังสือ» ของ Apple ในรายการแอป หากไม่มีแอป «หนังสือ» ให้ติดตั้ง «Apple Books» ฟรีจาก App Store</p><h3>④ อ่านได้ทันที</h3><p>หนังสือจะถูกบันทึกเข้าชั้นหนังสือของ «หนังสือ» โดยอัตโนมัติ แตะปกหนังสือในชั้นเพื่อเริ่มอ่านได้ทันที</p><h3>⑤ ปรับขนาดตัวอักษรและความสว่าง</h3><p>ขณะอ่าน ให้แตะกลางหน้าจอ แตะ «Aa» (ขนาดตัวอักษร) ด้านบนเพื่อขยายตัวอักษร แล้วเลื่อนแถบความสว่างบนหน้าจอเดียวกันเพื่อปรับความสว่าง เปลี่ยนสีพื้นหลัง (สว่าง มืด ซีเปีย) ได้ที่นี่เช่นกัน สารบัญและบุ๊กมาร์กจะแสดงเมื่อแตะปุ่ม «≡» ที่มุมซ้ายบน</p><h3>แอปอ่านหนังสืออื่น ๆ</h3><p>คุณสามารถใช้แอปอีบุ๊ก เช่น Kyobo eBook, RIDI หรือ Millie แทนแอป «หนังสือ» ของ iPhone ได้ ในกรณีนั้นให้เปิด «คลังหนังสือของฉัน» ในแอปนั้น แตะ «นำเข้าไฟล์ (อัปโหลด)» แล้วเลือกไฟล์ .epub ที่บันทึกไว้</p><p class=\"tip\">หากเปิดไฟล์ไม่ได้ โปรดตรวจสอบก่อนว่าชื่อไฟล์ลงท้ายด้วย .epub และการดาวน์โหลดเสร็จสิ้นแล้ว</p>", "files": []}, {"id": "reader-galaxy", "title": "วิธีอ่านหนังสืออิเล็กทรอนิกส์ (Galaxy)", "date": "21 ธันวาคม 2026", "datetime": "2026-12-21", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/4cc38ebd-3279-4cd6-9018-fe2bc8a6ebac", "html": "<p>นี่คือวิธีอ่านอีบุ๊ก EPUB ของ Hangyeolsa · Wingmedia ที่ได้รับผ่าน KakaoTalk อีเมล หรือ SMS บนโทรศัพท์ Galaxy (Android) ก่อนอื่นโปรดตรวจสอบว่าชื่อไฟล์ลงท้ายด้วย .epub หรือไม่</p><h3>① ติดตั้งแอปจาก Play Store</h3><p>เปิด Play Store ค้นหา «Google Play Books» แล้วติดตั้งฟรี คุณสามารถใช้ Kyobo eBook หรือ RIDI ก็ได้</p><h3>② บันทึกไฟล์จากเมล KakaoTalk หรือข้อความ</h3><p>แตะไฟล์ .epub ที่ได้รับผ่าน KakaoTalk เมล หรือ SMS เพื่อบันทึก ใน KakaoTalk ให้กดไฟล์ค้างไว้แล้วเลือก «เปิดด้วยแอปอื่น» หรือบันทึก ไฟล์ที่บันทึกไว้จะอยู่ในแอป «ไฟล์ของฉัน» → โฟลเดอร์ «ดาวน์โหลด»</p><h3>③ แตะไฟล์และเปิดด้วย «Google Play Books»</h3><p>ค้นหาไฟล์ .epub ในแอป «ไฟล์ของฉัน» แตะไฟล์ แล้วเลือก Google Play Books จากรายการ «เปิดด้วย» หรือจะเปิดแอป Google Play Books ก่อนแล้วจึงอัปโหลดหนังสือผ่าน «คลัง» → «อัปโหลดไฟล์» ก็ได้</p><h3>④ อ่านได้ทันที</h3><p>เมื่อหนังสือเข้าสู่คลังแล้ว ให้แตะปกหนังสือเพื่ออ่านได้ทันที</p><h3>⑤ ปรับขนาดตัวอักษรและความสว่าง</h3><p>แตะกลางหน้าจอการอ่านเพื่อเปิดเมนู แตะ «Aa» หรือ «ขนาดตัวอักษร» ด้านบนเพื่อขยายตัวอักษร แล้วเลื่อนแถบความสว่างที่ปรากฏขึ้น เปลี่ยนสีพื้นหลัง (สว่าง มืด ซีเปีย) ได้ในเมนูเดียวกัน สารบัญและบุ๊กมาร์กจะแสดงเมื่อแตะปุ่ม «≡» ที่มุมซ้ายบน</p><h3>แอปอ่านหนังสืออื่น ๆ</h3><p>หากใช้ Kyobo eBook หรือ RIDI ก็สามารถไปที่ «คลังหนังสือของฉัน → นำเข้าไฟล์ (อัปโหลด)» แล้วเลือกไฟล์ .epub เพื่ออ่านได้เช่นเดียวกัน</p><p class=\"tip\">หากไม่เห็นไฟล์ ให้ตรวจสอบในแอป «ไฟล์ของฉัน» → «ดาวน์โหลด» ว่าชื่อไฟล์ลงท้ายด้วย .epub หรือไม่</p>", "files": []}, {"id": "add-to-home", "title": "วิธีเพิ่มไว้ที่หน้าจอโฮมหรือหน้าจอคอมพิวเตอร์", "date": "22 ธันวาคม 2026", "datetime": "2026-12-22", "source_url": "https://ybbm.net/", "html": "<p>เก็บ ybbm.net ไว้ที่หน้าจอโฮมหรือหน้าจอคอมพิวเตอร์เหมือนแอป ก็เปิดได้ด้วยการแตะครั้งเดียว ไม่ต้องค้นหาที่อยู่อีก</p><h3>1. iPhone (Safari)</h3><p>1) เปิด https://ybbm.net ใน Safari</p><p>2) แตะปุ่มแชร์ (□↑) ตรงกลางด้านล่างของหน้าจอ (iOS รุ่นใหม่: ≡ ทางซ้ายของช่องที่อยู่ → แชร์)</p><p>3) เลื่อนรายการลงมาแล้วแตะ «เพิ่มไปยังหน้าจอโฮม»</p><p>4) แตะ «เพิ่ม» ที่มุมขวาบน ไอคอนจะปรากฏบนหน้าจอโฮมของ iPhone</p><h3>2. Galaxy · Android (Chrome · Samsung Internet)</h3><p>1) เปิด https://ybbm.net ด้วยเบราว์เซอร์</p><p>2) แตะเมนู (⋮ หรือ ≡) ที่มุมขวาบน</p><p>3) แตะ «เพิ่มไปยังหน้าจอหลัก» (หรือ «เพิ่มหน้าปัจจุบัน → หน้าจอหลัก»)</p><p>4) แตะ «เพิ่ม» ไอคอนจะปรากฏบนหน้าจอโฮมของโทรศัพท์</p><h3>3. โน้ตบุ๊ก · คอมพิวเตอร์ (Chrome · Edge)</h3><p>1) เปิด https://ybbm.net ด้วย Chrome หรือ Edge</p><p>2) ที่แถบที่อยู่ กด ⋮ (เมนู) → «ส่ง บันทึก และแชร์» (หรือ «เครื่องมืออื่น ๆ») → «สร้างทางลัด»</p><p>3) ติ๊ก «เปิดเป็นหน้าต่าง» แล้วกด «สร้าง» ไอคอนจะปรากฏบนหน้าจอคอมพิวเตอร์และเปิดเหมือนแอป</p><p class=\"tip\">เคล็ดลับ: หากเปิดหน้าจากใน KakaoTalk เมนูด้านบนอาจไม่แสดง ให้แตะ «เปิดในเบราว์เซอร์อื่น» ที่มุมขวาล่างเพื่อเปิด Safari หรือ Chrome ก่อน แล้วจึงเพิ่ม</p>", "files": [{"image": "../notice_install_guide.jpg", "alt": "ภาพคู่มือวิธีเพิ่มไว้ที่หน้าจอโฮมหรือหน้าจอคอมพิวเตอร์", "cls": "nf-guide"}, {"image": "../notice_qr_card.jpg", "alt": "การ์ด QR ไปยัง ybbm.net", "cls": "nf-qr"}, {"label": "บันทึกภาพคู่มือ (JPG)", "url": "../notice_install_guide.jpg", "download": true}, {"label": "บันทึกการ์ด QR (JPG)", "url": "../notice_qr_card.jpg", "download": true}, {"label": "บันทึกรหัส QR สำหรับพิมพ์ (PNG)", "url": "../notice_qr_code.png", "download": true}]}];
 </script>
 <script>
-window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " และคณะ", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "ศาสนา", "기독교": "คริสต์", "자기계발": "พัฒนาตนเอง", "경영.경제": "บริหารและเศรษฐกิจ", "창의력": "ความคิดสร้างสรรค์", "성공학": "ความสำเร็จ", "경제일반": "เศรษฐกิจทั่วไป", "인간관계": "มนุษยสัมพันธ์", "직장생활": "ชีวิตการทำงาน"}, "bundle_tag": "รวมเล่ม", "paper_tag": "ฉบับพิมพ์", "bundle_label": "รวมเล่ม", "all_label": "ทั้งหมด", "author_k": "คิม ยอลบัง", "author_s": "คิม ซารา", "who_k": "หนังสือของคิม ยอลบัง", "who_s": "หนังสือของคิม ซารา", "who_all": "หนังสือทั้งหมดของคิม ยอลบัง · คิม ซารา", "ebook": "หนังสือ", "key_label": "เลขที่หนังสือ ", "preparing": "เร็ว ๆ นี้", "disc10": " · ลด 10% ", "src_lib_prefix": "หอสมุดแห่งชาติ", "src_see_at": " — ดู", "src_map": [["국립중앙도서관", "หอสมุดแห่งชาติเกาหลี"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " (ฉบับปี)"]], "notice_open": " — เปิดประกาศ", "notice_unit": " รายการ", "soon_bundle": "กำลังเตรียมรายการรวมเล่ม", "soon_desc": "โปรดกลับมาดูอีกครั้งในไม่ช้า — เรากำลังจัดทำใกล้เสร็จแล้ว", "more_btn": "ดูเพิ่มอีก {n} เล่ม · เหลือ {r}", "count_filtered": " เล่ม <span style=\"opacity:.8\">/ ทั้งหมด {base}</span>", "regular_price": "ราคาปก", "sale_label": "ราคาลด 10%", "bookid_bundle": "รวมเล่ม · หนังสือของคิม ยอลบัง · Hangyeolsa", "bookid_grp": "{grp} — เล่มที่ {no} จาก {total}", "buy_note_fmt": "{fmt} · หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "buy_note_plain": "หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "tile_aria": ", ราคาปก {price}, ลด 10% {sale}", "copied": "คัดลอกแล้ว ✓", "copy_hold": "กดค้างเพื่อคัดลอก", "copy_btn": "คัดลอกเลขบัญชี", "toast_order_mail": "หากแอปอีเมลไม่เปิด ให้วางข้อความในแอป Naver หรือ Gmail (wgec211@gmail.com)", "toast_order_copied": "คัดลอกรายละเอียดคำสั่งซื้อแล้ว! วางใน Naver, Gmail หรือ SMS", "toast_order_copy_fail": "คัดลอกไม่สำเร็จ โปรดลองอีกครั้ง", "fmt_epub": "EPUB · ดาวน์โหลดหลังซื้อ", "fmt_pdf": "PDF · ดาวน์โหลดหลังซื้อ", "fmt_pdfs": "PDF · อ่านแบบสตรีมมิง", "subchip_label": "กรองฉบับแปลตามภาษา", "lang_en": "อังกฤษ", "lang_ja": "ญี่ปุ่น", "lang_pt": "โปรตุเกส", "lang_zh": "จีน", "lang_es": "สเปน", "lang_ru": "รัสเซีย", "lang_he": "ฮีบรู", "cart_add": "ใส่ตะกร้า", "cart_added": "เพิ่มแล้ว ✓", "cart_added_toast": "เพิ่มลงตะกร้าแล้ว", "cart_removed_toast": "นำออกจากตะกร้าแล้ว", "cart_cleared_toast": "ล้างตะกร้าแล้ว", "cart_count_fmt": "{n} เล่ม", "cart_remove": "ลบ", "cart_etal": " (และอีก {n} เล่ม)", "orderno_copied": "คัดลอกเลขที่คำสั่งซื้อแล้ว", "mail_subject": "[คำสั่งซื้อ ybbm.net] ", "mail_greeting": "สวัสดีครับ/ค่ะ ฉันต้องการสั่งซื้อหนังสือด้านล่าง", "mail_title": "ชื่อหนังสือ: ", "mail_author": "ผู้เขียน: ", "mail_amount": "จำนวนเงิน: {sale} (ราคาปก {list} · ลด 10%)", "mail_paid": "การชำระเงิน: โอนแล้ว", "mail_depositor": "ชื่อผู้โอน: ", "mail_file": "ไฟล์ที่จะได้รับ: EPUB (ส่งกลับมาที่อีเมลนี้)", "mail_closing": "ขอบคุณครับ/ค่ะ", "mail_to_label": "ถึง: ", "mail_subject_label": "หัวเรื่อง: ", "mail_orderno": "เลขที่คำสั่งซื้อ: ", "mail_total": "ยอดรวม: ", "mail_books": "หนังสือ ({n} เล่ม): ", "empty_title": "ไม่พบหนังสือ", "empty_desc": "ลองค้นหาอีกครั้งด้วยส่วนหนึ่งของชื่อเรื่องหรือชื่อผู้เขียน", "chip_other": "อื่นๆ", "chip_translation": "ฉบับแปล", "subchip_all": "ทั้งหมด", "status_on_sale": "มีจำหน่าย", "src_default": "ร้านค้า"};
+window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " และคณะ", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "ศาสนา", "기독교": "คริสต์", "자기계발": "พัฒนาตนเอง", "경영.경제": "บริหารและเศรษฐกิจ", "창의력": "ความคิดสร้างสรรค์", "성공학": "ความสำเร็จ", "경제일반": "เศรษฐกิจทั่วไป", "인간관계": "มนุษยสัมพันธ์", "직장생활": "ชีวิตการทำงาน"}, "bundle_tag": "รวมเล่ม", "paper_tag": "ฉบับพิมพ์", "bundle_label": "รวมเล่ม", "all_label": "ทั้งหมด", "author_k": "คิม ยอลบัง", "author_s": "คิม ซารา", "who_k": "หนังสือของคิม ยอลบัง", "who_s": "หนังสือของคิม ซารา", "who_all": "หนังสือทั้งหมดของคิม ยอลบัง · คิม ซารา", "ebook": "หนังสือ", "key_label": "เลขที่หนังสือ ", "preparing": "เร็ว ๆ นี้", "disc10": " · ลด 10% ", "src_lib_prefix": "หอสมุดแห่งชาติ", "src_see_at": " — ดู", "src_map": [["국립중앙도서관", "หอสมุดแห่งชาติเกาหลี"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " (ฉบับปี)"]], "notice_open": " — เปิดประกาศ", "notice_unit": " รายการ", "soon_bundle": "กำลังเตรียมรายการรวมเล่ม", "soon_desc": "โปรดกลับมาดูอีกครั้งในไม่ช้า — เรากำลังจัดทำใกล้เสร็จแล้ว", "more_btn": "ดูเพิ่มอีก {n} เล่ม · เหลือ {r}", "count_filtered": " เล่ม <span style=\"opacity:.8\">/ ทั้งหมด {base}</span>", "regular_price": "ราคาปก", "sale_label": "ราคาลด 10%", "bookid_bundle": "รวมเล่ม · หนังสือของคิม ยอลบัง · Hangyeolsa", "bookid_grp": "{grp} — เล่มที่ {no} จาก {total}", "buy_note_fmt": "{fmt} · หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "buy_note_plain": "หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "tile_aria": ", ราคาปก {price}, ลด 10% {sale}", "copied": "คัดลอกแล้ว ✓", "copy_hold": "กดค้างเพื่อคัดลอก", "copy_btn": "คัดลอกเลขบัญชี", "toast_order_mail": "หากแอปอีเมลไม่เปิด ให้วางข้อความในแอป Naver หรือ Gmail (wgec211@gmail.com)", "toast_order_copied": "คัดลอกรายละเอียดคำสั่งซื้อแล้ว! วางใน Naver, Gmail หรือ SMS", "toast_order_copy_fail": "คัดลอกไม่สำเร็จ โปรดลองอีกครั้ง", "fmt_epub": "EPUB · ดาวน์โหลดหลังซื้อ", "fmt_pdf": "PDF · ดาวน์โหลดหลังซื้อ", "fmt_pdfs": "PDF · อ่านแบบสตรีมมิง", "subchip_label": "กรองฉบับแปลตามภาษา", "lang_en": "อังกฤษ", "lang_ja": "ญี่ปุ่น", "lang_pt": "โปรตุเกส", "lang_zh": "จีน", "lang_es": "สเปน", "lang_ru": "รัสเซีย", "lang_he": "ฮีบรู", "cart_add": "ใส่ตะกร้า", "cart_added": "เพิ่มแล้ว ✓", "cart_added_toast": "เพิ่มลงตะกร้าแล้ว", "cart_removed_toast": "นำออกจากตะกร้าแล้ว", "cart_cleared_toast": "ล้างตะกร้าแล้ว", "cart_count_fmt": "{n} เล่ม", "cart_remove": "ลบ", "cart_etal": " (และอีก {n} เล่ม)", "orderno_copied": "คัดลอกเลขที่คำสั่งซื้อแล้ว", "share_copied": "คัดลอกลิงก์แล้ว", "share_copy_fail": "คัดลอกลิงก์ไม่สำเร็จ", "mail_subject": "[คำสั่งซื้อ ybbm.net] ", "mail_greeting": "สวัสดีครับ/ค่ะ ฉันต้องการสั่งซื้อหนังสือด้านล่าง", "mail_title": "ชื่อหนังสือ: ", "mail_author": "ผู้เขียน: ", "mail_amount": "จำนวนเงิน: {sale} (ราคาปก {list} · ลด 10%)", "mail_paid": "การชำระเงิน: โอนแล้ว", "mail_depositor": "ชื่อผู้โอน: ", "mail_file": "ไฟล์ที่จะได้รับ: EPUB (ส่งกลับมาที่อีเมลนี้)", "mail_closing": "ขอบคุณครับ/ค่ะ", "mail_to_label": "ถึง: ", "mail_subject_label": "หัวเรื่อง: ", "mail_orderno": "เลขที่คำสั่งซื้อ: ", "mail_total": "ยอดรวม: ", "mail_books": "หนังสือ ({n} เล่ม): ", "empty_title": "ไม่พบหนังสือ", "empty_desc": "ลองค้นหาอีกครั้งด้วยส่วนหนึ่งของชื่อเรื่องหรือชื่อผู้เขียน", "chip_other": "อื่นๆ", "chip_translation": "ฉบับแปล", "subchip_all": "ทั้งหมด", "status_on_sale": "มีจำหน่าย", "src_default": "ร้านค้า"};
 (function(){
   var L = window.__LOC__;
   window.__locAuthor = function(s){
@@ -874,7 +886,7 @@ window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " และคณะ", "pub": {
    문자 책주문(sms:)은 접힌 '한국 내 독자' 영역용이라 한국어 본문을 그대로 채운다. */
 window.__onCatalogSheet = function(b){
   var MAIL_TO = "wgec211@gmail.com";
-  var L = {"cur_prefix": "KRW ", "et_al": " และคณะ", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "ศาสนา", "기독교": "คริสต์", "자기계발": "พัฒนาตนเอง", "경영.경제": "บริหารและเศรษฐกิจ", "창의력": "ความคิดสร้างสรรค์", "성공학": "ความสำเร็จ", "경제일반": "เศรษฐกิจทั่วไป", "인간관계": "มนุษยสัมพันธ์", "직장생활": "ชีวิตการทำงาน"}, "bundle_tag": "รวมเล่ม", "paper_tag": "ฉบับพิมพ์", "bundle_label": "รวมเล่ม", "all_label": "ทั้งหมด", "author_k": "คิม ยอลบัง", "author_s": "คิม ซารา", "who_k": "หนังสือของคิม ยอลบัง", "who_s": "หนังสือของคิม ซารา", "who_all": "หนังสือทั้งหมดของคิม ยอลบัง · คิม ซารา", "ebook": "หนังสือ", "key_label": "เลขที่หนังสือ ", "preparing": "เร็ว ๆ นี้", "disc10": " · ลด 10% ", "src_lib_prefix": "หอสมุดแห่งชาติ", "src_see_at": " — ดู", "src_map": [["국립중앙도서관", "หอสมุดแห่งชาติเกาหลี"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " (ฉบับปี)"]], "notice_open": " — เปิดประกาศ", "notice_unit": " รายการ", "soon_bundle": "กำลังเตรียมรายการรวมเล่ม", "soon_desc": "โปรดกลับมาดูอีกครั้งในไม่ช้า — เรากำลังจัดทำใกล้เสร็จแล้ว", "more_btn": "ดูเพิ่มอีก {n} เล่ม · เหลือ {r}", "count_filtered": " เล่ม <span style=\"opacity:.8\">/ ทั้งหมด {base}</span>", "regular_price": "ราคาปก", "sale_label": "ราคาลด 10%", "bookid_bundle": "รวมเล่ม · หนังสือของคิม ยอลบัง · Hangyeolsa", "bookid_grp": "{grp} — เล่มที่ {no} จาก {total}", "buy_note_fmt": "{fmt} · หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "buy_note_plain": "หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "tile_aria": ", ราคาปก {price}, ลด 10% {sale}", "copied": "คัดลอกแล้ว ✓", "copy_hold": "กดค้างเพื่อคัดลอก", "copy_btn": "คัดลอกเลขบัญชี", "toast_order_mail": "หากแอปอีเมลไม่เปิด ให้วางข้อความในแอป Naver หรือ Gmail (wgec211@gmail.com)", "toast_order_copied": "คัดลอกรายละเอียดคำสั่งซื้อแล้ว! วางใน Naver, Gmail หรือ SMS", "toast_order_copy_fail": "คัดลอกไม่สำเร็จ โปรดลองอีกครั้ง", "fmt_epub": "EPUB · ดาวน์โหลดหลังซื้อ", "fmt_pdf": "PDF · ดาวน์โหลดหลังซื้อ", "fmt_pdfs": "PDF · อ่านแบบสตรีมมิง", "subchip_label": "กรองฉบับแปลตามภาษา", "lang_en": "อังกฤษ", "lang_ja": "ญี่ปุ่น", "lang_pt": "โปรตุเกส", "lang_zh": "จีน", "lang_es": "สเปน", "lang_ru": "รัสเซีย", "lang_he": "ฮีบรู", "cart_add": "ใส่ตะกร้า", "cart_added": "เพิ่มแล้ว ✓", "cart_added_toast": "เพิ่มลงตะกร้าแล้ว", "cart_removed_toast": "นำออกจากตะกร้าแล้ว", "cart_cleared_toast": "ล้างตะกร้าแล้ว", "cart_count_fmt": "{n} เล่ม", "cart_remove": "ลบ", "cart_etal": " (และอีก {n} เล่ม)", "orderno_copied": "คัดลอกเลขที่คำสั่งซื้อแล้ว", "mail_subject": "[คำสั่งซื้อ ybbm.net] ", "mail_greeting": "สวัสดีครับ/ค่ะ ฉันต้องการสั่งซื้อหนังสือด้านล่าง", "mail_title": "ชื่อหนังสือ: ", "mail_author": "ผู้เขียน: ", "mail_amount": "จำนวนเงิน: {sale} (ราคาปก {list} · ลด 10%)", "mail_paid": "การชำระเงิน: โอนแล้ว", "mail_depositor": "ชื่อผู้โอน: ", "mail_file": "ไฟล์ที่จะได้รับ: EPUB (ส่งกลับมาที่อีเมลนี้)", "mail_closing": "ขอบคุณครับ/ค่ะ", "mail_to_label": "ถึง: ", "mail_subject_label": "หัวเรื่อง: ", "mail_orderno": "เลขที่คำสั่งซื้อ: ", "mail_total": "ยอดรวม: ", "mail_books": "หนังสือ ({n} เล่ม): ", "empty_title": "ไม่พบหนังสือ", "empty_desc": "ลองค้นหาอีกครั้งด้วยส่วนหนึ่งของชื่อเรื่องหรือชื่อผู้เขียน", "chip_other": "อื่นๆ", "chip_translation": "ฉบับแปล", "subchip_all": "ทั้งหมด", "status_on_sale": "มีจำหน่าย", "src_default": "ร้านค้า"};
+  var L = {"cur_prefix": "KRW ", "et_al": " และคณะ", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "ศาสนา", "기독교": "คริสต์", "자기계발": "พัฒนาตนเอง", "경영.경제": "บริหารและเศรษฐกิจ", "창의력": "ความคิดสร้างสรรค์", "성공학": "ความสำเร็จ", "경제일반": "เศรษฐกิจทั่วไป", "인간관계": "มนุษยสัมพันธ์", "직장생활": "ชีวิตการทำงาน"}, "bundle_tag": "รวมเล่ม", "paper_tag": "ฉบับพิมพ์", "bundle_label": "รวมเล่ม", "all_label": "ทั้งหมด", "author_k": "คิม ยอลบัง", "author_s": "คิม ซารา", "who_k": "หนังสือของคิม ยอลบัง", "who_s": "หนังสือของคิม ซารา", "who_all": "หนังสือทั้งหมดของคิม ยอลบัง · คิม ซารา", "ebook": "หนังสือ", "key_label": "เลขที่หนังสือ ", "preparing": "เร็ว ๆ นี้", "disc10": " · ลด 10% ", "src_lib_prefix": "หอสมุดแห่งชาติ", "src_see_at": " — ดู", "src_map": [["국립중앙도서관", "หอสมุดแห่งชาติเกาหลี"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " (ฉบับปี)"]], "notice_open": " — เปิดประกาศ", "notice_unit": " รายการ", "soon_bundle": "กำลังเตรียมรายการรวมเล่ม", "soon_desc": "โปรดกลับมาดูอีกครั้งในไม่ช้า — เรากำลังจัดทำใกล้เสร็จแล้ว", "more_btn": "ดูเพิ่มอีก {n} เล่ม · เหลือ {r}", "count_filtered": " เล่ม <span style=\"opacity:.8\">/ ทั้งหมด {base}</span>", "regular_price": "ราคาปก", "sale_label": "ราคาลด 10%", "bookid_bundle": "รวมเล่ม · หนังสือของคิม ยอลบัง · Hangyeolsa", "bookid_grp": "{grp} — เล่มที่ {no} จาก {total}", "buy_note_fmt": "{fmt} · หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "buy_note_plain": "หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "tile_aria": ", ราคาปก {price}, ลด 10% {sale}", "copied": "คัดลอกแล้ว ✓", "copy_hold": "กดค้างเพื่อคัดลอก", "copy_btn": "คัดลอกเลขบัญชี", "toast_order_mail": "หากแอปอีเมลไม่เปิด ให้วางข้อความในแอป Naver หรือ Gmail (wgec211@gmail.com)", "toast_order_copied": "คัดลอกรายละเอียดคำสั่งซื้อแล้ว! วางใน Naver, Gmail หรือ SMS", "toast_order_copy_fail": "คัดลอกไม่สำเร็จ โปรดลองอีกครั้ง", "fmt_epub": "EPUB · ดาวน์โหลดหลังซื้อ", "fmt_pdf": "PDF · ดาวน์โหลดหลังซื้อ", "fmt_pdfs": "PDF · อ่านแบบสตรีมมิง", "subchip_label": "กรองฉบับแปลตามภาษา", "lang_en": "อังกฤษ", "lang_ja": "ญี่ปุ่น", "lang_pt": "โปรตุเกส", "lang_zh": "จีน", "lang_es": "สเปน", "lang_ru": "รัสเซีย", "lang_he": "ฮีบรู", "cart_add": "ใส่ตะกร้า", "cart_added": "เพิ่มแล้ว ✓", "cart_added_toast": "เพิ่มลงตะกร้าแล้ว", "cart_removed_toast": "นำออกจากตะกร้าแล้ว", "cart_cleared_toast": "ล้างตะกร้าแล้ว", "cart_count_fmt": "{n} เล่ม", "cart_remove": "ลบ", "cart_etal": " (และอีก {n} เล่ม)", "orderno_copied": "คัดลอกเลขที่คำสั่งซื้อแล้ว", "share_copied": "คัดลอกลิงก์แล้ว", "share_copy_fail": "คัดลอกลิงก์ไม่สำเร็จ", "mail_subject": "[คำสั่งซื้อ ybbm.net] ", "mail_greeting": "สวัสดีครับ/ค่ะ ฉันต้องการสั่งซื้อหนังสือด้านล่าง", "mail_title": "ชื่อหนังสือ: ", "mail_author": "ผู้เขียน: ", "mail_amount": "จำนวนเงิน: {sale} (ราคาปก {list} · ลด 10%)", "mail_paid": "การชำระเงิน: โอนแล้ว", "mail_depositor": "ชื่อผู้โอน: ", "mail_file": "ไฟล์ที่จะได้รับ: EPUB (ส่งกลับมาที่อีเมลนี้)", "mail_closing": "ขอบคุณครับ/ค่ะ", "mail_to_label": "ถึง: ", "mail_subject_label": "หัวเรื่อง: ", "mail_orderno": "เลขที่คำสั่งซื้อ: ", "mail_total": "ยอดรวม: ", "mail_books": "หนังสือ ({n} เล่ม): ", "empty_title": "ไม่พบหนังสือ", "empty_desc": "ลองค้นหาอีกครั้งด้วยส่วนหนึ่งของชื่อเรื่องหรือชื่อผู้เขียน", "chip_other": "อื่นๆ", "chip_translation": "ฉบับแปล", "subchip_all": "ทั้งหมด", "status_on_sale": "มีจำหน่าย", "src_default": "ร้านค้า"};
   var ONO = window.__orderNo || "";
   function subjWithOno(base, ono){
     var s = String(base || "").replace(/\s+$/, "");
@@ -952,7 +964,7 @@ window.__onCatalogSheet = function(b){
 /* 장바구니(여러 권 한 번에 주문): 이메일 본문은 페이지 언어, 문자 본문은 한국 내 독자용 한국어 */
 window.__onCatalogCart = function(items, ono){
   if(!items || !items.length) return;
-  var L = {"cur_prefix": "KRW ", "et_al": " และคณะ", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "ศาสนา", "기독교": "คริสต์", "자기계발": "พัฒนาตนเอง", "경영.경제": "บริหารและเศรษฐกิจ", "창의력": "ความคิดสร้างสรรค์", "성공학": "ความสำเร็จ", "경제일반": "เศรษฐกิจทั่วไป", "인간관계": "มนุษยสัมพันธ์", "직장생활": "ชีวิตการทำงาน"}, "bundle_tag": "รวมเล่ม", "paper_tag": "ฉบับพิมพ์", "bundle_label": "รวมเล่ม", "all_label": "ทั้งหมด", "author_k": "คิม ยอลบัง", "author_s": "คิม ซารา", "who_k": "หนังสือของคิม ยอลบัง", "who_s": "หนังสือของคิม ซารา", "who_all": "หนังสือทั้งหมดของคิม ยอลบัง · คิม ซารา", "ebook": "หนังสือ", "key_label": "เลขที่หนังสือ ", "preparing": "เร็ว ๆ นี้", "disc10": " · ลด 10% ", "src_lib_prefix": "หอสมุดแห่งชาติ", "src_see_at": " — ดู", "src_map": [["국립중앙도서관", "หอสมุดแห่งชาติเกาหลี"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " (ฉบับปี)"]], "notice_open": " — เปิดประกาศ", "notice_unit": " รายการ", "soon_bundle": "กำลังเตรียมรายการรวมเล่ม", "soon_desc": "โปรดกลับมาดูอีกครั้งในไม่ช้า — เรากำลังจัดทำใกล้เสร็จแล้ว", "more_btn": "ดูเพิ่มอีก {n} เล่ม · เหลือ {r}", "count_filtered": " เล่ม <span style=\"opacity:.8\">/ ทั้งหมด {base}</span>", "regular_price": "ราคาปก", "sale_label": "ราคาลด 10%", "bookid_bundle": "รวมเล่ม · หนังสือของคิม ยอลบัง · Hangyeolsa", "bookid_grp": "{grp} — เล่มที่ {no} จาก {total}", "buy_note_fmt": "{fmt} · หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "buy_note_plain": "หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "tile_aria": ", ราคาปก {price}, ลด 10% {sale}", "copied": "คัดลอกแล้ว ✓", "copy_hold": "กดค้างเพื่อคัดลอก", "copy_btn": "คัดลอกเลขบัญชี", "toast_order_mail": "หากแอปอีเมลไม่เปิด ให้วางข้อความในแอป Naver หรือ Gmail (wgec211@gmail.com)", "toast_order_copied": "คัดลอกรายละเอียดคำสั่งซื้อแล้ว! วางใน Naver, Gmail หรือ SMS", "toast_order_copy_fail": "คัดลอกไม่สำเร็จ โปรดลองอีกครั้ง", "fmt_epub": "EPUB · ดาวน์โหลดหลังซื้อ", "fmt_pdf": "PDF · ดาวน์โหลดหลังซื้อ", "fmt_pdfs": "PDF · อ่านแบบสตรีมมิง", "subchip_label": "กรองฉบับแปลตามภาษา", "lang_en": "อังกฤษ", "lang_ja": "ญี่ปุ่น", "lang_pt": "โปรตุเกส", "lang_zh": "จีน", "lang_es": "สเปน", "lang_ru": "รัสเซีย", "lang_he": "ฮีบรู", "cart_add": "ใส่ตะกร้า", "cart_added": "เพิ่มแล้ว ✓", "cart_added_toast": "เพิ่มลงตะกร้าแล้ว", "cart_removed_toast": "นำออกจากตะกร้าแล้ว", "cart_cleared_toast": "ล้างตะกร้าแล้ว", "cart_count_fmt": "{n} เล่ม", "cart_remove": "ลบ", "cart_etal": " (และอีก {n} เล่ม)", "orderno_copied": "คัดลอกเลขที่คำสั่งซื้อแล้ว", "mail_subject": "[คำสั่งซื้อ ybbm.net] ", "mail_greeting": "สวัสดีครับ/ค่ะ ฉันต้องการสั่งซื้อหนังสือด้านล่าง", "mail_title": "ชื่อหนังสือ: ", "mail_author": "ผู้เขียน: ", "mail_amount": "จำนวนเงิน: {sale} (ราคาปก {list} · ลด 10%)", "mail_paid": "การชำระเงิน: โอนแล้ว", "mail_depositor": "ชื่อผู้โอน: ", "mail_file": "ไฟล์ที่จะได้รับ: EPUB (ส่งกลับมาที่อีเมลนี้)", "mail_closing": "ขอบคุณครับ/ค่ะ", "mail_to_label": "ถึง: ", "mail_subject_label": "หัวเรื่อง: ", "mail_orderno": "เลขที่คำสั่งซื้อ: ", "mail_total": "ยอดรวม: ", "mail_books": "หนังสือ ({n} เล่ม): ", "empty_title": "ไม่พบหนังสือ", "empty_desc": "ลองค้นหาอีกครั้งด้วยส่วนหนึ่งของชื่อเรื่องหรือชื่อผู้เขียน", "chip_other": "อื่นๆ", "chip_translation": "ฉบับแปล", "subchip_all": "ทั้งหมด", "status_on_sale": "มีจำหน่าย", "src_default": "ร้านค้า"};
+  var L = {"cur_prefix": "KRW ", "et_al": " และคณะ", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "ศาสนา", "기독교": "คริสต์", "자기계발": "พัฒนาตนเอง", "경영.경제": "บริหารและเศรษฐกิจ", "창의력": "ความคิดสร้างสรรค์", "성공학": "ความสำเร็จ", "경제일반": "เศรษฐกิจทั่วไป", "인간관계": "มนุษยสัมพันธ์", "직장생활": "ชีวิตการทำงาน"}, "bundle_tag": "รวมเล่ม", "paper_tag": "ฉบับพิมพ์", "bundle_label": "รวมเล่ม", "all_label": "ทั้งหมด", "author_k": "คิม ยอลบัง", "author_s": "คิม ซารา", "who_k": "หนังสือของคิม ยอลบัง", "who_s": "หนังสือของคิม ซารา", "who_all": "หนังสือทั้งหมดของคิม ยอลบัง · คิม ซารา", "ebook": "หนังสือ", "key_label": "เลขที่หนังสือ ", "preparing": "เร็ว ๆ นี้", "disc10": " · ลด 10% ", "src_lib_prefix": "หอสมุดแห่งชาติ", "src_see_at": " — ดู", "src_map": [["국립중앙도서관", "หอสมุดแห่งชาติเกาหลี"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " (ฉบับปี)"]], "notice_open": " — เปิดประกาศ", "notice_unit": " รายการ", "soon_bundle": "กำลังเตรียมรายการรวมเล่ม", "soon_desc": "โปรดกลับมาดูอีกครั้งในไม่ช้า — เรากำลังจัดทำใกล้เสร็จแล้ว", "more_btn": "ดูเพิ่มอีก {n} เล่ม · เหลือ {r}", "count_filtered": " เล่ม <span style=\"opacity:.8\">/ ทั้งหมด {base}</span>", "regular_price": "ราคาปก", "sale_label": "ราคาลด 10%", "bookid_bundle": "รวมเล่ม · หนังสือของคิม ยอลบัง · Hangyeolsa", "bookid_grp": "{grp} — เล่มที่ {no} จาก {total}", "buy_note_fmt": "{fmt} · หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "buy_note_plain": "หลังยืนยันการชำระเงิน ไฟล์จะถูกส่งทางอีเมลภายใน 24 ชั่วโมง ผู้อ่านต่างประเทศ: คำแนะนำการชำระเงิน (PayPal / โอนเงินระหว่างประเทศ) ทางอีเมล", "tile_aria": ", ราคาปก {price}, ลด 10% {sale}", "copied": "คัดลอกแล้ว ✓", "copy_hold": "กดค้างเพื่อคัดลอก", "copy_btn": "คัดลอกเลขบัญชี", "toast_order_mail": "หากแอปอีเมลไม่เปิด ให้วางข้อความในแอป Naver หรือ Gmail (wgec211@gmail.com)", "toast_order_copied": "คัดลอกรายละเอียดคำสั่งซื้อแล้ว! วางใน Naver, Gmail หรือ SMS", "toast_order_copy_fail": "คัดลอกไม่สำเร็จ โปรดลองอีกครั้ง", "fmt_epub": "EPUB · ดาวน์โหลดหลังซื้อ", "fmt_pdf": "PDF · ดาวน์โหลดหลังซื้อ", "fmt_pdfs": "PDF · อ่านแบบสตรีมมิง", "subchip_label": "กรองฉบับแปลตามภาษา", "lang_en": "อังกฤษ", "lang_ja": "ญี่ปุ่น", "lang_pt": "โปรตุเกส", "lang_zh": "จีน", "lang_es": "สเปน", "lang_ru": "รัสเซีย", "lang_he": "ฮีบรู", "cart_add": "ใส่ตะกร้า", "cart_added": "เพิ่มแล้ว ✓", "cart_added_toast": "เพิ่มลงตะกร้าแล้ว", "cart_removed_toast": "นำออกจากตะกร้าแล้ว", "cart_cleared_toast": "ล้างตะกร้าแล้ว", "cart_count_fmt": "{n} เล่ม", "cart_remove": "ลบ", "cart_etal": " (และอีก {n} เล่ม)", "orderno_copied": "คัดลอกเลขที่คำสั่งซื้อแล้ว", "share_copied": "คัดลอกลิงก์แล้ว", "share_copy_fail": "คัดลอกลิงก์ไม่สำเร็จ", "mail_subject": "[คำสั่งซื้อ ybbm.net] ", "mail_greeting": "สวัสดีครับ/ค่ะ ฉันต้องการสั่งซื้อหนังสือด้านล่าง", "mail_title": "ชื่อหนังสือ: ", "mail_author": "ผู้เขียน: ", "mail_amount": "จำนวนเงิน: {sale} (ราคาปก {list} · ลด 10%)", "mail_paid": "การชำระเงิน: โอนแล้ว", "mail_depositor": "ชื่อผู้โอน: ", "mail_file": "ไฟล์ที่จะได้รับ: EPUB (ส่งกลับมาที่อีเมลนี้)", "mail_closing": "ขอบคุณครับ/ค่ะ", "mail_to_label": "ถึง: ", "mail_subject_label": "หัวเรื่อง: ", "mail_orderno": "เลขที่คำสั่งซื้อ: ", "mail_total": "ยอดรวม: ", "mail_books": "หนังสือ ({n} เล่ม): ", "empty_title": "ไม่พบหนังสือ", "empty_desc": "ลองค้นหาอีกครั้งด้วยส่วนหนึ่งของชื่อเรื่องหรือชื่อผู้เขียน", "chip_other": "อื่นๆ", "chip_translation": "ฉบับแปล", "subchip_all": "ทั้งหมด", "status_on_sale": "มีจำหน่าย", "src_default": "ร้านค้า"};
   function subjWithOno(base, ono){
     var s = String(base || "").replace(/\s+$/, "");
     if(s.charAt(s.length - 1) === "]") s = s.slice(0, -1) + " · " + ono + "]";
@@ -2099,10 +2111,108 @@ window.__onCatalogCart = function(items, ono){
   function closeSheet(){
     if(openId === null) return;
     openId = null;
+    clearBookParam();
     sheet.classList.remove("on");
     sheet.setAttribute("aria-hidden", "true");
     if(openNoticeIdx === null && !cartOpen){ backdrop.classList.remove("on"); document.body.classList.remove("locked"); }
     if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+
+  /* ---------- 공유 · 링크 복사 · 책 전용 딥링크 (?book=<id>) — 2026-12-26 ---------- */
+  var SHARE_PUBLIC_BASE = "https://ybbm.net/";
+  /* 공유 URL 기준 주소 — ybbm.net에서는 지금 언어 경로(/en/ 등)를 그대로 두고,
+     피클 미니앱 등 다른 곳에서 열렸을 때는 카톡으로 받은 상대가 바로 열 수 있는 공개 도메인으로 만든다. */
+  function shareBaseUrl(){
+    var h = String(location.hostname || "").toLowerCase();
+    if(h === "ybbm.net" || h === "www.ybbm.net"){
+      var p = location.pathname || "/";
+      p = p.replace(/\/index\.html?$/i, "/");
+      if(p.charAt(p.length - 1) !== "/") p += "/";
+      return location.protocol + "//" + location.host + p;
+    }
+    return SHARE_PUBLIC_BASE;
+  }
+  function bookShareUrl(b){
+    return shareBaseUrl() + "?book=" + encodeURIComponent(b.id);
+  }
+  function shareAuthor(b){
+    var a = b.author || "";
+    return (typeof window.__locAuthor === "function") ? window.__locAuthor(a) : a;
+  }
+  function canShareSheet(){
+    if(!navigator.share) return false;
+    var ua = navigator.userAgent || "";
+    if(/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+    if(/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1) return true;   /* iPadOS */
+    return false;
+  }
+  function copyShareUrl(url, done){
+    function sync(){
+      var ok = false;
+      try{ ok = copyTextSync(url); }catch(err){ ok = false; }
+      done(!!ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{
+        var pr = navigator.clipboard.writeText(url);
+        if(pr && pr.then){
+          pr.then(function(){ done(true); }, function(){ sync(); });
+          return;
+        }
+      }catch(err){}
+    }
+    sync();
+  }
+  function onShareClick(){
+    var b = (openId !== null) ? BY_ID[openId] : null;
+    if(!b) return;
+    var url = bookShareUrl(b);
+    var author = shareAuthor(b);
+    var text = author ? (b.name + " - " + author) : b.name;
+    logStat("share", { id: b.id, name: b.name });
+    if(canShareSheet()){
+      var started = false;
+      try{
+        var res = navigator.share({ title: b.name, text: text, url: url });
+        if(res && res.then){
+          started = true;
+          res.then(function(){}, function(err){
+            var nm = (err && err.name) || "";
+            if(nm === "AbortError") return;   /* 공유 취소는 조용히 무시 */
+            copyShareUrl(url, function(ok){
+              showOrderToast(ok ? orderLoc("share_copied", "링크를 복사했어요")
+                                : orderLoc("share_copy_fail", "링크를 복사하지 못했습니다"));
+            });
+          });
+        }
+      }catch(err){
+        if(((err && err.name) || "") === "AbortError") return;
+        started = false;
+      }
+      if(started) return;
+    }
+    copyShareUrl(url, function(ok){
+      showOrderToast(ok ? orderLoc("share_copied", "링크를 복사했어요")
+                        : orderLoc("share_copy_fail", "링크를 복사하지 못했습니다"));
+    });
+  }
+  function readBookParam(){
+    try{
+      var m = /[?&]book=([^&#]*)/.exec(location.search || "");
+      if(!m) return null;
+      var v = m[1].replace(/\+/g, " ");
+      try{ v = decodeURIComponent(v); }catch(err){}
+      return v;
+    }catch(err){ return null; }
+  }
+  function clearBookParam(){
+    try{
+      var s = location.search || "";
+      if(!/[?&]book(=|&|$)/.test(s)) return;
+      var rest = s.replace(/^\?/, "").split("&").filter(function(x){ return x && !/^book(=|$)/.test(x); });
+      var u = location.pathname + (rest.length ? "?" + rest.join("&") : "") + (location.hash || "");
+      if(window.history && window.history.replaceState) window.history.replaceState(null, "", u);
+    }catch(err){}
   }
 
   /* ---------- 공지 게시판 (공지 칩) ---------- */
@@ -2171,6 +2281,8 @@ window.__onCatalogCart = function(items, ono){
     }
   });
   document.getElementById("shClose").addEventListener("click", closeSheet);
+  var shShareBtn = document.getElementById("shShare");
+  if(shShareBtn) shShareBtn.addEventListener("click", onShareClick);
   backdrop.addEventListener("click", function(){
     if(openNoticeIdx !== null) closeNotice();
     if(openId !== null) closeSheet();
@@ -2190,6 +2302,12 @@ window.__onCatalogCart = function(items, ono){
   updateHero();
   render();
   initCart();
+  /* 책 전용 딥링크(?book=<id>) — 있으면 그 책 상세 시트를 바로 연다. 없는 ID면 조용히 일반 카탈로그 */
+  var dlBook = readBookParam();
+  if(dlBook !== null){
+    if(BY_ID[dlBook]){ openSheet(BY_ID[dlBook]); }
+    else { clearBookParam(); }
+  }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4cf7888087642e0987c239196146cc9"}'></script><!-- End Cloudflare Web Analytics -->

@@ -363,6 +363,13 @@ main{max-width:1080px; margin:0 auto;}
 .grabber{flex:0 0 auto; width:40px; height:5px; border-radius:3px; background:rgba(24,24,27,.20); margin:8px auto 0; opacity:.9;}
 .closebtn{position:absolute; top:8px; right:8px; width:44px; height:44px; border-radius:50%; border:0; background:var(--card); color:var(--card-ink); display:grid; place-items:center; cursor:pointer; z-index:2;}
 .closebtn:focus-visible{outline:2px solid #2B213E; outline-offset:2px;}
+/* 2026-12-26 상세 시트 상단 고정 줄: 닫기(×) 바로 왼쪽 '공유' 버튼 — 한 줄 */
+.sheet-head{flex:0 0 auto; height:52px;}
+.sharebtn{position:absolute; top:8px; right:56px; height:44px; padding:0 13px 0 11px; border-radius:999px; border:1px solid rgba(24,24,27,.14); background:#FFFFFF; color:#18181B; display:inline-flex; align-items:center; gap:5px; font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.01em; line-height:1; white-space:nowrap; cursor:pointer; z-index:2; box-shadow:0 2px 6px rgba(0,0,0,.05);}
+.sharebtn:active{transform:scale(.97);}
+.sharebtn:focus-visible{outline:2px solid #2B213E; outline-offset:2px;}
+.sharebtn svg{flex:0 0 auto; display:block; width:15px; height:15px; color:#2B213E;}
+.sharebtn span{display:block; line-height:1;}
 .sheet-scroll{overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:2px 20px calc(26px + env(safe-area-inset-bottom));}
 .sheet-top{display:flex; gap:16px; align-items:flex-start; padding-top:6px;}
 .sheet-cover{flex:0 0 auto; width:108px;}
@@ -696,6 +703,11 @@ body.has-cart{padding-bottom:calc(88px + env(safe-area-inset-bottom)) !important
   <button type="button" class="closebtn" id="shClose" aria-label="סגירה">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
   </button>
+  <button type="button" class="sharebtn" id="shShare">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M12 4L8 8M12 4l4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="shShareLbl">שיתוף</span>
+  </button>
+  <div class="sheet-head" aria-hidden="true"></div>
   <div class="sheet-scroll" id="shScroll">
     <div class="sheet-top">
       <div class="sheet-cover" id="shCover"></div>
@@ -842,7 +854,7 @@ window.__CATALOG__ = {"meta":{"asof":"2026-12-25","asof_ko":"2026년 12월 25일
 window.__NOTICES__ = [{"id": "speaker-invitation", "title": "טופס בקשת הזמנת המרצה — הכומר קים יולבאנג", "date": "8 בדצמבר 2026", "datetime": "2026-12-08", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/804a21ae-1cf3-4d57-af1e-0ac0a69f4ce6", "html": "<p>כדי להזמין את הכומר קים יולבאנג לאסיפת כנסייה, לסמינר על שירות רוח הקודש או להרצאה מיוחדת על כתיבת והוצאת ספרים, הורידו ומלאו את הטופס שלהלן.</p><p>ציינו את שם האירוע, התאריך והשעה המבוקשים, המקום, קהל היעד ומספר המשתתפים ונושא ההרצאה, ושלחו אל wgec211@gmail.com. נבדוק את היומן ונשיב לכם.</p>", "files": [{"label": "הורדת טופס Word", "url": "https://hangyeolsa.wgec21.chatgpt.site/downloads/kim-yeolbang-speaker-invitation.docx", "primary": true}, {"label": "הורדת טופס PDF", "url": "https://hangyeolsa.wgec21.chatgpt.site/downloads/kim-yeolbang-speaker-invitation.pdf"}, {"label": "תצוגה מקדימה של הטופס", "image": "../notice_invitation.jpg", "alt": "דוגמת טופס בקשת הזמנת המרצה — הכומר קים יולבאנג"}]}, {"id": "reader-iphone", "title": "איך קוראים ספרים אלקטרוניים (אייפון)", "date": "21 בדצמבר 2026", "datetime": "2026-12-21", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/4cc38ebd-3279-4cd6-9018-fe2bc8a6ebac", "html": "<p>איך קוראים ספרי EPUB אלקטרוניים של האנגיולסה · נאלגה מדיה שהתקבלו ב-KakaoTalk, בדוא״ל או ב-SMS באייפון. תחילה ודאו ששם הקובץ מסתיים ב-.epub. בניגוד לספרים שנקנו ב-Kyobo, הקובץ אינו נכנס לספרייה אוטומטית — פשוט פתחו את הקובץ שהתקבל.</p><h3>① שמירת הקובץ מדוא״ל, מ-KakaoTalk או מ-SMS</h3><p>הקישו על קובץ ה-.epub המצורף ל-KakaoTalk, לדוא״ל או ל-SMS כדי לשמור אותו באייפון. ב-KakaoTalk לחצו לחיצה ארוכה על הקובץ או הקישו על כפתור „···” בפינה הימנית העליונה ובחרו „שליחה לאפליקציה אחרת” או „שמירה בקבצים”. אם קיבלתם בדוא״ל, הקישו על הקובץ כדי לשמור.</p><h3>② מציאת הספר באפליקציית „קבצים”</h3><p>פתחו את אפליקציית „קבצים” (סמל התיקייה הכחולה) במסך הבית ומצאו את הספר ששמרתם זה עתה תחת „פריטים אחרונים” או „הורדות”.</p><h3>③ הקשה על „שיתוף” → בחירה ב„ספרים (Books)”</h3><p>הקישו על קובץ הספר או לחצו לחיצה ארוכה עליו, הקישו על כפתור „שיתוף” (ריבוע עם חץ כלפי מעלה) ובחרו ברשימת האפליקציות את „ספרים” של Apple. אם אין אפליקציית „ספרים”, התקינו את „Apple Books” בחינם מ-App Store.</p><h3>④ קריאה מיידית</h3><p>הספר נשמר אוטומטית בספריית „ספרים”. הקישו על העטיפה בספרייה כדי להתחיל לקרוא מיד.</p><h3>⑤ התאמת גודל הטקסט והבהירות</h3><p>בזמן הקריאה הקישו במרכז המסך. הקישו על „Aa” (גודל טקסט) בחלק העליון כדי להגדיל את הטקסט, והזיזו את סרגל הבהירות באותו מסך כדי לכוון את הבהירות. אפשר גם לשנות את צבע הרקע (בהיר, כהה, ספיה) כאן. תוכן העניינים והסימניות מופיעים בלחיצה על כפתור „≡” בפינה השמאלית העליונה.</p><h3>אפליקציות קריאה נוספות</h3><p>אפשר להשתמש גם באפליקציות ספרים כמו Kyobo eBook, RIDI או Millie במקום אפליקציית „ספרים” של אייפון. במקרה זה פתחו „הספרייה שלי”, הקישו על „ייבוא קובץ (העלאה)” ובחרו את קובץ ה-.epub ששמרתם.</p><p class=\"tip\">אם הקובץ אינו נפתח, בדקו תחילה ששם הקובץ מסתיים ב-.epub ושההורדה הסתיימה.</p>", "files": []}, {"id": "reader-galaxy", "title": "איך קוראים ספרים אלקטרוניים (Galaxy)", "date": "21 בדצמבר 2026", "datetime": "2026-12-21", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/4cc38ebd-3279-4cd6-9018-fe2bc8a6ebac", "html": "<p>איך קוראים ספרי EPUB אלקטרוניים של האנגיולסה · נאלגה מדיה שהתקבלו ב-KakaoTalk, בדוא״ל או ב-SMS בטלפון Galaxy (אנדרואיד). תחילה ודאו ששם הקובץ מסתיים ב-.epub.</p><h3>① התקנת אפליקציה מ-Play Store</h3><p>פתחו את Play Store, חפשו „Google Play Books” והתקינו בחינם. אפשר גם להשתמש ב-Kyobo eBook או ב-RIDI.</p><h3>② שמירת הקובץ מדוא״ל, מ-KakaoTalk או מ-SMS</h3><p>הקישו על קובץ ה-.epub שהתקבל ב-KakaoTalk, בדוא״ל או ב-SMS כדי לשמור אותו. ב-KakaoTalk לחצו לחיצה ארוכה על הקובץ ובחרו „פתיחה באפליקציה אחרת” או שמירה. את הקובץ השמור אפשר למצוא באפליקציית „הקבצים שלי” → תיקיית „הורדות”.</p><h3>③ הקשה על הקובץ ופתיחתו ב„Google Play Books”</h3><p>מצאו את קובץ ה-.epub באפליקציית „הקבצים שלי”, הקישו עליו ובחרו ב-Google Play Books מרשימת „פתיחה באמצעות”. אפשר גם לפתוח קודם את אפליקציית Google Play Books ולהעלות את הספר דרך „ספרייה” → „העלאת קובץ”.</p><h3>④ קריאה מיידית</h3><p>כשהספר נכנס לספרייה, הקישו על העטיפה כדי לקרוא מיד.</p><h3>⑤ התאמת גודל הטקסט והבהירות</h3><p>הקשה במרכז מסך הקריאה תפתח תפריט. הקישו על „Aa” או „גודל טקסט” בחלק העליון כדי להגדיל את הטקסט, והזיזו את סרגל הבהירות שמופיע יחד. אפשר לשנות גם את צבע הרקע (בהיר, כהה, ספיה) באותו תפריט. תוכן העניינים והסימניות מופיעים בלחיצה על כפתור „≡” בפינה השמאלית העליונה.</p><h3>אפליקציות קריאה נוספות</h3><p>גם אם אתם משתמשים ב-Kyobo eBook או ב-RIDI, אפשר באותה דרך לעבור ל„הספרייה שלי → ייבוא קובץ (העלאה)” ולבחור את קובץ ה-.epub לקריאה.</p><p class=\"tip\">אם הקובץ לא נראה, בדקו באפליקציית „הקבצים שלי” → „הורדות” ששם הקובץ מסתיים ב-.epub.</p>", "files": []}, {"id": "add-to-home", "title": "איך להוסיף את האתר למסך הבית או לשולחן העבודה", "date": "22 בדצמבר 2026", "datetime": "2026-12-22", "source_url": "https://ybbm.net/", "html": "<p>אם מוסיפים את ybbm.net למסך הבית או לשולחן העבודה כמו אפליקציה, אפשר לפתוח אותו בלחיצה אחת בלי לחפש את הכתובת.</p><h3>1. iPhone (Safari)</h3><p>1) פותחים את <bdi class=\"ltr\" dir=\"ltr\">https://ybbm.net</bdi> ב-Safari</p><p>2) לוחצים על כפתור השיתוף (□↑) בתחתית המסך, במרכז (ב-iOS החדש: <bdi dir=\"ltr\">≡</bdi> משמאל לשורת הכתובת → שיתוף)</p><p>3) גוללים את הרשימה כלפי מטה ולוחצים על «הוספה למסך הבית»</p><p>4) לוחצים על «הוספה» בפינה הימנית העליונה — והאייקון יופיע במסך הבית של ה-iPhone.</p><h3>2. Galaxy · Android (Chrome · Samsung Internet)</h3><p>1) פותחים את <bdi class=\"ltr\" dir=\"ltr\">https://ybbm.net</bdi> בדפדפן</p><p>2) לוחצים על התפריט (⋮ או ≡) בפינה הימנית העליונה</p><p>3) לוחצים על «הוספה למסך הבית» (או «הוספת הדף הנוכחי → מסך הבית»)</p><p>4) לוחצים על «הוספה» — והאייקון יופיע במסך הבית של הטלפון.</p><h3>3. מחשב נייד · מחשב (Chrome · Edge)</h3><p>1) פותחים את <bdi class=\"ltr\" dir=\"ltr\">https://ybbm.net</bdi> ב-Chrome או ב-Edge</p><p>2) מימין לשורת הכתובת לוחצים על ⋮ (תפריט) → «שידור, שמירה ושיתוף» (או «כלים נוספים») → «יצירת קיצור דרך»</p><p>3) מסמנים «פתיחה כחלון» ולוחצים על «יצירה» — קיצור דרך כמו אפליקציה יופיע בשולחן העבודה.</p><p class=\"tip\">טיפ: במסך שנפתח בתוך KakaoTalk ייתכן שהתפריטים למעלה לא יופיעו. לחצו על «פתיחה בדפדפן אחר» בפינה הימנית התחתונה, פתחו קודם את Safari או Chrome, ורק אז הוסיפו.</p>", "files": [{"image": "../notice_install_guide.jpg", "alt": "תמונת הדרכה — איך להוסיף את האתר למסך הבית או לשולחן העבודה", "cls": "nf-guide"}, {"image": "../notice_qr_card.jpg", "alt": "כרטיס QR המקשר ל-ybbm.net", "cls": "nf-qr"}, {"label": "שמירת תמונת ההדרכה (JPG)", "url": "../notice_install_guide.jpg", "download": true}, {"label": "שמירת כרטיס ה-QR (JPG)", "url": "../notice_qr_card.jpg", "download": true}, {"label": "שמירת קוד QR להדפסה (PNG)", "url": "../notice_qr_code.png", "download": true}]}];
 </script>
 <script>
-window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " ואחרים", "pub": {"한결사": "האנגיולסה", "날개미디어": "נאלגה מדיה"}, "field": {"종교": "דת", "기독교": "נצרות", "자기계발": "פיתוח עצמי", "경영.경제": "עסקים וכלכלה", "창의력": "יצירתיות", "성공학": "הצלחה", "경제일반": "כלכלה", "인간관계": "יחסים בינאישיים", "직장생활": "חיי עבודה"}, "bundle_tag": "מארז", "paper_tag": "מודפס", "bundle_label": "מארזים", "all_label": "הכל", "author_k": "קים יולבאנג", "author_s": "קים שרה", "who_k": "הספרים של קים יולבאנג", "who_s": "הספרים של קים שרה", "who_all": "כל הספרים של קים יולבאנג וקים שרה", "ebook": "ספר", "key_label": "מספר ספר ", "preparing": "בקרוב", "disc10": " · 10% הנחה ", "src_lib_prefix": "הספרייה הלאומית", "src_see_at": " — צפייה", "src_map": [["국립중앙도서관", "הספרייה הלאומית של קוריאה"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", " מהדורת"]], "notice_open": " — פתיחת הודעה", "notice_unit": " פריטים", "soon_bundle": "רשימת המארזים בהכנה", "soon_desc": "אנא חזרו בעוד רגע — אנחנו מסיימים את הסידור.", "more_btn": "הצג {n} ספרים נוספים · נותרו {r}", "count_filtered": " ספרים <span style=\"opacity:.8\">/ מתוך {base} בסך הכל</span>", "regular_price": "מחיר מחירון", "sale_label": "מחיר בהנחה (10% הנחה)", "bookid_bundle": "מארז · הספרים של קים יולבאנג · האנגיולסה", "bookid_grp": "{grp} — ספר {no} מתוך {total}", "buy_note_fmt": "{fmt} · לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "buy_note_plain": "לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "tile_aria": ", מחיר מחירון {price}, 10% הנחה {sale}", "copied": "הועתק ✓", "copy_hold": "לחצו והחזיקו להעתקה", "copy_btn": "העתקת חשבון", "toast_order_mail": "אם אפליקציית המייל לא נפתחת, הדביקו את הטקסט באפליקציית Naver או Gmail (wgec211@gmail.com)", "toast_order_copied": "פרטי ההזמנה הועתקו! הדביקו אותם ב-Naver, ב-Gmail או בהודעת SMS", "toast_order_copy_fail": "ההעתקה נכשלה. נסו שוב", "fmt_epub": "EPUB · הורדה לאחר הרכישה", "fmt_pdf": "PDF · הורדה לאחר הרכישה", "fmt_pdfs": "PDF · קריאה בזרימה", "subchip_label": "סינון תרגומים לפי שפה", "lang_en": "אנגלית", "lang_ja": "יפנית", "lang_pt": "פורטוגזית", "lang_zh": "סינית", "lang_es": "ספרדית", "lang_ru": "רוסית", "lang_he": "עברית", "cart_add": "הוספה לעגלה", "cart_added": "נוסף ✓", "cart_added_toast": "נוסף לעגלה", "cart_removed_toast": "הוסר מהעגלה", "cart_cleared_toast": "העגלה רוקנה", "cart_count_fmt": "{n} ספרים", "cart_count_one": "ספר אחד", "cart_remove": "הסרה", "cart_etal": " (ועוד {n})", "orderno_copied": "מספר ההזמנה הועתק", "mail_subject": "[הזמנה ybbm.net] ", "mail_greeting": "שלום, אני מבקש/ת להזמין את הספר שלמטה.", "mail_title": "שם הספר: ", "mail_author": "מחבר: ", "mail_amount": "סכום: {sale} (מחיר מחירון {list} · הנחה 10%)", "mail_paid": "תשלום: הועבר", "mail_depositor": "שם המעביר: ", "mail_file": "קובץ לקבלה: EPUB (יישלח לכתובת דוא״ל זו)", "mail_closing": "תודה רבה!", "mail_to_label": "אל: ", "mail_subject_label": "נושא: ", "mail_orderno": "מספר הזמנה: ", "mail_total": "סך הכול: ", "mail_books": "ספרים ({n}): ", "empty_title": "לא נמצאו ספרים", "empty_desc": "נסו לחפש שוב לפי חלק משם הספר או שם המחבר.", "chip_other": "אחרים", "chip_translation": "תרגומים", "subchip_all": "הכל", "status_on_sale": "זמין למכירה", "src_default": "חנות"};
+window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " ואחרים", "pub": {"한결사": "האנגיולסה", "날개미디어": "נאלגה מדיה"}, "field": {"종교": "דת", "기독교": "נצרות", "자기계발": "פיתוח עצמי", "경영.경제": "עסקים וכלכלה", "창의력": "יצירתיות", "성공학": "הצלחה", "경제일반": "כלכלה", "인간관계": "יחסים בינאישיים", "직장생활": "חיי עבודה"}, "bundle_tag": "מארז", "paper_tag": "מודפס", "bundle_label": "מארזים", "all_label": "הכל", "author_k": "קים יולבאנג", "author_s": "קים שרה", "who_k": "הספרים של קים יולבאנג", "who_s": "הספרים של קים שרה", "who_all": "כל הספרים של קים יולבאנג וקים שרה", "ebook": "ספר", "key_label": "מספר ספר ", "preparing": "בקרוב", "disc10": " · 10% הנחה ", "src_lib_prefix": "הספרייה הלאומית", "src_see_at": " — צפייה", "src_map": [["국립중앙도서관", "הספרייה הלאומית של קוריאה"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", " מהדורת"]], "notice_open": " — פתיחת הודעה", "notice_unit": " פריטים", "soon_bundle": "רשימת המארזים בהכנה", "soon_desc": "אנא חזרו בעוד רגע — אנחנו מסיימים את הסידור.", "more_btn": "הצג {n} ספרים נוספים · נותרו {r}", "count_filtered": " ספרים <span style=\"opacity:.8\">/ מתוך {base} בסך הכל</span>", "regular_price": "מחיר מחירון", "sale_label": "מחיר בהנחה (10% הנחה)", "bookid_bundle": "מארז · הספרים של קים יולבאנג · האנגיולסה", "bookid_grp": "{grp} — ספר {no} מתוך {total}", "buy_note_fmt": "{fmt} · לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "buy_note_plain": "לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "tile_aria": ", מחיר מחירון {price}, 10% הנחה {sale}", "copied": "הועתק ✓", "copy_hold": "לחצו והחזיקו להעתקה", "copy_btn": "העתקת חשבון", "toast_order_mail": "אם אפליקציית המייל לא נפתחת, הדביקו את הטקסט באפליקציית Naver או Gmail (wgec211@gmail.com)", "toast_order_copied": "פרטי ההזמנה הועתקו! הדביקו אותם ב-Naver, ב-Gmail או בהודעת SMS", "toast_order_copy_fail": "ההעתקה נכשלה. נסו שוב", "fmt_epub": "EPUB · הורדה לאחר הרכישה", "fmt_pdf": "PDF · הורדה לאחר הרכישה", "fmt_pdfs": "PDF · קריאה בזרימה", "subchip_label": "סינון תרגומים לפי שפה", "lang_en": "אנגלית", "lang_ja": "יפנית", "lang_pt": "פורטוגזית", "lang_zh": "סינית", "lang_es": "ספרדית", "lang_ru": "רוסית", "lang_he": "עברית", "cart_add": "הוספה לעגלה", "cart_added": "נוסף ✓", "cart_added_toast": "נוסף לעגלה", "cart_removed_toast": "הוסר מהעגלה", "cart_cleared_toast": "העגלה רוקנה", "cart_count_fmt": "{n} ספרים", "cart_count_one": "ספר אחד", "cart_remove": "הסרה", "cart_etal": " (ועוד {n})", "orderno_copied": "מספר ההזמנה הועתק", "share_copied": "הקישור הועתק", "share_copy_fail": "לא ניתן להעתיק את הקישור", "mail_subject": "[הזמנה ybbm.net] ", "mail_greeting": "שלום, אני מבקש/ת להזמין את הספר שלמטה.", "mail_title": "שם הספר: ", "mail_author": "מחבר: ", "mail_amount": "סכום: {sale} (מחיר מחירון {list} · הנחה 10%)", "mail_paid": "תשלום: הועבר", "mail_depositor": "שם המעביר: ", "mail_file": "קובץ לקבלה: EPUB (יישלח לכתובת דוא״ל זו)", "mail_closing": "תודה רבה!", "mail_to_label": "אל: ", "mail_subject_label": "נושא: ", "mail_orderno": "מספר הזמנה: ", "mail_total": "סך הכול: ", "mail_books": "ספרים ({n}): ", "empty_title": "לא נמצאו ספרים", "empty_desc": "נסו לחפש שוב לפי חלק משם הספר או שם המחבר.", "chip_other": "אחרים", "chip_translation": "תרגומים", "subchip_all": "הכל", "status_on_sale": "זמין למכירה", "src_default": "חנות"};
 (function(){
   var L = window.__LOC__;
   window.__locAuthor = function(s){
@@ -874,7 +886,7 @@ window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " ואחרים", "pub": {"한�
    문자 책주문(sms:)은 접힌 '한국 내 독자' 영역용이라 한국어 본문을 그대로 채운다. */
 window.__onCatalogSheet = function(b){
   var MAIL_TO = "wgec211@gmail.com";
-  var L = {"cur_prefix": "KRW ", "et_al": " ואחרים", "pub": {"한결사": "האנגיולסה", "날개미디어": "נאלגה מדיה"}, "field": {"종교": "דת", "기독교": "נצרות", "자기계발": "פיתוח עצמי", "경영.경제": "עסקים וכלכלה", "창의력": "יצירתיות", "성공학": "הצלחה", "경제일반": "כלכלה", "인간관계": "יחסים בינאישיים", "직장생활": "חיי עבודה"}, "bundle_tag": "מארז", "paper_tag": "מודפס", "bundle_label": "מארזים", "all_label": "הכל", "author_k": "קים יולבאנג", "author_s": "קים שרה", "who_k": "הספרים של קים יולבאנג", "who_s": "הספרים של קים שרה", "who_all": "כל הספרים של קים יולבאנג וקים שרה", "ebook": "ספר", "key_label": "מספר ספר ", "preparing": "בקרוב", "disc10": " · 10% הנחה ", "src_lib_prefix": "הספרייה הלאומית", "src_see_at": " — צפייה", "src_map": [["국립중앙도서관", "הספרייה הלאומית של קוריאה"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", " מהדורת"]], "notice_open": " — פתיחת הודעה", "notice_unit": " פריטים", "soon_bundle": "רשימת המארזים בהכנה", "soon_desc": "אנא חזרו בעוד רגע — אנחנו מסיימים את הסידור.", "more_btn": "הצג {n} ספרים נוספים · נותרו {r}", "count_filtered": " ספרים <span style=\"opacity:.8\">/ מתוך {base} בסך הכל</span>", "regular_price": "מחיר מחירון", "sale_label": "מחיר בהנחה (10% הנחה)", "bookid_bundle": "מארז · הספרים של קים יולבאנג · האנגיולסה", "bookid_grp": "{grp} — ספר {no} מתוך {total}", "buy_note_fmt": "{fmt} · לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "buy_note_plain": "לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "tile_aria": ", מחיר מחירון {price}, 10% הנחה {sale}", "copied": "הועתק ✓", "copy_hold": "לחצו והחזיקו להעתקה", "copy_btn": "העתקת חשבון", "toast_order_mail": "אם אפליקציית המייל לא נפתחת, הדביקו את הטקסט באפליקציית Naver או Gmail (wgec211@gmail.com)", "toast_order_copied": "פרטי ההזמנה הועתקו! הדביקו אותם ב-Naver, ב-Gmail או בהודעת SMS", "toast_order_copy_fail": "ההעתקה נכשלה. נסו שוב", "fmt_epub": "EPUB · הורדה לאחר הרכישה", "fmt_pdf": "PDF · הורדה לאחר הרכישה", "fmt_pdfs": "PDF · קריאה בזרימה", "subchip_label": "סינון תרגומים לפי שפה", "lang_en": "אנגלית", "lang_ja": "יפנית", "lang_pt": "פורטוגזית", "lang_zh": "סינית", "lang_es": "ספרדית", "lang_ru": "רוסית", "lang_he": "עברית", "cart_add": "הוספה לעגלה", "cart_added": "נוסף ✓", "cart_added_toast": "נוסף לעגלה", "cart_removed_toast": "הוסר מהעגלה", "cart_cleared_toast": "העגלה רוקנה", "cart_count_fmt": "{n} ספרים", "cart_count_one": "ספר אחד", "cart_remove": "הסרה", "cart_etal": " (ועוד {n})", "orderno_copied": "מספר ההזמנה הועתק", "mail_subject": "[הזמנה ybbm.net] ", "mail_greeting": "שלום, אני מבקש/ת להזמין את הספר שלמטה.", "mail_title": "שם הספר: ", "mail_author": "מחבר: ", "mail_amount": "סכום: {sale} (מחיר מחירון {list} · הנחה 10%)", "mail_paid": "תשלום: הועבר", "mail_depositor": "שם המעביר: ", "mail_file": "קובץ לקבלה: EPUB (יישלח לכתובת דוא״ל זו)", "mail_closing": "תודה רבה!", "mail_to_label": "אל: ", "mail_subject_label": "נושא: ", "mail_orderno": "מספר הזמנה: ", "mail_total": "סך הכול: ", "mail_books": "ספרים ({n}): ", "empty_title": "לא נמצאו ספרים", "empty_desc": "נסו לחפש שוב לפי חלק משם הספר או שם המחבר.", "chip_other": "אחרים", "chip_translation": "תרגומים", "subchip_all": "הכל", "status_on_sale": "זמין למכירה", "src_default": "חנות"};
+  var L = {"cur_prefix": "KRW ", "et_al": " ואחרים", "pub": {"한결사": "האנגיולסה", "날개미디어": "נאלגה מדיה"}, "field": {"종교": "דת", "기독교": "נצרות", "자기계발": "פיתוח עצמי", "경영.경제": "עסקים וכלכלה", "창의력": "יצירתיות", "성공학": "הצלחה", "경제일반": "כלכלה", "인간관계": "יחסים בינאישיים", "직장생활": "חיי עבודה"}, "bundle_tag": "מארז", "paper_tag": "מודפס", "bundle_label": "מארזים", "all_label": "הכל", "author_k": "קים יולבאנג", "author_s": "קים שרה", "who_k": "הספרים של קים יולבאנג", "who_s": "הספרים של קים שרה", "who_all": "כל הספרים של קים יולבאנג וקים שרה", "ebook": "ספר", "key_label": "מספר ספר ", "preparing": "בקרוב", "disc10": " · 10% הנחה ", "src_lib_prefix": "הספרייה הלאומית", "src_see_at": " — צפייה", "src_map": [["국립중앙도서관", "הספרייה הלאומית של קוריאה"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", " מהדורת"]], "notice_open": " — פתיחת הודעה", "notice_unit": " פריטים", "soon_bundle": "רשימת המארזים בהכנה", "soon_desc": "אנא חזרו בעוד רגע — אנחנו מסיימים את הסידור.", "more_btn": "הצג {n} ספרים נוספים · נותרו {r}", "count_filtered": " ספרים <span style=\"opacity:.8\">/ מתוך {base} בסך הכל</span>", "regular_price": "מחיר מחירון", "sale_label": "מחיר בהנחה (10% הנחה)", "bookid_bundle": "מארז · הספרים של קים יולבאנג · האנגיולסה", "bookid_grp": "{grp} — ספר {no} מתוך {total}", "buy_note_fmt": "{fmt} · לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "buy_note_plain": "לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "tile_aria": ", מחיר מחירון {price}, 10% הנחה {sale}", "copied": "הועתק ✓", "copy_hold": "לחצו והחזיקו להעתקה", "copy_btn": "העתקת חשבון", "toast_order_mail": "אם אפליקציית המייל לא נפתחת, הדביקו את הטקסט באפליקציית Naver או Gmail (wgec211@gmail.com)", "toast_order_copied": "פרטי ההזמנה הועתקו! הדביקו אותם ב-Naver, ב-Gmail או בהודעת SMS", "toast_order_copy_fail": "ההעתקה נכשלה. נסו שוב", "fmt_epub": "EPUB · הורדה לאחר הרכישה", "fmt_pdf": "PDF · הורדה לאחר הרכישה", "fmt_pdfs": "PDF · קריאה בזרימה", "subchip_label": "סינון תרגומים לפי שפה", "lang_en": "אנגלית", "lang_ja": "יפנית", "lang_pt": "פורטוגזית", "lang_zh": "סינית", "lang_es": "ספרדית", "lang_ru": "רוסית", "lang_he": "עברית", "cart_add": "הוספה לעגלה", "cart_added": "נוסף ✓", "cart_added_toast": "נוסף לעגלה", "cart_removed_toast": "הוסר מהעגלה", "cart_cleared_toast": "העגלה רוקנה", "cart_count_fmt": "{n} ספרים", "cart_count_one": "ספר אחד", "cart_remove": "הסרה", "cart_etal": " (ועוד {n})", "orderno_copied": "מספר ההזמנה הועתק", "share_copied": "הקישור הועתק", "share_copy_fail": "לא ניתן להעתיק את הקישור", "mail_subject": "[הזמנה ybbm.net] ", "mail_greeting": "שלום, אני מבקש/ת להזמין את הספר שלמטה.", "mail_title": "שם הספר: ", "mail_author": "מחבר: ", "mail_amount": "סכום: {sale} (מחיר מחירון {list} · הנחה 10%)", "mail_paid": "תשלום: הועבר", "mail_depositor": "שם המעביר: ", "mail_file": "קובץ לקבלה: EPUB (יישלח לכתובת דוא״ל זו)", "mail_closing": "תודה רבה!", "mail_to_label": "אל: ", "mail_subject_label": "נושא: ", "mail_orderno": "מספר הזמנה: ", "mail_total": "סך הכול: ", "mail_books": "ספרים ({n}): ", "empty_title": "לא נמצאו ספרים", "empty_desc": "נסו לחפש שוב לפי חלק משם הספר או שם המחבר.", "chip_other": "אחרים", "chip_translation": "תרגומים", "subchip_all": "הכל", "status_on_sale": "זמין למכירה", "src_default": "חנות"};
   var ONO = window.__orderNo || "";
   function subjWithOno(base, ono){
     var s = String(base || "").replace(/\s+$/, "");
@@ -952,7 +964,7 @@ window.__onCatalogSheet = function(b){
 /* 장바구니(여러 권 한 번에 주문): 이메일 본문은 페이지 언어, 문자 본문은 한국 내 독자용 한국어 */
 window.__onCatalogCart = function(items, ono){
   if(!items || !items.length) return;
-  var L = {"cur_prefix": "KRW ", "et_al": " ואחרים", "pub": {"한결사": "האנגיולסה", "날개미디어": "נאלגה מדיה"}, "field": {"종교": "דת", "기독교": "נצרות", "자기계발": "פיתוח עצמי", "경영.경제": "עסקים וכלכלה", "창의력": "יצירתיות", "성공학": "הצלחה", "경제일반": "כלכלה", "인간관계": "יחסים בינאישיים", "직장생활": "חיי עבודה"}, "bundle_tag": "מארז", "paper_tag": "מודפס", "bundle_label": "מארזים", "all_label": "הכל", "author_k": "קים יולבאנג", "author_s": "קים שרה", "who_k": "הספרים של קים יולבאנג", "who_s": "הספרים של קים שרה", "who_all": "כל הספרים של קים יולבאנג וקים שרה", "ebook": "ספר", "key_label": "מספר ספר ", "preparing": "בקרוב", "disc10": " · 10% הנחה ", "src_lib_prefix": "הספרייה הלאומית", "src_see_at": " — צפייה", "src_map": [["국립중앙도서관", "הספרייה הלאומית של קוריאה"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", " מהדורת"]], "notice_open": " — פתיחת הודעה", "notice_unit": " פריטים", "soon_bundle": "רשימת המארזים בהכנה", "soon_desc": "אנא חזרו בעוד רגע — אנחנו מסיימים את הסידור.", "more_btn": "הצג {n} ספרים נוספים · נותרו {r}", "count_filtered": " ספרים <span style=\"opacity:.8\">/ מתוך {base} בסך הכל</span>", "regular_price": "מחיר מחירון", "sale_label": "מחיר בהנחה (10% הנחה)", "bookid_bundle": "מארז · הספרים של קים יולבאנג · האנגיולסה", "bookid_grp": "{grp} — ספר {no} מתוך {total}", "buy_note_fmt": "{fmt} · לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "buy_note_plain": "לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "tile_aria": ", מחיר מחירון {price}, 10% הנחה {sale}", "copied": "הועתק ✓", "copy_hold": "לחצו והחזיקו להעתקה", "copy_btn": "העתקת חשבון", "toast_order_mail": "אם אפליקציית המייל לא נפתחת, הדביקו את הטקסט באפליקציית Naver או Gmail (wgec211@gmail.com)", "toast_order_copied": "פרטי ההזמנה הועתקו! הדביקו אותם ב-Naver, ב-Gmail או בהודעת SMS", "toast_order_copy_fail": "ההעתקה נכשלה. נסו שוב", "fmt_epub": "EPUB · הורדה לאחר הרכישה", "fmt_pdf": "PDF · הורדה לאחר הרכישה", "fmt_pdfs": "PDF · קריאה בזרימה", "subchip_label": "סינון תרגומים לפי שפה", "lang_en": "אנגלית", "lang_ja": "יפנית", "lang_pt": "פורטוגזית", "lang_zh": "סינית", "lang_es": "ספרדית", "lang_ru": "רוסית", "lang_he": "עברית", "cart_add": "הוספה לעגלה", "cart_added": "נוסף ✓", "cart_added_toast": "נוסף לעגלה", "cart_removed_toast": "הוסר מהעגלה", "cart_cleared_toast": "העגלה רוקנה", "cart_count_fmt": "{n} ספרים", "cart_count_one": "ספר אחד", "cart_remove": "הסרה", "cart_etal": " (ועוד {n})", "orderno_copied": "מספר ההזמנה הועתק", "mail_subject": "[הזמנה ybbm.net] ", "mail_greeting": "שלום, אני מבקש/ת להזמין את הספר שלמטה.", "mail_title": "שם הספר: ", "mail_author": "מחבר: ", "mail_amount": "סכום: {sale} (מחיר מחירון {list} · הנחה 10%)", "mail_paid": "תשלום: הועבר", "mail_depositor": "שם המעביר: ", "mail_file": "קובץ לקבלה: EPUB (יישלח לכתובת דוא״ל זו)", "mail_closing": "תודה רבה!", "mail_to_label": "אל: ", "mail_subject_label": "נושא: ", "mail_orderno": "מספר הזמנה: ", "mail_total": "סך הכול: ", "mail_books": "ספרים ({n}): ", "empty_title": "לא נמצאו ספרים", "empty_desc": "נסו לחפש שוב לפי חלק משם הספר או שם המחבר.", "chip_other": "אחרים", "chip_translation": "תרגומים", "subchip_all": "הכל", "status_on_sale": "זמין למכירה", "src_default": "חנות"};
+  var L = {"cur_prefix": "KRW ", "et_al": " ואחרים", "pub": {"한결사": "האנגיולסה", "날개미디어": "נאלגה מדיה"}, "field": {"종교": "דת", "기독교": "נצרות", "자기계발": "פיתוח עצמי", "경영.경제": "עסקים וכלכלה", "창의력": "יצירתיות", "성공학": "הצלחה", "경제일반": "כלכלה", "인간관계": "יחסים בינאישיים", "직장생활": "חיי עבודה"}, "bundle_tag": "מארז", "paper_tag": "מודפס", "bundle_label": "מארזים", "all_label": "הכל", "author_k": "קים יולבאנג", "author_s": "קים שרה", "who_k": "הספרים של קים יולבאנג", "who_s": "הספרים של קים שרה", "who_all": "כל הספרים של קים יולבאנג וקים שרה", "ebook": "ספר", "key_label": "מספר ספר ", "preparing": "בקרוב", "disc10": " · 10% הנחה ", "src_lib_prefix": "הספרייה הלאומית", "src_see_at": " — צפייה", "src_map": [["국립중앙도서관", "הספרייה הלאומית של קוריאה"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", " מהדורת"]], "notice_open": " — פתיחת הודעה", "notice_unit": " פריטים", "soon_bundle": "רשימת המארזים בהכנה", "soon_desc": "אנא חזרו בעוד רגע — אנחנו מסיימים את הסידור.", "more_btn": "הצג {n} ספרים נוספים · נותרו {r}", "count_filtered": " ספרים <span style=\"opacity:.8\">/ מתוך {base} בסך הכל</span>", "regular_price": "מחיר מחירון", "sale_label": "מחיר בהנחה (10% הנחה)", "bookid_bundle": "מארז · הספרים של קים יולבאנג · האנגיולסה", "bookid_grp": "{grp} — ספר {no} מתוך {total}", "buy_note_fmt": "{fmt} · לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "buy_note_plain": "לאחר אימות התשלום הקובץ יישלח לכתובת הדוא״ל שלכם תוך 24 שעות. לקוראים מחו״ל: הנחיות תשלום (PayPal / העברה בינלאומית) יישלחו בדוא״ל.", "tile_aria": ", מחיר מחירון {price}, 10% הנחה {sale}", "copied": "הועתק ✓", "copy_hold": "לחצו והחזיקו להעתקה", "copy_btn": "העתקת חשבון", "toast_order_mail": "אם אפליקציית המייל לא נפתחת, הדביקו את הטקסט באפליקציית Naver או Gmail (wgec211@gmail.com)", "toast_order_copied": "פרטי ההזמנה הועתקו! הדביקו אותם ב-Naver, ב-Gmail או בהודעת SMS", "toast_order_copy_fail": "ההעתקה נכשלה. נסו שוב", "fmt_epub": "EPUB · הורדה לאחר הרכישה", "fmt_pdf": "PDF · הורדה לאחר הרכישה", "fmt_pdfs": "PDF · קריאה בזרימה", "subchip_label": "סינון תרגומים לפי שפה", "lang_en": "אנגלית", "lang_ja": "יפנית", "lang_pt": "פורטוגזית", "lang_zh": "סינית", "lang_es": "ספרדית", "lang_ru": "רוסית", "lang_he": "עברית", "cart_add": "הוספה לעגלה", "cart_added": "נוסף ✓", "cart_added_toast": "נוסף לעגלה", "cart_removed_toast": "הוסר מהעגלה", "cart_cleared_toast": "העגלה רוקנה", "cart_count_fmt": "{n} ספרים", "cart_count_one": "ספר אחד", "cart_remove": "הסרה", "cart_etal": " (ועוד {n})", "orderno_copied": "מספר ההזמנה הועתק", "share_copied": "הקישור הועתק", "share_copy_fail": "לא ניתן להעתיק את הקישור", "mail_subject": "[הזמנה ybbm.net] ", "mail_greeting": "שלום, אני מבקש/ת להזמין את הספר שלמטה.", "mail_title": "שם הספר: ", "mail_author": "מחבר: ", "mail_amount": "סכום: {sale} (מחיר מחירון {list} · הנחה 10%)", "mail_paid": "תשלום: הועבר", "mail_depositor": "שם המעביר: ", "mail_file": "קובץ לקבלה: EPUB (יישלח לכתובת דוא״ל זו)", "mail_closing": "תודה רבה!", "mail_to_label": "אל: ", "mail_subject_label": "נושא: ", "mail_orderno": "מספר הזמנה: ", "mail_total": "סך הכול: ", "mail_books": "ספרים ({n}): ", "empty_title": "לא נמצאו ספרים", "empty_desc": "נסו לחפש שוב לפי חלק משם הספר או שם המחבר.", "chip_other": "אחרים", "chip_translation": "תרגומים", "subchip_all": "הכל", "status_on_sale": "זמין למכירה", "src_default": "חנות"};
   function subjWithOno(base, ono){
     var s = String(base || "").replace(/\s+$/, "");
     if(s.charAt(s.length - 1) === "]") s = s.slice(0, -1) + " · " + ono + "]";
@@ -2099,10 +2111,108 @@ window.__onCatalogCart = function(items, ono){
   function closeSheet(){
     if(openId === null) return;
     openId = null;
+    clearBookParam();
     sheet.classList.remove("on");
     sheet.setAttribute("aria-hidden", "true");
     if(openNoticeIdx === null && !cartOpen){ backdrop.classList.remove("on"); document.body.classList.remove("locked"); }
     if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+
+  /* ---------- 공유 · 링크 복사 · 책 전용 딥링크 (?book=<id>) — 2026-12-26 ---------- */
+  var SHARE_PUBLIC_BASE = "https://ybbm.net/";
+  /* 공유 URL 기준 주소 — ybbm.net에서는 지금 언어 경로(/en/ 등)를 그대로 두고,
+     피클 미니앱 등 다른 곳에서 열렸을 때는 카톡으로 받은 상대가 바로 열 수 있는 공개 도메인으로 만든다. */
+  function shareBaseUrl(){
+    var h = String(location.hostname || "").toLowerCase();
+    if(h === "ybbm.net" || h === "www.ybbm.net"){
+      var p = location.pathname || "/";
+      p = p.replace(/\/index\.html?$/i, "/");
+      if(p.charAt(p.length - 1) !== "/") p += "/";
+      return location.protocol + "//" + location.host + p;
+    }
+    return SHARE_PUBLIC_BASE;
+  }
+  function bookShareUrl(b){
+    return shareBaseUrl() + "?book=" + encodeURIComponent(b.id);
+  }
+  function shareAuthor(b){
+    var a = b.author || "";
+    return (typeof window.__locAuthor === "function") ? window.__locAuthor(a) : a;
+  }
+  function canShareSheet(){
+    if(!navigator.share) return false;
+    var ua = navigator.userAgent || "";
+    if(/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+    if(/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1) return true;   /* iPadOS */
+    return false;
+  }
+  function copyShareUrl(url, done){
+    function sync(){
+      var ok = false;
+      try{ ok = copyTextSync(url); }catch(err){ ok = false; }
+      done(!!ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{
+        var pr = navigator.clipboard.writeText(url);
+        if(pr && pr.then){
+          pr.then(function(){ done(true); }, function(){ sync(); });
+          return;
+        }
+      }catch(err){}
+    }
+    sync();
+  }
+  function onShareClick(){
+    var b = (openId !== null) ? BY_ID[openId] : null;
+    if(!b) return;
+    var url = bookShareUrl(b);
+    var author = shareAuthor(b);
+    var text = author ? (b.name + " - " + author) : b.name;
+    logStat("share", { id: b.id, name: b.name });
+    if(canShareSheet()){
+      var started = false;
+      try{
+        var res = navigator.share({ title: b.name, text: text, url: url });
+        if(res && res.then){
+          started = true;
+          res.then(function(){}, function(err){
+            var nm = (err && err.name) || "";
+            if(nm === "AbortError") return;   /* 공유 취소는 조용히 무시 */
+            copyShareUrl(url, function(ok){
+              showOrderToast(ok ? orderLoc("share_copied", "링크를 복사했어요")
+                                : orderLoc("share_copy_fail", "링크를 복사하지 못했습니다"));
+            });
+          });
+        }
+      }catch(err){
+        if(((err && err.name) || "") === "AbortError") return;
+        started = false;
+      }
+      if(started) return;
+    }
+    copyShareUrl(url, function(ok){
+      showOrderToast(ok ? orderLoc("share_copied", "링크를 복사했어요")
+                        : orderLoc("share_copy_fail", "링크를 복사하지 못했습니다"));
+    });
+  }
+  function readBookParam(){
+    try{
+      var m = /[?&]book=([^&#]*)/.exec(location.search || "");
+      if(!m) return null;
+      var v = m[1].replace(/\+/g, " ");
+      try{ v = decodeURIComponent(v); }catch(err){}
+      return v;
+    }catch(err){ return null; }
+  }
+  function clearBookParam(){
+    try{
+      var s = location.search || "";
+      if(!/[?&]book(=|&|$)/.test(s)) return;
+      var rest = s.replace(/^\?/, "").split("&").filter(function(x){ return x && !/^book(=|$)/.test(x); });
+      var u = location.pathname + (rest.length ? "?" + rest.join("&") : "") + (location.hash || "");
+      if(window.history && window.history.replaceState) window.history.replaceState(null, "", u);
+    }catch(err){}
   }
 
   /* ---------- 공지 게시판 (공지 칩) ---------- */
@@ -2171,6 +2281,8 @@ window.__onCatalogCart = function(items, ono){
     }
   });
   document.getElementById("shClose").addEventListener("click", closeSheet);
+  var shShareBtn = document.getElementById("shShare");
+  if(shShareBtn) shShareBtn.addEventListener("click", onShareClick);
   backdrop.addEventListener("click", function(){
     if(openNoticeIdx !== null) closeNotice();
     if(openId !== null) closeSheet();
@@ -2190,6 +2302,12 @@ window.__onCatalogCart = function(items, ono){
   updateHero();
   render();
   initCart();
+  /* 책 전용 딥링크(?book=<id>) — 있으면 그 책 상세 시트를 바로 연다. 없는 ID면 조용히 일반 카탈로그 */
+  var dlBook = readBookParam();
+  if(dlBook !== null){
+    if(BY_ID[dlBook]){ openSheet(BY_ID[dlBook]); }
+    else { clearBookParam(); }
+  }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4cf7888087642e0987c239196146cc9"}'></script><!-- End Cloudflare Web Analytics -->

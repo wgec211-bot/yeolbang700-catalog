@@ -363,6 +363,13 @@ main{max-width:1080px; margin:0 auto;}
 .grabber{flex:0 0 auto; width:40px; height:5px; border-radius:3px; background:rgba(24,24,27,.20); margin:8px auto 0; opacity:.9;}
 .closebtn{position:absolute; top:8px; right:8px; width:44px; height:44px; border-radius:50%; border:0; background:var(--card); color:var(--card-ink); display:grid; place-items:center; cursor:pointer; z-index:2;}
 .closebtn:focus-visible{outline:2px solid #2B213E; outline-offset:2px;}
+/* 2026-12-26 상세 시트 상단 고정 줄: 닫기(×) 바로 왼쪽 '공유' 버튼 — 한 줄 */
+.sheet-head{flex:0 0 auto; height:52px;}
+.sharebtn{position:absolute; top:8px; right:56px; height:44px; padding:0 13px 0 11px; border-radius:999px; border:1px solid rgba(24,24,27,.14); background:#FFFFFF; color:#18181B; display:inline-flex; align-items:center; gap:5px; font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.01em; line-height:1; white-space:nowrap; cursor:pointer; z-index:2; box-shadow:0 2px 6px rgba(0,0,0,.05);}
+.sharebtn:active{transform:scale(.97);}
+.sharebtn:focus-visible{outline:2px solid #2B213E; outline-offset:2px;}
+.sharebtn svg{flex:0 0 auto; display:block; width:15px; height:15px; color:#2B213E;}
+.sharebtn span{display:block; line-height:1;}
 .sheet-scroll{overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:2px 20px calc(26px + env(safe-area-inset-bottom));}
 .sheet-top{display:flex; gap:16px; align-items:flex-start; padding-top:6px;}
 .sheet-cover{flex:0 0 auto; width:108px;}
@@ -696,6 +703,11 @@ body.has-cart{padding-bottom:calc(88px + env(safe-area-inset-bottom)) !important
   <button type="button" class="closebtn" id="shClose" aria-label="关闭">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
   </button>
+  <button type="button" class="sharebtn" id="shShare">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M12 4L8 8M12 4l4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span id="shShareLbl">分享</span>
+  </button>
+  <div class="sheet-head" aria-hidden="true"></div>
   <div class="sheet-scroll" id="shScroll">
     <div class="sheet-top">
       <div class="sheet-cover" id="shCover"></div>
@@ -842,7 +854,7 @@ window.__CATALOG__ = {"meta":{"asof":"2026-12-25","asof_ko":"2026년 12월 25일
 window.__NOTICES__ = [{"id": "speaker-invitation", "title": "金列邦牧师 讲员邀请申请表", "date": "2026年12月8日", "datetime": "2026-12-08", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/804a21ae-1cf3-4d57-af1e-0ac0a69f4ce6", "html": "<p>如要邀请金列邦牧师出席教会聚会、圣灵事工研讨会或写作·出版特讲，请下载下方表格并填写。</p><p>请填写活动名称、希望日期与时间、地点、参加对象与人数、讲题，并发送至 wgec211@gmail.com，我们会确认日程后回复您。</p>", "files": [{"label": "下载 Word 表格", "url": "https://hangyeolsa.wgec21.chatgpt.site/downloads/kim-yeolbang-speaker-invitation.docx", "primary": true}, {"label": "下载 PDF 表格", "url": "https://hangyeolsa.wgec21.chatgpt.site/downloads/kim-yeolbang-speaker-invitation.pdf"}, {"label": "申请表预览", "image": "../notice_invitation.jpg", "alt": "金列邦牧师讲员邀请申请表填写样式"}]}, {"id": "reader-iphone", "title": "电子书阅读器使用方法（iPhone）", "date": "2026年12月21日", "datetime": "2026-12-21", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/4cc38ebd-3279-4cd6-9018-fe2bc8a6ebac", "html": "<p>这是通过 KakaoTalk、电子邮件或短信收到的韩结社·翅膀媒体 EPUB 电子书在 iPhone 上的阅读方法。请先确认收到的文件名以 .epub 结尾。它不像在教保文库购买的电子书那样会自动进入书架，需要直接打开收到的文件。</p><h3>① 从邮件·KakaoTalk·短信中保存文件</h3><p>点击 KakaoTalk、邮件或短信中的 .epub 文件，保存到 iPhone。在 KakaoTalk 中长按文件或点击右上角“···”按钮，选择“发送到其他应用”或“存储到文件”。如果是邮件收到，点击文件即可保存。</p><h3>② 在“文件”App 中查找图书</h3><p>打开主屏幕上的“文件”App（蓝色文件夹图标），在“最近项目”或“下载”中找到刚刚保存的书。</p><h3>③ 点击“分享”按钮 → 选择“图书（Books）”</h3><p>点击或长按书文件，点击出现的“分享”按钮（方框带向上箭头），在应用列表中选择 Apple“图书”。如果没有“图书”App，请在 App Store 免费安装“Apple Books”。</p><h3>④ 立即阅读</h3><p>图书会自动保存到“图书”书架。在书架上点击封面即可阅读。</p><h3>⑤ 调整字号·亮度</h3><p>阅读时点击屏幕中央。点击上方的“Aa”（字号）放大文字，并拖动同一屏幕上的亮度滑块调整屏幕亮度。背景色（浅色·深色·棕褐色）也可在此切换。点击左上角“≡”按钮可显示目录和书签。</p><h3>其他应用说明</h3><p>也可以不使用 iPhone 自带的“图书”App，而使用教保eBook、RIDI、Millie 等电子书 App。此时请在该 App 的“我的书架”中点击“导入文件（上传）”，选择已保存的 .epub 文件。</p><p class=\"tip\">如果文件打不开，请先确认文件名是否以 .epub 结尾、下载是否完成。</p>", "files": []}, {"id": "reader-galaxy", "title": "电子书阅读器使用方法（Galaxy）", "date": "2026年12月21日", "datetime": "2026-12-21", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/4cc38ebd-3279-4cd6-9018-fe2bc8a6ebac", "html": "<p>这是通过 KakaoTalk、电子邮件或短信收到的韩结社·翅膀媒体 EPUB 电子书在 Galaxy（Android）手机上的阅读方法。请先确认收到的文件名以 .epub 结尾。</p><h3>① 在 Play 商店安装 App</h3><p>打开 Play 商店，搜索“Google Play 图书”并免费安装。也可以使用教保eBook 或 RIDI 等 App。</p><h3>② 从邮件·KakaoTalk·短信中保存文件</h3><p>点击通过 KakaoTalk、邮件或短信收到的 .epub 文件并保存。在 KakaoTalk 中长按文件，选择“用其他应用打开”或保存。保存的文件可在“我的文件”App → “下载”文件夹中找到。</p><h3>③ 点击文件并用“Google Play 图书”打开</h3><p>在“我的文件”App 中找到 .epub 文件并点击，在“打开方式”列表中选择 Google Play 图书。也可以先打开 Google Play 图书 App，在“书库”中通过“上传文件”导入图书。</p><h3>④ 立即阅读</h3><p>图书进入书架后，点击封面即可阅读。</p><h3>⑤ 调整字号·亮度</h3><p>点击阅读画面中央会弹出菜单。在上方“Aa”或“字号”中放大文字，并拖动同时出现的亮度滑块调整屏幕亮度。背景色（浅色·深色·棕褐色）也可在同一菜单中切换。点击画面左上角“≡”按钮可显示目录和书签。</p><h3>其他应用说明</h3><p>使用教保eBook 或 RIDI 时，也可以用同样的方法在“我的书架 → 导入文件（上传）”中选择 .epub 文件阅读。</p><p class=\"tip\">如果看不到文件，请在“我的文件”App → “下载”中确认文件名是否以 .epub 结尾。</p>", "files": []}, {"id": "add-to-home", "title": "添加到主屏幕或桌面的方法", "date": "2026年12月22日", "datetime": "2026-12-22", "source_url": "https://ybbm.net/", "html": "<p>把 ybbm.net 像应用一样放到主屏幕或桌面上，不用再搜索网址，点一下就能直接打开。</p><h3>1. iPhone（Safari 浏览器）</h3><p>1) 用 Safari 打开 https://ybbm.net</p><p>2) 点击屏幕底部中间的分享按钮（□↑）（最新版 iOS：点地址栏左侧 ≡ → 分享）</p><p>3) 向下滑动列表，点击“添加到主屏幕”</p><p>4) 点击右上角的“添加”，iPhone 的主屏幕上就会出现图标。</p><h3>2. 三星 · 安卓手机（Chrome · 三星浏览器）</h3><p>1) 用浏览器打开 https://ybbm.net</p><p>2) 点击右上角的菜单（⋮ 或 ≡）</p><p>3) 点击“添加到主屏幕”（或“添加当前页面 → 主屏幕”）</p><p>4) 点击“添加”，手机主屏幕上就会出现图标。</p><h3>3. 笔记本电脑 · 电脑（Chrome · Edge）</h3><p>1) 用 Chrome 或 Edge 打开 https://ybbm.net</p><p>2) 点击地址栏右侧的 ⋮（菜单）→“投放、保存和分享”（或“更多工具”）→“创建快捷方式”</p><p>3) 勾选“在窗口中打开”后点击“创建”，桌面上就会出现像应用一样的图标。</p><p class=\"tip\">提示：在 KakaoTalk 里打开的页面可能看不到上面的菜单。请先点击右下角的“在浏览器中打开”，用 Safari 或 Chrome 打开后再添加。</p>", "files": [{"image": "../notice_install_guide.jpg", "alt": "添加到主屏幕或桌面的方法安装说明图片", "cls": "nf-guide"}, {"image": "../notice_qr_card.jpg", "alt": "ybbm.net 快捷访问二维码卡片", "cls": "nf-qr"}, {"label": "保存安装说明图片（JPG）", "url": "../notice_install_guide.jpg", "download": true}, {"label": "保存二维码卡片（JPG）", "url": "../notice_qr_card.jpg", "download": true}, {"label": "保存打印用二维码（PNG）", "url": "../notice_qr_code.png", "download": true}]}];
 </script>
 <script>
-window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " 等", "pub": {"한결사": "韩结社", "날개미디어": "翅膀媒体"}, "field": {"종교": "宗教", "기독교": "基督教", "자기계발": "自我开发", "경영.경제": "经营·经济", "창의력": "创造力", "성공학": "成功学", "경제일반": "经济一般", "인간관계": "人际关系", "직장생활": "职场生活"}, "bundle_tag": "合集", "paper_tag": "纸质书", "bundle_label": "合集", "all_label": "全部", "author_k": "金列邦", "author_s": "金莎拉", "who_k": "金列邦 著作", "who_s": "金莎拉 著作", "who_all": "金列邦 · 金莎拉 全部著作", "ebook": "图书", "key_label": "图书编号 ", "preparing": "即将发售", "disc10": " · 10%优惠 ", "src_lib_prefix": "国立中央图书馆", "src_see_at": " 查看", "src_map": [["국립중앙도서관", "国立中央图书馆"], ["예스24", "YES24"], ["교보문고", "教保文库"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", "年版"]], "notice_open": " 打开公告", "notice_unit": " 条", "soon_bundle": "合集列表正在整理中", "soon_desc": "请稍等，马上为您整理好。", "more_btn": "显示下 {n} 本 · 剩余 {r} 本", "count_filtered": "册 <span style=\"opacity:.8\">/ 全部 {base} 册</span>", "regular_price": "定价", "sale_label": "优惠价（10% off）", "bookid_bundle": "合集 · 金列邦著作 · 韩结社", "bookid_grp": "{grp} 著作 {total}册中第 {no} 本", "buy_note_fmt": "{fmt} · 确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "buy_note_plain": "确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "tile_aria": "，定价 {price}，10% off {sale}", "copied": "已复制 ✓", "copy_hold": "长按复制", "copy_btn": "复制账号", "toast_order_mail": "如果邮件应用没有打开，请粘贴到 Naver 或 Gmail 应用中发送 (wgec211@gmail.com)", "toast_order_copied": "订单内容已复制！请粘贴到 Naver、Gmail 或短信中", "toast_order_copy_fail": "复制失败，请重试", "fmt_epub": "EPUB · 购买后下载", "fmt_pdf": "PDF · 购买后下载", "fmt_pdfs": "PDF · 在线阅读", "subchip_label": "按语言筛选译本", "lang_en": "英语", "lang_ja": "日语", "lang_pt": "葡萄牙语", "lang_zh": "中文", "lang_es": "西班牙语", "lang_ru": "俄语", "lang_he": "希伯来语", "cart_add": "加入购物车", "cart_added": "已加入 ✓", "cart_added_toast": "已加入购物车", "cart_removed_toast": "已从购物车移除", "cart_cleared_toast": "购物车已清空", "cart_count_fmt": "{n}本", "cart_remove": "删除", "cart_etal": " 等{n}本", "orderno_copied": "已复制订单编号", "mail_subject": "[ybbm.net 订单] ", "mail_greeting": "您好，我想订购以下图书。", "mail_title": "书名: ", "mail_author": "作者: ", "mail_amount": "金额: {sale}（定价 {list} · 10% 优惠）", "mail_paid": "汇款状态: 已汇款", "mail_depositor": "汇款人姓名: ", "mail_file": "接收文件: EPUB（回复至本邮箱）", "mail_closing": "谢谢！", "mail_to_label": "收件人: ", "mail_subject_label": "主题: ", "mail_orderno": "订单编号：", "mail_total": "合计金额：", "mail_books": "图书（{n}本）：", "empty_title": "没有找到相关书籍", "empty_desc": "请尝试用书名的一部分或作者姓名再次搜索。", "chip_other": "其他", "chip_translation": "译本", "subchip_all": "全部", "status_on_sale": "在售", "src_default": "购买渠道"};
+window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " 等", "pub": {"한결사": "韩结社", "날개미디어": "翅膀媒体"}, "field": {"종교": "宗教", "기독교": "基督教", "자기계발": "自我开发", "경영.경제": "经营·经济", "창의력": "创造力", "성공학": "成功学", "경제일반": "经济一般", "인간관계": "人际关系", "직장생활": "职场生活"}, "bundle_tag": "合集", "paper_tag": "纸质书", "bundle_label": "合集", "all_label": "全部", "author_k": "金列邦", "author_s": "金莎拉", "who_k": "金列邦 著作", "who_s": "金莎拉 著作", "who_all": "金列邦 · 金莎拉 全部著作", "ebook": "图书", "key_label": "图书编号 ", "preparing": "即将发售", "disc10": " · 10%优惠 ", "src_lib_prefix": "国立中央图书馆", "src_see_at": " 查看", "src_map": [["국립중앙도서관", "国立中央图书馆"], ["예스24", "YES24"], ["교보문고", "教保文库"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", "年版"]], "notice_open": " 打开公告", "notice_unit": " 条", "soon_bundle": "合集列表正在整理中", "soon_desc": "请稍等，马上为您整理好。", "more_btn": "显示下 {n} 本 · 剩余 {r} 本", "count_filtered": "册 <span style=\"opacity:.8\">/ 全部 {base} 册</span>", "regular_price": "定价", "sale_label": "优惠价（10% off）", "bookid_bundle": "合集 · 金列邦著作 · 韩结社", "bookid_grp": "{grp} 著作 {total}册中第 {no} 本", "buy_note_fmt": "{fmt} · 确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "buy_note_plain": "确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "tile_aria": "，定价 {price}，10% off {sale}", "copied": "已复制 ✓", "copy_hold": "长按复制", "copy_btn": "复制账号", "toast_order_mail": "如果邮件应用没有打开，请粘贴到 Naver 或 Gmail 应用中发送 (wgec211@gmail.com)", "toast_order_copied": "订单内容已复制！请粘贴到 Naver、Gmail 或短信中", "toast_order_copy_fail": "复制失败，请重试", "fmt_epub": "EPUB · 购买后下载", "fmt_pdf": "PDF · 购买后下载", "fmt_pdfs": "PDF · 在线阅读", "subchip_label": "按语言筛选译本", "lang_en": "英语", "lang_ja": "日语", "lang_pt": "葡萄牙语", "lang_zh": "中文", "lang_es": "西班牙语", "lang_ru": "俄语", "lang_he": "希伯来语", "cart_add": "加入购物车", "cart_added": "已加入 ✓", "cart_added_toast": "已加入购物车", "cart_removed_toast": "已从购物车移除", "cart_cleared_toast": "购物车已清空", "cart_count_fmt": "{n}本", "cart_remove": "删除", "cart_etal": " 等{n}本", "orderno_copied": "已复制订单编号", "share_copied": "已复制链接", "share_copy_fail": "无法复制链接", "mail_subject": "[ybbm.net 订单] ", "mail_greeting": "您好，我想订购以下图书。", "mail_title": "书名: ", "mail_author": "作者: ", "mail_amount": "金额: {sale}（定价 {list} · 10% 优惠）", "mail_paid": "汇款状态: 已汇款", "mail_depositor": "汇款人姓名: ", "mail_file": "接收文件: EPUB（回复至本邮箱）", "mail_closing": "谢谢！", "mail_to_label": "收件人: ", "mail_subject_label": "主题: ", "mail_orderno": "订单编号：", "mail_total": "合计金额：", "mail_books": "图书（{n}本）：", "empty_title": "没有找到相关书籍", "empty_desc": "请尝试用书名的一部分或作者姓名再次搜索。", "chip_other": "其他", "chip_translation": "译本", "subchip_all": "全部", "status_on_sale": "在售", "src_default": "购买渠道"};
 (function(){
   var L = window.__LOC__;
   window.__locAuthor = function(s){
@@ -874,7 +886,7 @@ window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " 等", "pub": {"한결사": "�
    문자 책주문(sms:)은 접힌 '한국 내 독자' 영역용이라 한국어 본문을 그대로 채운다. */
 window.__onCatalogSheet = function(b){
   var MAIL_TO = "wgec211@gmail.com";
-  var L = {"cur_prefix": "KRW ", "et_al": " 等", "pub": {"한결사": "韩结社", "날개미디어": "翅膀媒体"}, "field": {"종교": "宗教", "기독교": "基督教", "자기계발": "自我开发", "경영.경제": "经营·经济", "창의력": "创造力", "성공학": "成功学", "경제일반": "经济一般", "인간관계": "人际关系", "직장생활": "职场生活"}, "bundle_tag": "合集", "paper_tag": "纸质书", "bundle_label": "合集", "all_label": "全部", "author_k": "金列邦", "author_s": "金莎拉", "who_k": "金列邦 著作", "who_s": "金莎拉 著作", "who_all": "金列邦 · 金莎拉 全部著作", "ebook": "图书", "key_label": "图书编号 ", "preparing": "即将发售", "disc10": " · 10%优惠 ", "src_lib_prefix": "国立中央图书馆", "src_see_at": " 查看", "src_map": [["국립중앙도서관", "国立中央图书馆"], ["예스24", "YES24"], ["교보문고", "教保文库"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", "年版"]], "notice_open": " 打开公告", "notice_unit": " 条", "soon_bundle": "合集列表正在整理中", "soon_desc": "请稍等，马上为您整理好。", "more_btn": "显示下 {n} 本 · 剩余 {r} 本", "count_filtered": "册 <span style=\"opacity:.8\">/ 全部 {base} 册</span>", "regular_price": "定价", "sale_label": "优惠价（10% off）", "bookid_bundle": "合集 · 金列邦著作 · 韩结社", "bookid_grp": "{grp} 著作 {total}册中第 {no} 本", "buy_note_fmt": "{fmt} · 确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "buy_note_plain": "确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "tile_aria": "，定价 {price}，10% off {sale}", "copied": "已复制 ✓", "copy_hold": "长按复制", "copy_btn": "复制账号", "toast_order_mail": "如果邮件应用没有打开，请粘贴到 Naver 或 Gmail 应用中发送 (wgec211@gmail.com)", "toast_order_copied": "订单内容已复制！请粘贴到 Naver、Gmail 或短信中", "toast_order_copy_fail": "复制失败，请重试", "fmt_epub": "EPUB · 购买后下载", "fmt_pdf": "PDF · 购买后下载", "fmt_pdfs": "PDF · 在线阅读", "subchip_label": "按语言筛选译本", "lang_en": "英语", "lang_ja": "日语", "lang_pt": "葡萄牙语", "lang_zh": "中文", "lang_es": "西班牙语", "lang_ru": "俄语", "lang_he": "希伯来语", "cart_add": "加入购物车", "cart_added": "已加入 ✓", "cart_added_toast": "已加入购物车", "cart_removed_toast": "已从购物车移除", "cart_cleared_toast": "购物车已清空", "cart_count_fmt": "{n}本", "cart_remove": "删除", "cart_etal": " 等{n}本", "orderno_copied": "已复制订单编号", "mail_subject": "[ybbm.net 订单] ", "mail_greeting": "您好，我想订购以下图书。", "mail_title": "书名: ", "mail_author": "作者: ", "mail_amount": "金额: {sale}（定价 {list} · 10% 优惠）", "mail_paid": "汇款状态: 已汇款", "mail_depositor": "汇款人姓名: ", "mail_file": "接收文件: EPUB（回复至本邮箱）", "mail_closing": "谢谢！", "mail_to_label": "收件人: ", "mail_subject_label": "主题: ", "mail_orderno": "订单编号：", "mail_total": "合计金额：", "mail_books": "图书（{n}本）：", "empty_title": "没有找到相关书籍", "empty_desc": "请尝试用书名的一部分或作者姓名再次搜索。", "chip_other": "其他", "chip_translation": "译本", "subchip_all": "全部", "status_on_sale": "在售", "src_default": "购买渠道"};
+  var L = {"cur_prefix": "KRW ", "et_al": " 等", "pub": {"한결사": "韩结社", "날개미디어": "翅膀媒体"}, "field": {"종교": "宗教", "기독교": "基督教", "자기계발": "自我开发", "경영.경제": "经营·经济", "창의력": "创造力", "성공학": "成功学", "경제일반": "经济一般", "인간관계": "人际关系", "직장생활": "职场生活"}, "bundle_tag": "合集", "paper_tag": "纸质书", "bundle_label": "合集", "all_label": "全部", "author_k": "金列邦", "author_s": "金莎拉", "who_k": "金列邦 著作", "who_s": "金莎拉 著作", "who_all": "金列邦 · 金莎拉 全部著作", "ebook": "图书", "key_label": "图书编号 ", "preparing": "即将发售", "disc10": " · 10%优惠 ", "src_lib_prefix": "国立中央图书馆", "src_see_at": " 查看", "src_map": [["국립중앙도서관", "国立中央图书馆"], ["예스24", "YES24"], ["교보문고", "教保文库"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", "年版"]], "notice_open": " 打开公告", "notice_unit": " 条", "soon_bundle": "合集列表正在整理中", "soon_desc": "请稍等，马上为您整理好。", "more_btn": "显示下 {n} 本 · 剩余 {r} 本", "count_filtered": "册 <span style=\"opacity:.8\">/ 全部 {base} 册</span>", "regular_price": "定价", "sale_label": "优惠价（10% off）", "bookid_bundle": "合集 · 金列邦著作 · 韩结社", "bookid_grp": "{grp} 著作 {total}册中第 {no} 本", "buy_note_fmt": "{fmt} · 确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "buy_note_plain": "确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "tile_aria": "，定价 {price}，10% off {sale}", "copied": "已复制 ✓", "copy_hold": "长按复制", "copy_btn": "复制账号", "toast_order_mail": "如果邮件应用没有打开，请粘贴到 Naver 或 Gmail 应用中发送 (wgec211@gmail.com)", "toast_order_copied": "订单内容已复制！请粘贴到 Naver、Gmail 或短信中", "toast_order_copy_fail": "复制失败，请重试", "fmt_epub": "EPUB · 购买后下载", "fmt_pdf": "PDF · 购买后下载", "fmt_pdfs": "PDF · 在线阅读", "subchip_label": "按语言筛选译本", "lang_en": "英语", "lang_ja": "日语", "lang_pt": "葡萄牙语", "lang_zh": "中文", "lang_es": "西班牙语", "lang_ru": "俄语", "lang_he": "希伯来语", "cart_add": "加入购物车", "cart_added": "已加入 ✓", "cart_added_toast": "已加入购物车", "cart_removed_toast": "已从购物车移除", "cart_cleared_toast": "购物车已清空", "cart_count_fmt": "{n}本", "cart_remove": "删除", "cart_etal": " 等{n}本", "orderno_copied": "已复制订单编号", "share_copied": "已复制链接", "share_copy_fail": "无法复制链接", "mail_subject": "[ybbm.net 订单] ", "mail_greeting": "您好，我想订购以下图书。", "mail_title": "书名: ", "mail_author": "作者: ", "mail_amount": "金额: {sale}（定价 {list} · 10% 优惠）", "mail_paid": "汇款状态: 已汇款", "mail_depositor": "汇款人姓名: ", "mail_file": "接收文件: EPUB（回复至本邮箱）", "mail_closing": "谢谢！", "mail_to_label": "收件人: ", "mail_subject_label": "主题: ", "mail_orderno": "订单编号：", "mail_total": "合计金额：", "mail_books": "图书（{n}本）：", "empty_title": "没有找到相关书籍", "empty_desc": "请尝试用书名的一部分或作者姓名再次搜索。", "chip_other": "其他", "chip_translation": "译本", "subchip_all": "全部", "status_on_sale": "在售", "src_default": "购买渠道"};
   var ONO = window.__orderNo || "";
   function subjWithOno(base, ono){
     var s = String(base || "").replace(/\s+$/, "");
@@ -952,7 +964,7 @@ window.__onCatalogSheet = function(b){
 /* 장바구니(여러 권 한 번에 주문): 이메일 본문은 페이지 언어, 문자 본문은 한국 내 독자용 한국어 */
 window.__onCatalogCart = function(items, ono){
   if(!items || !items.length) return;
-  var L = {"cur_prefix": "KRW ", "et_al": " 等", "pub": {"한결사": "韩结社", "날개미디어": "翅膀媒体"}, "field": {"종교": "宗教", "기독교": "基督教", "자기계발": "自我开发", "경영.경제": "经营·经济", "창의력": "创造力", "성공학": "成功学", "경제일반": "经济一般", "인간관계": "人际关系", "직장생활": "职场生活"}, "bundle_tag": "合集", "paper_tag": "纸质书", "bundle_label": "合集", "all_label": "全部", "author_k": "金列邦", "author_s": "金莎拉", "who_k": "金列邦 著作", "who_s": "金莎拉 著作", "who_all": "金列邦 · 金莎拉 全部著作", "ebook": "图书", "key_label": "图书编号 ", "preparing": "即将发售", "disc10": " · 10%优惠 ", "src_lib_prefix": "国立中央图书馆", "src_see_at": " 查看", "src_map": [["국립중앙도서관", "国立中央图书馆"], ["예스24", "YES24"], ["교보문고", "教保文库"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", "年版"]], "notice_open": " 打开公告", "notice_unit": " 条", "soon_bundle": "合集列表正在整理中", "soon_desc": "请稍等，马上为您整理好。", "more_btn": "显示下 {n} 本 · 剩余 {r} 本", "count_filtered": "册 <span style=\"opacity:.8\">/ 全部 {base} 册</span>", "regular_price": "定价", "sale_label": "优惠价（10% off）", "bookid_bundle": "合集 · 金列邦著作 · 韩结社", "bookid_grp": "{grp} 著作 {total}册中第 {no} 本", "buy_note_fmt": "{fmt} · 确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "buy_note_plain": "确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "tile_aria": "，定价 {price}，10% off {sale}", "copied": "已复制 ✓", "copy_hold": "长按复制", "copy_btn": "复制账号", "toast_order_mail": "如果邮件应用没有打开，请粘贴到 Naver 或 Gmail 应用中发送 (wgec211@gmail.com)", "toast_order_copied": "订单内容已复制！请粘贴到 Naver、Gmail 或短信中", "toast_order_copy_fail": "复制失败，请重试", "fmt_epub": "EPUB · 购买后下载", "fmt_pdf": "PDF · 购买后下载", "fmt_pdfs": "PDF · 在线阅读", "subchip_label": "按语言筛选译本", "lang_en": "英语", "lang_ja": "日语", "lang_pt": "葡萄牙语", "lang_zh": "中文", "lang_es": "西班牙语", "lang_ru": "俄语", "lang_he": "希伯来语", "cart_add": "加入购物车", "cart_added": "已加入 ✓", "cart_added_toast": "已加入购物车", "cart_removed_toast": "已从购物车移除", "cart_cleared_toast": "购物车已清空", "cart_count_fmt": "{n}本", "cart_remove": "删除", "cart_etal": " 等{n}本", "orderno_copied": "已复制订单编号", "mail_subject": "[ybbm.net 订单] ", "mail_greeting": "您好，我想订购以下图书。", "mail_title": "书名: ", "mail_author": "作者: ", "mail_amount": "金额: {sale}（定价 {list} · 10% 优惠）", "mail_paid": "汇款状态: 已汇款", "mail_depositor": "汇款人姓名: ", "mail_file": "接收文件: EPUB（回复至本邮箱）", "mail_closing": "谢谢！", "mail_to_label": "收件人: ", "mail_subject_label": "主题: ", "mail_orderno": "订单编号：", "mail_total": "合计金额：", "mail_books": "图书（{n}本）：", "empty_title": "没有找到相关书籍", "empty_desc": "请尝试用书名的一部分或作者姓名再次搜索。", "chip_other": "其他", "chip_translation": "译本", "subchip_all": "全部", "status_on_sale": "在售", "src_default": "购买渠道"};
+  var L = {"cur_prefix": "KRW ", "et_al": " 等", "pub": {"한결사": "韩结社", "날개미디어": "翅膀媒体"}, "field": {"종교": "宗教", "기독교": "基督教", "자기계발": "自我开发", "경영.경제": "经营·经济", "창의력": "创造力", "성공학": "成功学", "경제일반": "经济一般", "인간관계": "人际关系", "직장생활": "职场生活"}, "bundle_tag": "合集", "paper_tag": "纸质书", "bundle_label": "合集", "all_label": "全部", "author_k": "金列邦", "author_s": "金莎拉", "who_k": "金列邦 著作", "who_s": "金莎拉 著作", "who_all": "金列邦 · 金莎拉 全部著作", "ebook": "图书", "key_label": "图书编号 ", "preparing": "即将发售", "disc10": " · 10%优惠 ", "src_lib_prefix": "国立中央图书馆", "src_see_at": " 查看", "src_map": [["국립중앙도서관", "国立中央图书馆"], ["예스24", "YES24"], ["교보문고", "教保文库"], ["진흥천사닷컴", "진흥천사닷컴"], ["년 판본", "年版"]], "notice_open": " 打开公告", "notice_unit": " 条", "soon_bundle": "合集列表正在整理中", "soon_desc": "请稍等，马上为您整理好。", "more_btn": "显示下 {n} 本 · 剩余 {r} 本", "count_filtered": "册 <span style=\"opacity:.8\">/ 全部 {base} 册</span>", "regular_price": "定价", "sale_label": "优惠价（10% off）", "bookid_bundle": "合集 · 金列邦著作 · 韩结社", "bookid_grp": "{grp} 著作 {total}册中第 {no} 本", "buy_note_fmt": "{fmt} · 确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "buy_note_plain": "确认付款后，24小时内通过邮件发送文件。海外读者：付款方式（PayPal / 国际汇款）将通过邮件告知。", "tile_aria": "，定价 {price}，10% off {sale}", "copied": "已复制 ✓", "copy_hold": "长按复制", "copy_btn": "复制账号", "toast_order_mail": "如果邮件应用没有打开，请粘贴到 Naver 或 Gmail 应用中发送 (wgec211@gmail.com)", "toast_order_copied": "订单内容已复制！请粘贴到 Naver、Gmail 或短信中", "toast_order_copy_fail": "复制失败，请重试", "fmt_epub": "EPUB · 购买后下载", "fmt_pdf": "PDF · 购买后下载", "fmt_pdfs": "PDF · 在线阅读", "subchip_label": "按语言筛选译本", "lang_en": "英语", "lang_ja": "日语", "lang_pt": "葡萄牙语", "lang_zh": "中文", "lang_es": "西班牙语", "lang_ru": "俄语", "lang_he": "希伯来语", "cart_add": "加入购物车", "cart_added": "已加入 ✓", "cart_added_toast": "已加入购物车", "cart_removed_toast": "已从购物车移除", "cart_cleared_toast": "购物车已清空", "cart_count_fmt": "{n}本", "cart_remove": "删除", "cart_etal": " 等{n}本", "orderno_copied": "已复制订单编号", "share_copied": "已复制链接", "share_copy_fail": "无法复制链接", "mail_subject": "[ybbm.net 订单] ", "mail_greeting": "您好，我想订购以下图书。", "mail_title": "书名: ", "mail_author": "作者: ", "mail_amount": "金额: {sale}（定价 {list} · 10% 优惠）", "mail_paid": "汇款状态: 已汇款", "mail_depositor": "汇款人姓名: ", "mail_file": "接收文件: EPUB（回复至本邮箱）", "mail_closing": "谢谢！", "mail_to_label": "收件人: ", "mail_subject_label": "主题: ", "mail_orderno": "订单编号：", "mail_total": "合计金额：", "mail_books": "图书（{n}本）：", "empty_title": "没有找到相关书籍", "empty_desc": "请尝试用书名的一部分或作者姓名再次搜索。", "chip_other": "其他", "chip_translation": "译本", "subchip_all": "全部", "status_on_sale": "在售", "src_default": "购买渠道"};
   function subjWithOno(base, ono){
     var s = String(base || "").replace(/\s+$/, "");
     if(s.charAt(s.length - 1) === "]") s = s.slice(0, -1) + " · " + ono + "]";
@@ -2099,10 +2111,108 @@ window.__onCatalogCart = function(items, ono){
   function closeSheet(){
     if(openId === null) return;
     openId = null;
+    clearBookParam();
     sheet.classList.remove("on");
     sheet.setAttribute("aria-hidden", "true");
     if(openNoticeIdx === null && !cartOpen){ backdrop.classList.remove("on"); document.body.classList.remove("locked"); }
     if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+
+  /* ---------- 공유 · 링크 복사 · 책 전용 딥링크 (?book=<id>) — 2026-12-26 ---------- */
+  var SHARE_PUBLIC_BASE = "https://ybbm.net/";
+  /* 공유 URL 기준 주소 — ybbm.net에서는 지금 언어 경로(/en/ 등)를 그대로 두고,
+     피클 미니앱 등 다른 곳에서 열렸을 때는 카톡으로 받은 상대가 바로 열 수 있는 공개 도메인으로 만든다. */
+  function shareBaseUrl(){
+    var h = String(location.hostname || "").toLowerCase();
+    if(h === "ybbm.net" || h === "www.ybbm.net"){
+      var p = location.pathname || "/";
+      p = p.replace(/\/index\.html?$/i, "/");
+      if(p.charAt(p.length - 1) !== "/") p += "/";
+      return location.protocol + "//" + location.host + p;
+    }
+    return SHARE_PUBLIC_BASE;
+  }
+  function bookShareUrl(b){
+    return shareBaseUrl() + "?book=" + encodeURIComponent(b.id);
+  }
+  function shareAuthor(b){
+    var a = b.author || "";
+    return (typeof window.__locAuthor === "function") ? window.__locAuthor(a) : a;
+  }
+  function canShareSheet(){
+    if(!navigator.share) return false;
+    var ua = navigator.userAgent || "";
+    if(/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+    if(/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1) return true;   /* iPadOS */
+    return false;
+  }
+  function copyShareUrl(url, done){
+    function sync(){
+      var ok = false;
+      try{ ok = copyTextSync(url); }catch(err){ ok = false; }
+      done(!!ok);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{
+        var pr = navigator.clipboard.writeText(url);
+        if(pr && pr.then){
+          pr.then(function(){ done(true); }, function(){ sync(); });
+          return;
+        }
+      }catch(err){}
+    }
+    sync();
+  }
+  function onShareClick(){
+    var b = (openId !== null) ? BY_ID[openId] : null;
+    if(!b) return;
+    var url = bookShareUrl(b);
+    var author = shareAuthor(b);
+    var text = author ? (b.name + " - " + author) : b.name;
+    logStat("share", { id: b.id, name: b.name });
+    if(canShareSheet()){
+      var started = false;
+      try{
+        var res = navigator.share({ title: b.name, text: text, url: url });
+        if(res && res.then){
+          started = true;
+          res.then(function(){}, function(err){
+            var nm = (err && err.name) || "";
+            if(nm === "AbortError") return;   /* 공유 취소는 조용히 무시 */
+            copyShareUrl(url, function(ok){
+              showOrderToast(ok ? orderLoc("share_copied", "링크를 복사했어요")
+                                : orderLoc("share_copy_fail", "링크를 복사하지 못했습니다"));
+            });
+          });
+        }
+      }catch(err){
+        if(((err && err.name) || "") === "AbortError") return;
+        started = false;
+      }
+      if(started) return;
+    }
+    copyShareUrl(url, function(ok){
+      showOrderToast(ok ? orderLoc("share_copied", "링크를 복사했어요")
+                        : orderLoc("share_copy_fail", "링크를 복사하지 못했습니다"));
+    });
+  }
+  function readBookParam(){
+    try{
+      var m = /[?&]book=([^&#]*)/.exec(location.search || "");
+      if(!m) return null;
+      var v = m[1].replace(/\+/g, " ");
+      try{ v = decodeURIComponent(v); }catch(err){}
+      return v;
+    }catch(err){ return null; }
+  }
+  function clearBookParam(){
+    try{
+      var s = location.search || "";
+      if(!/[?&]book(=|&|$)/.test(s)) return;
+      var rest = s.replace(/^\?/, "").split("&").filter(function(x){ return x && !/^book(=|$)/.test(x); });
+      var u = location.pathname + (rest.length ? "?" + rest.join("&") : "") + (location.hash || "");
+      if(window.history && window.history.replaceState) window.history.replaceState(null, "", u);
+    }catch(err){}
   }
 
   /* ---------- 공지 게시판 (공지 칩) ---------- */
@@ -2171,6 +2281,8 @@ window.__onCatalogCart = function(items, ono){
     }
   });
   document.getElementById("shClose").addEventListener("click", closeSheet);
+  var shShareBtn = document.getElementById("shShare");
+  if(shShareBtn) shShareBtn.addEventListener("click", onShareClick);
   backdrop.addEventListener("click", function(){
     if(openNoticeIdx !== null) closeNotice();
     if(openId !== null) closeSheet();
@@ -2190,6 +2302,12 @@ window.__onCatalogCart = function(items, ono){
   updateHero();
   render();
   initCart();
+  /* 책 전용 딥링크(?book=<id>) — 있으면 그 책 상세 시트를 바로 연다. 없는 ID면 조용히 일반 카탈로그 */
+  var dlBook = readBookParam();
+  if(dlBook !== null){
+    if(BY_ID[dlBook]){ openSheet(BY_ID[dlBook]); }
+    else { clearBookParam(); }
+  }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4cf7888087642e0987c239196146cc9"}'></script><!-- End Cloudflare Web Analytics -->
