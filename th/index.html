@@ -160,16 +160,22 @@ p{margin:0}
 .gtab:active{transform:scale(.97);}
 .gtab:focus-visible,.chip:focus-visible,.sort button:focus-visible,.more:focus-visible,.copybtn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
 
-/* ---------- 상단 히어로 3버튼: 공지사항 · 강연장면 · 강사초청 (2026-12-27 — 390px 한 줄 3등분 · 색 구분) ---------- */
+/* ---------- 상단 히어로 3버튼: 강연장면 · 강사초청 · 공지사항 (2026-12-27 — 390px 한 줄 3등분 · 색 구분) ---------- */
+/* 2026-12-27 (색감 수정): 짙은 솔리드(#876118·#7A243C·#1B2A4A + 흰 글씨)가 화이트 바탕에서 묵직해 보여 →
+   소프트 틴트 바탕 + 진한 컬러 글씨(골드 #FAEFD6/#7E5A12 5.47:1 · 로즈 #FBE8EE/#7E2A45 7.76:1 · 네이비 #E9EFFA/#1F355E 10.52:1)로 한 톤 가볍게.
+   레이아웃(46px·한 줄 3등분)·문구·순서는 그대로. */
 .gtabs.herobtns{flex-wrap:nowrap; gap:8px;}
 .gtabs.herobtns .hbtn{
   flex:1 1 0; min-width:0; justify-content:center; padding:0 6px;
-  border:0; border-radius:23px; color:#FFFFFF; font-size:14.5px; font-weight:800;
-  letter-spacing:-.02em; white-space:nowrap; text-shadow:0 1px 1px rgba(0,0,0,.16);
+  border:1px solid transparent; border-radius:23px; color:#18181B; font-size:14.5px; font-weight:800;
+  letter-spacing:-.02em; white-space:nowrap; text-shadow:none;
 }
-.gtabs.herobtns .hbtn[data-hero="notice"]{background:#1B2A4A; box-shadow:0 6px 14px -8px rgba(27,42,74,.66), inset 0 1px 0 rgba(255,255,255,.20);}
-.gtabs.herobtns .hbtn[data-hero="stage"]{background:#876118; box-shadow:0 6px 14px -8px rgba(135,97,24,.66), inset 0 1px 0 rgba(255,255,255,.22);}
-.gtabs.herobtns .hbtn[data-hero="invite"]{background:#7A243C; box-shadow:0 6px 14px -8px rgba(122,36,60,.66), inset 0 1px 0 rgba(255,255,255,.20);}
+.gtabs.herobtns .hbtn[data-hero="stage"]{background:#FAEFD6; color:#7E5A12; border-color:#DCC07A; box-shadow:0 2px 6px -3px rgba(126,90,18,.22), inset 0 1px 0 rgba(255,255,255,.70);}
+.gtabs.herobtns .hbtn[data-hero="invite"]{background:#FBE8EE; color:#7E2A45; border-color:#E0A9BE; box-shadow:0 2px 6px -3px rgba(126,42,69,.22), inset 0 1px 0 rgba(255,255,255,.70);}
+.gtabs.herobtns .hbtn[data-hero="notice"]{background:#E9EFFA; color:#1F355E; border-color:#B0C0DA; box-shadow:0 2px 6px -3px rgba(31,53,94,.22), inset 0 1px 0 rgba(255,255,255,.70);}
+.gtabs.herobtns .hbtn[data-hero="stage"]:active{background:#F4E3BF;}
+.gtabs.herobtns .hbtn[data-hero="invite"]:active{background:#F6D6E0;}
+.gtabs.herobtns .hbtn[data-hero="notice"]:active{background:#DAE5F6;}
 .gtabs.herobtns .hbtn:active{transform:translateY(1px);}
 .gtabs.herobtns .hbtn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
 .head-rule{max-width:1080px; margin:15px auto 0; padding:0 18px;}
