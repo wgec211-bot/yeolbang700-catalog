@@ -127,15 +127,17 @@ p{margin:0}
 }
 .mast h1 em{font-style:normal; color:var(--gold);}
 .counts{display:flex; align-items:flex-end; gap:14px; margin-top:8px; flex-wrap:wrap;}
-.total{display:flex; align-items:baseline; gap:6px; font-family:inherit; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
+.total{display:flex; align-items:baseline; flex-wrap:wrap; column-gap:6px; row-gap:0; font-family:inherit; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
 .total .num{font-size:clamp(46px, 12.5vw, 72px); line-height:1; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em; color:#8C6621; text-shadow:none;}
 .total .unit{font-family:Hahmlet,"Noto Serif","Noto Serif KR",serif; font-size:19px; font-weight:700; color:var(--ink);}
+/* 2026-12-27: 히어로 큰 권수 오른쪽 `(총 1,669권)` — 카탈로그 전체 권수(번역본 포함)를 작은 회색 글씨로, `권`과 밑선 정렬 */
+.total .total-all{font-family:inherit; font-size:13px; font-weight:500; letter-spacing:-.01em; font-variant-numeric:tabular-nums; color:var(--ink-2); white-space:nowrap;}
 .breakdown{margin:0 0 6px; font-size:13px; color:var(--ink-2); line-height:1.5; border-left:1px solid var(--rule-2); padding-left:12px;}
 .breakdown b{color:var(--ink); font-weight:600;}
 .breakdown .asof{display:block; font-size:12px; color:var(--ink-2);}
 /* 2026-12-27 (2차): 히어로 큰 권수(N 권) 오른쪽 빈자리에 배경·테두리 없는 텍스트 링크 `주문하기 →` — 누르면 아래 검색·도서 목록으로 부드럽게 스크롤 */
-.counts-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex:1 1 100%; min-width:0;}
-.orderlink{display:inline-flex; align-items:baseline; gap:5px; flex:0 0 auto; min-height:44px; padding:11px 3px; margin:-11px -3px; border:0; border-radius:0; background:none; box-shadow:none; color:var(--ink); font-family:inherit; font-size:15.5px; font-weight:700; letter-spacing:-.01em; line-height:1.15; text-decoration:none; white-space:nowrap; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent;}
+.counts-top{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:12px 10px; flex:1 1 100%; min-width:0;}
+.orderlink{display:inline-flex; align-items:baseline; gap:5px; flex:0 0 auto; min-height:44px; padding:11px 3px; margin:-11px -3px; margin-inline-start:auto; border:0; border-radius:0; background:none; box-shadow:none; color:var(--ink); font-family:inherit; font-size:15.5px; font-weight:700; letter-spacing:-.01em; line-height:1.15; text-decoration:none; white-space:nowrap; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent;}
 .orderlink .arr{display:inline-block; color:var(--gold); font-weight:700; transition:transform .18s ease;}
 .orderlink:hover .arr{transform:translateX(2px);}
 .orderlink:active .arr{transform:translateX(3px);}
@@ -739,10 +741,10 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
     <h1>Kim Yeolbang Books · Meeting Guide</h1>
     <div class="counts">
       <div class="counts-top">
-        <p class="total"><span class="num" id="mTotal">1,203</span><span class="unit">books</span></p>
+        <p class="total"><span class="num" id="mTotal">1,203</span><span class="unit">books</span><span class="total-all">(total 1,669)</span></p>
         <a class="orderlink" id="heroOrder" href="#controls">Order<span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <p class="breakdown"><span id="mWho">Yeolbang Kim's books</span><span class="asof"><b>Yeolbang Kim 1,203</b> · <b>Sara Kim 44</b> · <b>Total 1,247</b><br>As of December 27, 2026</span></p>
+      <p class="breakdown"><span id="mWho">Yeolbang Kim's books</span><span class="asof"><b>Yeolbang Kim 1,203</b> · <b>Sara Kim 44</b> · <b>Translations 425</b><br>As of December 27, 2026</span></p>
     </div>
     <p class="edition-note">Books are Korean editions (EPUB / PDF / Paperback).</p>
     <div class="gtabs herobtns" id="heroBtns" role="group" aria-label="Notices and invitation">
