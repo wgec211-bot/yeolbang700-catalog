@@ -211,6 +211,8 @@ p{margin:0}
 .roles{list-style:none; margin:12px 0 0; padding:0; font-size:13.5px; line-height:1.66; color:#3F3F46; word-break:keep-all;}
 /* 5줄 약력 마지막 줄(천재협회 회장, 저술가) — 2026-12-28 최종 개정: 저서 권수 숫자 제외 */
 @media (max-width:480px){ .roles{font-size:13px;} .author-top{gap:12px;} }
+/* 2026-12-29 대표님 확정: 지은이 최종 프로필 문단 — 5줄 약력 바로 아래(전 폭) */
+.author-intro{margin:16px 0 0; padding-top:14px; border-top:1px solid rgba(24,24,27,.10); font-family:Hahmlet,"Noto Serif","Noto Serif KR",serif; font-size:15px; line-height:1.76; color:#27272A; word-break:keep-all;}
 .author-meta{display:flex; flex-wrap:wrap; gap:4px 20px; margin:14px 0 0; padding-top:12px; border-top:1px solid rgba(24,24,27,.10); font-size:13.5px;}
 .author-meta > div{display:flex; gap:8px;}
 .author-meta dt{margin:0; color:var(--card-ink-2); font-weight:600;}
@@ -219,6 +221,7 @@ p{margin:0}
 @media (min-width:760px){
   .author-card{padding:24px;}
   .author-photo{width:46%; max-width:220px;}
+  .author-intro{font-size:16px; line-height:1.8;}
 }
 
 /* ---------- 찾기 · 고르기 (붙박이 머리띠) ---------- */
@@ -714,6 +717,9 @@ html:not([lang="ko"]) .gtab .n{font-size:13px;}
 [dir="rtl"] .pb-note{text-align:right;}
 [dir="rtl"] .btn-paper{unicode-bidi:isolate;}
 [dir="rtl"] .author-meta dt,[dir="rtl"] .facts dt,[dir="rtl"] .paperfacts dt{text-align:right;}
+[dir="rtl"] .author-intro{text-align:right;}
+/* 2026-12-29 지은이 최종 프로필 문단 — 중국어·일본어·태국어는 keep-all 이면 글자 사이 줄바꿈이 막혀 넘치므로 normal */
+html[lang="ja"] .author-intro, html[lang="zh-Hans"] .author-intro, html[lang="th"] .author-intro{word-break:normal; overflow-wrap:anywhere;}
 /* ---------- 주문번호 · 장바구니 (2026-12-23) ---------- */
 body.has-cart{padding-bottom:calc(88px + env(safe-area-inset-bottom)) !important;}
 [dir="rtl"] .cart-h,[dir="rtl"] #cartTitle,[dir="rtl"] .cart-list .ctitle,[dir="rtl"] .cart-total-row,[dir="rtl"] .cart-empty{text-align:right;}
@@ -786,6 +792,7 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
           </ul>
         </div>
       </div>
+      <p class="author-intro">A los veinte años, mientras caminaba por la calle, se encontró con el Espíritu Santo y su vida cambió por completo. Desde aquel día predica el Evangelio por toda Corea y por distintos lugares del mundo, dirigiendo numerosas reuniones. Ha publicado más de 1.000 libros, entre ellos «성령님과 교제법» y «김열방의 두뇌개발비법». Sus libros se han traducido a nueve idiomas y, cruzando fronteras, despiertan las almas de lectores de todo el mundo. En la actualidad sirve como pastor principal de la Iglesia Jamsil Mokja, presidente del Movimiento Mundial de Evangelización, director de la Escuela de Escritura de Libros de Kim Yeolbang y presidente de la Asociación de Genios.</p>
       <dl class="author-meta">
         <div><dt>Teléfono</dt><dd><a href="tel:+8224167869">02-416-7869</a></dd></div>
         <div><dt>Correo</dt><dd><a class="js-author-mail" href="mailto:wgec211@gmail.com">wgec211@gmail.com</a></dd></div>
