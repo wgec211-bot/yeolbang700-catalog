@@ -135,19 +135,26 @@ p{margin:0}
 .breakdown{margin:0 0 6px; font-size:13px; color:var(--ink-2); line-height:1.5; border-left:1px solid var(--rule-2); padding-left:12px;}
 .breakdown b{color:var(--ink); font-weight:600;}
 .breakdown .asof{display:block; font-size:12px; color:var(--ink-2);}
-/* 2026-12-27 (2차): 히어로 큰 권수(N 권) 오른쪽 빈자리에 배경·테두리 없는 텍스트 링크 `주문하기 →` — 누르면 아래 검색·도서 목록으로 부드럽게 스크롤 */
-.counts-top{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:12px 10px; flex:1 1 100%; min-width:0;}
-.orderlink{display:inline-flex; align-items:baseline; gap:5px; flex:0 0 auto; min-height:44px; padding:11px 3px; margin:-11px -3px; margin-inline-start:auto; border:0; border-radius:0; background:none; box-shadow:none; color:var(--ink); font-family:inherit; font-size:15.5px; font-weight:700; letter-spacing:-.01em; line-height:1.15; text-decoration:none; white-space:nowrap; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent;}
-.orderlink .arr{display:inline-block; color:var(--gold); font-weight:700; transition:transform .18s ease;}
+/* 2026-12-27 (2차) → 2026-12-29 (2차): 히어로 오른쪽 행동 영역 — `주문하기 →`(#heroOrder)와 `주문확인 →`(#heroCheck)를
+   오른쪽 끝 정렬 세로 스택(.hero-actions)으로 묶고 알약 버튼으로 바꿔 폰에서 한눈에 보이고 누르기 쉽게 했다.
+   왼쪽에는 큰 권수(.total)와 요약(.breakdown)을 세로로 쌓는다(.counts-info). 왼쪽 글자와 버튼 사이 column-gap 14px(좁은 화면 12px). */
+.counts{display:flex; align-items:flex-end; justify-content:space-between; gap:12px 14px; margin-top:8px; flex-wrap:nowrap;}
+.counts-info{display:flex; flex-direction:column; gap:4px; flex:1 1 auto; min-width:0;}
+.counts-info .breakdown{margin:0;}
+.hero-actions{display:flex; flex-direction:column; align-items:flex-end; gap:7px; flex:0 0 auto; margin-inline-start:auto;}
+/* `주문하기 →` — 채워진 뮤트 골드 알약 버튼(#8C6621 바탕 · 흰 글씨 · 눌림 #735318) — 누르면 아래 검색·도서 목록으로 부드럽게 스크롤 */
+.orderlink{display:inline-flex; align-items:center; justify-content:center; gap:5px; flex:0 0 auto; min-height:32px; padding:6px 13px; margin:0; border:0; border-radius:999px; background:#8C6621; box-shadow:none; color:#FFFFFF; font-family:inherit; font-size:13px; font-weight:700; letter-spacing:-.01em; line-height:1.15; text-decoration:none; white-space:nowrap; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent;}
+.orderlink .arr{display:inline-block; color:#FFFFFF; font-weight:700; transition:transform .18s ease;}
+.orderlink:hover{background:#7E5A12;}
 .orderlink:hover .arr{transform:translateX(2px);}
+.orderlink:active{background:#735318;}
 .orderlink:active .arr{transform:translateX(3px);}
-.orderlink:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px;}
+.orderlink:focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:999px;}
 [dir="rtl"] .orderlink .arr{transform:scaleX(-1);}
 [dir="rtl"] .orderlink:hover .arr{transform:scaleX(-1) translateX(2px);}
 [dir="rtl"] .orderlink:active .arr{transform:scaleX(-1) translateX(3px);}
-/* 2026-12-29: 히어로 요약 줄 오른쪽·도서 목록 상단의 `주문확인 →` — 누르면 「주문 확인 · 문의 안내」 공지 상세 시트가 바로 열린다.
-   `주문하기 →`(주)보다 한 톤 가벼운 뮤트 골드(#8C6621) 작은 글씨 — 배경·테두리 없음, hover/focus 명확. */
-.counts-bottom{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 8px; flex:1 1 100%; min-width:0;}
+/* 2026-12-29: `주문확인 →` — 도서 목록 상단(#listCheck)은 텍스트 링크(.ordercheck) 그대로 누르면 「주문 확인 · 문의 안내」 공지 상세 시트가 열린다.
+   히어로의 #heroCheck 는 흰 바탕 · 골드 테두리(#DCC07A) 알약 버튼 — 글씨 #7E5A12 · 눌림 #FAEFD6. */
 .ordercheck{display:inline-flex; align-items:baseline; gap:4px; flex:0 0 auto; min-height:44px; padding:11px 3px; margin:-11px -3px; border:0; border-radius:0; background:none; box-shadow:none; color:var(--gold); font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:-.01em; line-height:1.15; white-space:nowrap; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent;}
 .ordercheck .arr{display:inline-block; color:var(--gold); font-weight:700; transition:transform .18s ease;}
 .ordercheck:hover{color:#6B4D14; text-decoration:underline; text-underline-offset:3px;}
@@ -156,13 +163,16 @@ p{margin:0}
 .ordercheck:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px;}
 [dir="rtl"] .ordercheck .arr{transform:scaleX(-1);}
 [dir="rtl"] .ordercheck:hover .arr{transform:scaleX(-1) translateX(2px);}
-.counts-bottom .breakdown{flex:0 1 auto; min-width:0;}
-.counts-bottom .ordercheck{margin-inline-start:auto;}
+.hero-actions .ordercheck{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:32px; padding:6px 13px; margin:0; border:1px solid #DCC07A; border-radius:999px; background:#FFFFFF; box-shadow:none; color:#7E5A12; font-size:13px; font-weight:700; line-height:1.15; text-decoration:none;}
+.hero-actions .ordercheck .arr{color:#7E5A12;}
+.hero-actions .ordercheck:hover{background:#FAEFD6; color:#7E5A12; text-decoration:none;}
+.hero-actions .ordercheck:active{background:#FAEFD6; color:#7E5A12;}
+.hero-actions .ordercheck:focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:999px;}
+[dir="rtl"] .hero-actions .ordercheck .arr{transform:scaleX(-1);}
+[dir="rtl"] .hero-actions .ordercheck:hover .arr,[dir="rtl"] .hero-actions .ordercheck:active .arr{transform:scaleX(-1) translateX(2px);}
 .controls-row .listcheck{margin-inline-start:2px; margin-inline-end:auto; font-size:13px;}
 @media (min-width:760px){
-  .counts{flex-wrap:nowrap;}
-  .counts-top{flex:0 1 auto; justify-content:flex-start; gap:22px;}
-  .counts-bottom{flex:0 1 auto; flex-wrap:nowrap;}
+  .counts{gap:12px 22px;}
 }
 .gtabs{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
 .gtab{
@@ -660,13 +670,14 @@ html:not([lang="ko"]) .hs-talk-btn{font-size:12.5px;}
 .colophon, .more, .buy .note{font-variant-numeric:tabular-nums;}
 .breakdown b, .author-meta dd, .facts dd, .buy .contact, .buy .contact b, .bookid, .colophon, .more{letter-spacing:-.02em;}
 a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
-/* 2026-12-29: 320px급 좁은 화면 — 히어로 `권수 옆 주문확인 →` · 목록 상단 `1,264권 + 주문확인 → + 정렬` 한 줄 유지(미세 간격 조정) */
+/* 2026-12-29: 320px급 좁은 화면 — 히어로 알약 버튼 2개(`주문하기 →` · `주문확인 →`) · 목록 상단 `1,264권 + 주문확인 → + 정렬` 한 줄 유지(미세 간격 조정) */
 @media (max-width:360px){
-  .counts-bottom{gap:12px 4px;}
+  .counts{gap:10px 12px;}
   .breakdown{font-size:11.5px; padding-left:8px; letter-spacing:-.03em;}
   .breakdown .asof{font-size:11px;}
   .controls-row{gap:5px;}
-  .ordercheck, .controls-row .listcheck{font-size:11.5px; gap:3px;}
+  .orderlink, .hero-actions .ordercheck{font-size:12px; padding:5px 11px;}
+  .controls-row .listcheck{font-size:11.5px; gap:3px;}
   .sort button{padding:0 6px; font-size:12px;}
   .countline b{font-size:16px;}
 }
@@ -720,7 +731,8 @@ html:not([lang="ko"]) .chips{flex-wrap:wrap; overflow-x:visible; row-gap:5px; ju
 @media (max-width:420px){ html:not([lang="ko"]) .chips{gap:2px; row-gap:5px; justify-content:flex-start;} html:not([lang="ko"]) .chip{padding:0 5px; font-size:12px; letter-spacing:-.02em;} }
 html:not([lang="ko"]) .controls-row{flex-wrap:wrap; row-gap:10px;}
 /* 2026-12-29: `주문확인 →` — 비한국어 페이지는 라벨이 길어 권수·주문확인 →·정렬이 목록 상단 한 줄에 들어가도록 간결한 글자 크기·간격으로 맞춘다 */
-html:not([lang="ko"]) .counts-bottom .ordercheck{font-size:12px; gap:3px;}
+/* 2026-12-29: `주문확인 →` — 비한국어 페이지는 라벨이 길어 히어로 알약 버튼(#heroCheck)을 간결한 글자 크기·간격으로 맞춘다 */
+html:not([lang="ko"]) .hero-actions .ordercheck{font-size:12px; gap:3px;}
 html:not([lang="ko"]) .controls-row{gap:10px 6px;}
 html:not([lang="ko"]) .controls-row .listcheck{font-size:12px; gap:3px; margin-inline-start:1px;}
 html:not([lang="ko"]) .sort button{padding:0 6px; font-size:12px;}
@@ -805,14 +817,14 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
       <span class="seal" aria-hidden="true"><img src="../logo_globe.png" alt="" width="60" height="60"></span>
       <span class="eyebrow">Catálogo de livros</span>
     </div>
-    <h1>Livros de Kim Yeolbang · Guia de cultos</h1>
+    <h1>Encomendar os livros de Kim Yeolbang</h1>
     <div class="counts">
-      <div class="counts-top">
+      <div class="counts-info">
         <p class="total"><span class="num" id="mTotal">1,227</span><span class="unit">livros</span><span class="total-all">(total 2.131)</span></p>
-        <a class="orderlink" id="heroOrder" href="#controls">Pedir<span class="arr" aria-hidden="true">→</span></a>
-      </div>
-      <div class="counts-bottom">
         <p class="breakdown"><span id="mWho">Livros de Kim Yeolbang</span><span class="asof">Kim Yeolbang <b>1.227</b> · Kim Sara <b>44</b> · Traduções <b>863</b><br>Em 29 de dezembro de 2026</span></p>
+      </div>
+      <div class="hero-actions">
+        <a class="orderlink" id="heroOrder" href="#controls">Pedir<span class="arr" aria-hidden="true">→</span></a>
         <button type="button" class="ordercheck" id="heroCheck" aria-haspopup="dialog" aria-controls="noticeSheet">Ver pedido<span class="arr" aria-hidden="true">→</span></button>
       </div>
     </div>
