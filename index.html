@@ -3059,6 +3059,46 @@ window.__onCatalogCart = function(items, ono){
       if(window.history && window.history.replaceState) window.history.replaceState(null, "", u);
     }catch(err){}
   }
+  /* ---------- 바로 열기 딥링크 (2026-12-29) — `?open=order|invite|check` 또는 해시 `#order` `#invite` `#check` ----------
+     페이지가 다 그려진 뒤 기존 버튼과 똑같은 동작을 한 번 실행한다. (13개 언어 · 피클 미니앱 공통)
+     쿼리는 지우지 않는다 — 새로고침·뒤로가기·같은 링크로 다시 열기에서도 그대로 동작한다. */
+  function readOpenParam(){
+    try{
+      var m = /[?&]open=([^&#]*)/.exec(location.search || "");
+      var v = m ? m[1] : "";
+      if(!v){
+        var h = String(location.hash || "").replace(/^#/, "").toLowerCase();
+        if(h === "order" || h === "invite" || h === "check") v = h;
+      }
+      try{ v = decodeURIComponent(v); }catch(err){}
+      v = String(v || "").toLowerCase();
+      return (v === "order" || v === "invite" || v === "check") ? v : "";
+    }catch(err){ return ""; }
+  }
+  function applyOpenParam(){
+    var kind = readOpenParam();
+    if(!kind) return;
+    if(kind === "order"){
+      /* `주문하기 →`(#heroOrder)와 같은 동작 — 검색·도서 목록(#controls)으로 부드럽게 이동.
+         다른 시트가 이미 열려 있으면(예: ?book=… 와 함께 온 경우) 그 화면을 가리지 않도록 그대로 둔다. */
+      var target = document.getElementById("controls");
+      if(!target) return;
+      if(heroOpenKind !== null || openNoticeIdx !== null || openId !== null || cartOpen) return;
+      var go = function(){
+        if(target.scrollIntoView) target.scrollIntoView({behavior:"smooth", block:"start"});
+        else window.scrollTo(0, target.getBoundingClientRect().top + (window.pageYOffset || 0));
+      };
+      if(window.requestAnimationFrame) window.requestAnimationFrame(function(){ window.requestAnimationFrame(go); });
+      else setTimeout(go, 0);
+      logStat("hero_order", { open: 1 });
+    } else if(kind === "invite"){
+      /* `강사초청`(#heroBtnInvite)과 같은 동작 — 강사초청 시트를 연다 */
+      openHeroSheet("invite");
+    } else if(kind === "check"){
+      /* `주문확인 →`(#heroCheck · #listCheck)과 같은 동작 — 「주문 확인 · 문의 안내」 상세 시트를 연다 */
+      openOrderCheck();
+    }
+  }
 
   /* ---------- 공지 게시판 (공지 칩) ---------- */
   var openNoticeIdx = null;
@@ -3167,6 +3207,10 @@ window.__onCatalogCart = function(items, ono){
     }
     else { clearBookParam(); }
   }
+  /* 바로 열기 딥링크(?open=order|invite|check · #order #invite #check) */
+  applyOpenParam();
+  /* 주소의 해시만 바뀔 때(같은 페이지에서 #invite · #check · #order 로 이동)에도 같은 동작 */
+  if(window.addEventListener) window.addEventListener("hashchange", applyOpenParam);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d4cf7888087642e0987c239196146cc9"}'></script><!-- End Cloudflare Web Analytics -->
