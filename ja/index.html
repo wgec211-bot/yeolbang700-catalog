@@ -145,9 +145,24 @@ p{margin:0}
 [dir="rtl"] .orderlink .arr{transform:scaleX(-1);}
 [dir="rtl"] .orderlink:hover .arr{transform:scaleX(-1) translateX(2px);}
 [dir="rtl"] .orderlink:active .arr{transform:scaleX(-1) translateX(3px);}
+/* 2026-12-29: 히어로 요약 줄 오른쪽·도서 목록 상단의 `주문확인 →` — 누르면 「주문 확인 · 문의 안내」 공지 상세 시트가 바로 열린다.
+   `주문하기 →`(주)보다 한 톤 가벼운 뮤트 골드(#8C6621) 작은 글씨 — 배경·테두리 없음, hover/focus 명확. */
+.counts-bottom{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 8px; flex:1 1 100%; min-width:0;}
+.ordercheck{display:inline-flex; align-items:baseline; gap:4px; flex:0 0 auto; min-height:44px; padding:11px 3px; margin:-11px -3px; border:0; border-radius:0; background:none; box-shadow:none; color:var(--gold); font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:-.01em; line-height:1.15; white-space:nowrap; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent;}
+.ordercheck .arr{display:inline-block; color:var(--gold); font-weight:700; transition:transform .18s ease;}
+.ordercheck:hover{color:#6B4D14; text-decoration:underline; text-underline-offset:3px;}
+.ordercheck:hover .arr,.ordercheck:active .arr{transform:translateX(2px);}
+.ordercheck:active{color:#6B4D14;}
+.ordercheck:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px;}
+[dir="rtl"] .ordercheck .arr{transform:scaleX(-1);}
+[dir="rtl"] .ordercheck:hover .arr{transform:scaleX(-1) translateX(2px);}
+.counts-bottom .breakdown{flex:0 1 auto; min-width:0;}
+.counts-bottom .ordercheck{margin-inline-start:auto;}
+.controls-row .listcheck{margin-inline-start:2px; margin-inline-end:auto; font-size:13px;}
 @media (min-width:760px){
   .counts{flex-wrap:nowrap;}
   .counts-top{flex:0 1 auto; justify-content:flex-start; gap:22px;}
+  .counts-bottom{flex:0 1 auto; flex-wrap:nowrap;}
 }
 .gtabs{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
 .gtab{
@@ -634,6 +649,16 @@ html:not([lang="ko"]) .hs-talk-btn{font-size:12.5px;}
 .colophon, .more, .buy .note{font-variant-numeric:tabular-nums;}
 .breakdown b, .author-meta dd, .facts dd, .buy .contact, .buy .contact b, .bookid, .colophon, .more{letter-spacing:-.02em;}
 a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
+/* 2026-12-29: 320px급 좁은 화면 — 히어로 `권수 옆 주문확인 →` · 목록 상단 `1,264권 + 주문확인 → + 정렬` 한 줄 유지(미세 간격 조정) */
+@media (max-width:360px){
+  .counts-bottom{gap:12px 4px;}
+  .breakdown{font-size:11.5px; padding-left:8px; letter-spacing:-.03em;}
+  .breakdown .asof{font-size:11px;}
+  .controls-row{gap:5px;}
+  .ordercheck, .controls-row .listcheck{font-size:11.5px; gap:3px;}
+  .sort button{padding:0 6px; font-size:12px;}
+  .countline b{font-size:16px;}
+}
 
 /* ---------- 상단 초슬림 유틸리티 바: 공지사항 · 앱 추가 · 🌐 언어 ▾ (가로 1줄) ---------- */
 .mast{padding-top:calc(10px + env(safe-area-inset-top));}
@@ -682,7 +707,17 @@ a[href^="tel:"]{font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
 .lang-note{margin:12px 0 0; padding:7px 11px; border-radius:9px; background:#F6F6F8; border:1px solid rgba(24,24,27,.08); font-size:12.5px; font-weight:600; color:#3F3F46; line-height:1.45; word-break:keep-all;}
 html:not([lang="ko"]) .chips{flex-wrap:wrap; overflow-x:visible; row-gap:5px; justify-content:flex-start;}
 @media (max-width:420px){ html:not([lang="ko"]) .chips{gap:2px; row-gap:5px; justify-content:flex-start;} html:not([lang="ko"]) .chip{padding:0 5px; font-size:12px; letter-spacing:-.02em;} }
-html:not([lang="ko"]) .controls-row{flex-wrap:wrap; row-gap:4px;}
+html:not([lang="ko"]) .controls-row{flex-wrap:wrap; row-gap:10px;}
+/* 2026-12-29: `주문확인 →` — 비한국어 페이지는 라벨이 길어 권수·주문확인 →·정렬이 목록 상단 한 줄에 들어가도록 간결한 글자 크기·간격으로 맞춘다 */
+html:not([lang="ko"]) .counts-bottom .ordercheck{font-size:12px; gap:3px;}
+html:not([lang="ko"]) .controls-row{gap:10px 6px;}
+html:not([lang="ko"]) .controls-row .listcheck{font-size:12px; gap:3px; margin-inline-start:1px;}
+html:not([lang="ko"]) .sort button{padding:0 6px; font-size:12px;}
+@media (max-width:360px){
+  html:not([lang="ko"]) .controls-row{gap:10px 4px;}
+  html:not([lang="ko"]) .sort button{padding:0 5px; font-size:11.5px;}
+  html:not([lang="ko"]) .controls-row .listcheck{font-size:11.5px;}
+}
 html:not([lang="ko"]) .gtab{padding:0 13px; font-size:14px; gap:5px;}
 html:not([lang="ko"]) .gtab .n{font-size:13px;}
 .krdom{margin-top:12px; padding:10px 12px; border-radius:12px; background:#FFFFFF; border:1px solid rgba(24,24,27,.12);}
@@ -759,7 +794,10 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
         <p class="total"><span class="num" id="mTotal">1,220</span><span class="unit">冊</span><span class="total-all">（全1,833冊）</span></p>
         <a class="orderlink" id="heroOrder" href="#controls">注文する<span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <p class="breakdown"><span id="mWho">キム・ヨルバンの著書</span><span class="asof">キム・ヨルバン <b>1,220冊</b> · キム・サラ <b>44冊</b> · 翻訳版 <b>572冊</b><br>2026年12月28日現在</span></p>
+      <div class="counts-bottom">
+        <p class="breakdown"><span id="mWho">キム・ヨルバンの著書</span><span class="asof">キム・ヨルバン <b>1,220冊</b> · キム・サラ <b>44冊</b> · 翻訳版 <b>572冊</b><br>2026年12月28日現在</span></p>
+        <button type="button" class="ordercheck" id="heroCheck" aria-haspopup="dialog" aria-controls="noticeSheet">注文確認<span class="arr" aria-hidden="true">→</span></button>
+      </div>
     </div>
     <p class="edition-note">書籍は韓国語版（EPUB・PDF・紙書籍）です。</p>
     <div class="gtabs herobtns" id="heroBtns" role="group" aria-label="お知らせと招請">
@@ -826,6 +864,7 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
       <div class="subchips" id="subChips" role="group" hidden></div>
       <div class="controls-row">
         <p class="countline" id="countline" aria-live="polite"><b>1,220</b></p>
+        <button type="button" class="ordercheck listcheck" id="listCheck" aria-haspopup="dialog" aria-controls="noticeSheet">注文確認<span class="arr" aria-hidden="true">→</span></button>
         <div class="sort" id="sort" role="group" aria-label="並び替え">
           <button type="button" data-sort="new" aria-pressed="true">新着順</button>
           <button type="button" data-sort="name" aria-pressed="false">タイトル順</button>
@@ -1740,6 +1779,18 @@ window.__onCatalogCart = function(items, ono){
       logStat("hero_order", {});
     });
   }
+  /* 2026-12-29: 히어로 요약 줄 오른쪽·도서 목록 상단의 `주문확인 →` — 「주문 확인 · 문의 안내」 공지 상세 시트를 바로 연다 */
+  function openOrderCheck(){
+    var oci = -1;
+    for(var oi=0; oi<NOTICES.length; oi++){ if(NOTICES[oi] && NOTICES[oi].id === "order-check"){ oci = oi; break; } }
+    if(oci < 0) oci = 2;
+    openNotice(oci);
+    logStat("order_check", {});
+  }
+  ["heroCheck", "listCheck"].forEach(function(id){
+    var ocEl = document.getElementById(id);
+    if(ocEl) ocEl.addEventListener("click", openOrderCheck);
+  });
   var hsCloseBtn = document.getElementById("hsClose");
   if(hsCloseBtn) hsCloseBtn.addEventListener("click", function(){ closeHeroSheet(); });
 
