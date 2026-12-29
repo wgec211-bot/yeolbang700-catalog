@@ -3232,7 +3232,7 @@ window.__onCatalogCart = function(items, ono){
      · 인라인 폴백 window.__ORDERS_STATUS__ (빌드 때 주입) → 미니앱·오프라인에서도 깨지지 않는다.
      · ybbm.net 에서는 같은 JSON 을 no-store 로 다시 읽어 최신으로 맞춘다(실패하면 폴백 유지).
      · 페이앱 웹훅(Cloudflare Worker)을 배포하면 ORDERS_API_URL 에 그 /orders 주소를 넣어 실시간으로 전환된다(비어 있으면 정적 JSON). */
-  var ORDERS_API_URL = "";
+  var ORDERS_API_URL = "https://orders-api.yeolbang700.com/orders";
   var ORDERS_JSON_URL = "docs/data/orders-status.json";
   var obAll = (window.__ORDERS_STATUS__ && window.__ORDERS_STATUS__.length !== undefined) ? window.__ORDERS_STATUS__ : [];
   var obFetched = false;
