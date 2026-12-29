@@ -87,6 +87,12 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
 .guide .g-sub{display:block; color:var(--ink-2); font-size:12.5px; line-height:1.55;}
 .guide .g-go{display:block; margin-top:7px; font-weight:700;}
 
+/* 주문 확인·문의 안내 (2026-12-29) — 주문번호 캡처·저장 권장 + 결제 확인·배송 문의 */
+.savebox{margin-top:14px; padding:12px 14px 13px; border-radius:14px; background:#FFFCF4; border:1px solid rgba(140,102,33,.38); word-break:keep-all;}
+.savebox .sv-main{margin:0; font-size:14px; font-weight:800; color:#7E5A12; letter-spacing:-.01em;}
+.savebox .sv-sub{margin:5px 0 0; font-size:13px; line-height:1.6; color:var(--ink);}
+.savebox .sv-sub b{font-weight:700; color:var(--purple);}
+
 /* 버튼 3개 */
 .btns{display:flex; flex-direction:column; gap:9px; margin-top:18px;}
 .btn-main, .btn-sub{display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; text-align:center; word-break:keep-all; letter-spacing:-.01em; -webkit-appearance:none; appearance:none;}
@@ -145,6 +151,11 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
     <p class="miss" id="missNote" hidden>직전 주문 정보를 불러오지 못했어요.<br>아래 버튼으로 주문번호와 도서를 적어 보내 주세요.</p>
 
     <p class="guide" id="guideText">결제 내역을 확인한 뒤 <b>24시간 이내 이메일로 EPUB 파일</b>을 보내 드립니다. <span class="g-sub">(종이책: 영업일 기준 3~5일 출고 / 신간 선주문 10일 · 무료배송)</span> <span class="g-go">아래 버튼으로 주문 내용을 한 번만 보내 주세요!</span></p>
+
+    <div class="savebox" id="saveNote">
+      <p class="sv-main">주문번호를 꼭 캡처·저장해 주세요</p>
+      <p class="sv-sub">홈페이지에는 회원 로그인·주문 조회 메뉴가 없습니다. 결제 확인·배송 문의는 <b>카카오톡</b>이나 <b>이메일</b>로 주문번호와 성함을 알려 주시면 바로 확인해 드립니다.</p>
+    </div>
 
     <div class="btns">
       <a class="btn-main" id="mailBtn" href="mailto:wgec211@gmail.com">전자책 주문 메일 보내기</a>
