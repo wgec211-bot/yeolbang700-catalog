@@ -79,6 +79,15 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
 .ocopy{flex:0 0 auto; min-height:32px; padding:0 11px; border-radius:9px; border:1px solid rgba(24,24,27,.16); background:#FFFFFF; color:var(--ink-2); font-size:11.5px; font-weight:600; cursor:pointer; -webkit-appearance:none; appearance:none;}
 .ocopy:active{background:#F4F4F6;}
 .ocopy:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+/* 2026-12-29: 주문한 전체 책 목록(2권 이상 장바구니 주문) — 주문 카드 안의 도서 목록 */
+.obooks{padding:8px 0; border-top:1px solid var(--rule);}
+.obooks .olbl{display:block; margin-bottom:4px;}
+.obooks .olbl b{font-weight:700; color:var(--ink);}
+.oblist{margin:0; padding:0; list-style:none;}
+.oblist li{display:flex; align-items:baseline; gap:7px; padding:2px 0; font-size:13px; line-height:1.45; font-weight:600; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;}
+.oblist .obn{flex:0 0 auto; min-width:16px; color:var(--ink-2); font-weight:600; font-variant-numeric:tabular-nums;}
+.oblist .obt{min-width:0; flex:1;}
+.oblist .obp{flex:0 0 auto; color:var(--ink-2); font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;}
 .miss{margin-top:16px; padding:11px 13px; border-radius:12px; background:var(--paper-2); border:1px solid var(--rule); font-size:13px; line-height:1.55; color:var(--ink-2); text-align:center; word-break:keep-all;}
 
 /* 안내 문구 */
@@ -146,6 +155,11 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
     <div class="order" id="orderBox" hidden>
       <div class="orow"><span class="olbl">주문번호</span> <b class="oval num" id="oNo"></b><button type="button" class="ocopy" id="oCopy">복사</button></div>
       <div class="orow"><span class="olbl">상품명</span> <span class="oval" id="oTitle"></span></div>
+      <div class="obooks" id="oBooksRow" hidden>
+        <span class="olbl">주문한 책 <b id="oBooksCount"></b></span>
+        <ol class="oblist" id="oBooks"></ol>
+      </div>
+      <div class="orow" id="oEmailRow" hidden><span class="olbl">이메일</span> <b class="oval" id="oEmail"></b></div>
       <div class="orow"><span class="olbl">금액</span> <b class="oval num" id="oPrice"></b></div>
     </div>
     <p class="miss" id="missNote" hidden>직전 주문 정보를 불러오지 못했어요.<br>아래 버튼으로 주문번호와 도서를 적어 보내 주세요.</p>
@@ -176,7 +190,7 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
 (function(){
   "use strict";
   /* 페이앱 결제창에서 '카드로 결제하기'를 누를 때 카탈로그(template.html)가 저장한 직전 주문:
-     ybbm_last_order_v1 = { orderNo, title, price, type: "single"|"cart", items: [{ id, name, price }], t } */
+     ybbm_last_order_v1 = { orderNo, title, price, type: "single"|"cart", items: [{ id, name, price }], email, t } */
   var LAST_ORDER_KEY = "ybbm_last_order_v1";
   var MAIL_TO = "wgec211@gmail.com";
   var SMS_TO = "01054453679";
@@ -203,12 +217,14 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
       }
       if(!title && items.length) title = items[0].name;
       if(!no && !title) return null;
+      var email = (typeof o.email === "string") ? o.email.trim() : "";
       return {
         orderNo: no,
         title: title,
         price: (isFinite(price) && price > 0) ? price : 0,
         type: (o.type === "cart") ? "cart" : "single",
-        items: items
+        items: items,
+        email: email
       };
     }catch(err){ return null; }
   }
@@ -221,10 +237,19 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
   var oTitle = document.getElementById("oTitle");
   var oPrice = document.getElementById("oPrice");
   var oCopy = document.getElementById("oCopy");
+  var oBooksRow = document.getElementById("oBooksRow");
+  var oBooksCount = document.getElementById("oBooksCount");
+  var oBooks = document.getElementById("oBooks");
+  var oEmailRow = document.getElementById("oEmailRow");
+  var oEmail = document.getElementById("oEmail");
   var mailBtn = document.getElementById("mailBtn");
   var smsBtn = document.getElementById("smsBtn");
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
 
   function toast(msg){
     if(!toastEl || !msg) return;
@@ -251,6 +276,22 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
   }
 
   /* ---------- 주문 카드 (저장돼 있을 때만 값 채움) ---------- */
+  function orderSummary(){
+    if(!order) return "";
+    var lines = [];
+    lines.push("주문번호: " + (order.orderNo || "—"));
+    if(order.items.length > 1){
+      lines.push("도서 (" + order.items.length + "권):");
+      for(var i = 0; i < order.items.length; i++){
+        lines.push("  " + (i + 1) + ". " + order.items[i].name + (order.items[i].price > 0 ? (" — " + won(order.items[i].price)) : ""));
+      }
+    } else {
+      lines.push("도서: " + (order.items.length ? order.items[0].name : order.title));
+    }
+    lines.push("금액: " + (order.price > 0 ? won(order.price) : "—"));
+    if(order.email) lines.push("받으실 이메일: " + order.email);
+    return lines.join("\n");
+  }
   var copyLine = "";
   if(order){
     if(box){
@@ -259,8 +300,19 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
       oTitle.textContent = order.title || "—";
       oPrice.textContent = order.price > 0 ? won(order.price) : "—";
     }
+    /* 2권 이상 주문: 주문한 책 전체 목록을 그대로 보여 준다 */
+    if(oBooksRow && oBooks && order.items.length > 1){
+      oBooksRow.hidden = false;
+      if(oBooksCount) oBooksCount.textContent = "(" + order.items.length + "권)";
+      oBooks.innerHTML = order.items.map(function(it, i){
+        return '<li><span class="obn">' + (i + 1) + '.</span><span class="obt">' + esc(it.name) + '</span>' +
+               '<span class="obp">' + (it.price > 0 ? won(it.price) : "") + '</span></li>';
+      }).join("");
+    }
+    /* 입력한 받으실 이메일 */
+    if(oEmailRow && oEmail && order.email){ oEmailRow.hidden = false; oEmail.textContent = order.email; }
     if(miss) miss.hidden = true;
-    copyLine = [order.orderNo, order.title, order.price > 0 ? won(order.price) : ""].filter(Boolean).join(" · ");
+    copyLine = orderSummary();
   } else {
     if(box) box.hidden = true;
     if(miss) miss.hidden = false;
@@ -275,7 +327,7 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
   function mailBody(){
     var lines = ["안녕하세요, 아래 도서를 카드·간편결제로 결제했습니다.", ""];
     if(!order){
-      lines.push("- 주문번호: ", "- 책 제목: ", "- 금액: ");
+      lines.push("- 주문번호: ", "- 책 제목: ", "- 받으실 이메일: ", "- 금액: ");
     } else if(order.type === "cart" && order.items.length > 1){
       lines.push("- 주문번호: " + order.orderNo);
       lines.push("- 도서 (" + order.items.length + "권):");
@@ -283,14 +335,17 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
         lines.push("  " + (i + 1) + ". " + order.items[i].name + " — " + won(order.items[i].price));
       }
       lines.push("- 합계 금액: " + (order.price > 0 ? won(order.price) : ""));
+      if(order.email) lines.push("- 받으실 이메일: " + order.email);
     } else if(order.type === "cart" && order.items.length === 1){
       lines.push("- 주문번호: " + order.orderNo);
       lines.push("- 책 제목: " + order.items[0].name);
       lines.push("- 금액: " + (order.price > 0 ? won(order.price) : ""));
+      if(order.email) lines.push("- 받으실 이메일: " + order.email);
     } else {
       lines.push("- 주문번호: " + order.orderNo);
       lines.push("- 책 제목: " + order.title);
       lines.push("- 금액: " + (order.price > 0 ? won(order.price) : ""));
+      if(order.email) lines.push("- 받으실 이메일: " + order.email);
     }
     lines.push("- 결제 방식: 카드·간편결제 (페이앱 결제 완료)");
     lines.push("- 받으실 파일: EPUB (이 이메일로 회신)");
@@ -305,7 +360,7 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
   function smsBody(){
     var lines = ["[ybbm.net 주문] 카드·간편결제로 결제했습니다."];
     if(!order){
-      lines.push("주문번호: ", "책 제목: ", "금액: ");
+      lines.push("주문번호: ", "책 제목: ", "이메일: ", "금액: ");
     } else if(order.type === "cart" && order.items.length > 1){
       lines.push("주문번호: " + order.orderNo);
       lines.push("책 제목: " + order.title + " (" + order.items.length + "권)");
@@ -313,10 +368,12 @@ h1{margin:16px 0 0; text-align:center; font-family:Hahmlet,"Noto Serif KR",serif
         lines.push((i + 1) + ". " + order.items[i].name + " — " + won(order.items[i].price));
       }
       lines.push("금액: " + (order.price > 0 ? won(order.price) : ""));
+      if(order.email) lines.push("받으실 이메일: " + order.email);
     } else {
       lines.push("주문번호: " + order.orderNo);
       lines.push("책 제목: " + order.title);
       lines.push("금액: " + (order.price > 0 ? won(order.price) : ""));
+      if(order.email) lines.push("받으실 이메일: " + order.email);
     }
     lines.push("EPUB 파일을 보내 주세요.");
     return lines.join("\n");

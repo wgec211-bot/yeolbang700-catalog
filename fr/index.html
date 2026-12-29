@@ -589,6 +589,17 @@ html:not([lang="ko"]) .hs-talk-btn{font-size:12.5px;}
 /* ---------- 주문 확인·문의 안내 (2026-12-29) — 주문번호 아래 한 줄 안내 ---------- */
 .orderhelp{margin:-2px 0 11px; padding:9px 11px; border-radius:10px; background:#FFFCF4; border:1px solid rgba(140,102,33,.30); font-size:12.5px; line-height:1.55; color:var(--card-ink); word-break:keep-all;}
 .orderhelp b{font-weight:700; color:#7E5A12;}
+/* ---------- 받으실 이메일 입력 (2026-12-29) — 전자책 파일 발송용·필수 · 13개 언어 공통 ---------- */
+.emailfield{margin:0 0 11px; padding:11px 12px 11px; border-radius:12px; background:#FFFFFF; border:1px solid rgba(24,24,27,.14);}
+.emailfield .ef-label{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 7px; font-size:13px; font-weight:700; letter-spacing:-.01em; line-height:1.35; color:var(--card-ink); word-break:keep-all;}
+.emailfield .ef-req{flex:0 0 auto; padding:1px 6px; border-radius:6px; background:#FFFCF4; border:1px solid rgba(140,102,33,.34); color:#7E5A12; font-size:11px; font-weight:700; line-height:1.5; letter-spacing:0;}
+.emailfield .ef-input{display:block; width:100%; min-height:48px; padding:9px 12px; border-radius:10px; border:1px solid rgba(24,24,27,.20); background:#F4F4F6; color:var(--card-ink); font-family:inherit; font-size:16px; font-weight:600; letter-spacing:0; line-height:1.3; -webkit-appearance:none; appearance:none;}
+.emailfield .ef-input::placeholder{color:#7A7A84; font-weight:500; opacity:1;}
+.emailfield .ef-input:focus{outline:none; border-color:var(--gold); background:#FFFFFF; box-shadow:0 0 0 3px rgba(140,102,33,.22);}
+.emailfield.bad .ef-input{border-color:#B42318; background:#FFF8F7; box-shadow:0 0 0 3px rgba(180,35,24,.14);}
+.emailfield .ef-hint{margin:6px 1px 0; font-size:12px; line-height:1.5; color:var(--card-ink-2); word-break:keep-all;}
+.emailfield .ef-err{margin:6px 1px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#B42318; word-break:keep-all;}
+.cart-sheet .emailfield{margin:12px 0 0;}
 .btn-cart{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:46px; margin-top:10px; padding:6px 12px; border-radius:12px; border:1px solid rgba(24,24,27,.18); background:#FFFFFF; color:var(--card-ink); font-family:inherit; font-size:14px; font-weight:700; letter-spacing:-.01em; cursor:pointer; -webkit-appearance:none; appearance:none;}
 .btn-cart:active{background:#F4F4F6;}
 .btn-cart.in{border-color:#1F6B4A; color:#1F6B4A; background:#F2FAF5;}
@@ -767,6 +778,12 @@ body.has-cart{padding-bottom:calc(88px + env(safe-area-inset-bottom)) !important
 [dir="rtl"] .cart-h{padding-right:0; padding-left:36px;}
 [dir="rtl"] .orderno b,[dir="rtl"] .cart-list .cprice,[dir="rtl"] .cart-total-row b{unicode-bidi:isolate; direction:ltr;}
 [dir="rtl"] .cartbar-btn{unicode-bidi:isolate;}
+/* 2026-12-29: 받으실 이메일 입력칸 — RTL 정렬 · 이메일은 LTR · 일본어·중국어·태국어 줄바꿈 허용 */
+[dir="rtl"] .emailfield .ef-label,[dir="rtl"] .emailfield .ef-hint,[dir="rtl"] .emailfield .ef-err{text-align:right;}
+[dir="rtl"] .emailfield .ef-input{direction:ltr; text-align:right;}
+html[lang="ja"] .emailfield .ef-label, html[lang="zh-Hans"] .emailfield .ef-label, html[lang="th"] .emailfield .ef-label,
+html[lang="ja"] .emailfield .ef-hint, html[lang="zh-Hans"] .emailfield .ef-hint, html[lang="th"] .emailfield .ef-hint,
+html[lang="ja"] .emailfield .ef-err, html[lang="zh-Hans"] .emailfield .ef-err, html[lang="th"] .emailfield .ef-err{word-break:normal; overflow-wrap:anywhere;}
 /* ---------- 2026-12-27 상단 유틸리티 2버튼(앱 추가 · 🌐 언어) 색 구분 + 히어로 3버튼 비한국어 글자 크기 ---------- */
 .mast-util .minipill{background:#FDF6E3; color:#8A6518; border-color:#D9B96B; box-shadow:0 2px 6px rgba(138,101,24,.18);}
 .mast-util .minipill:active{background:#F8ECCC;}
@@ -960,6 +977,12 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
       <p class="note" id="shBuyNote">Pour les lecteurs à l’étranger : les instructions de paiement (PayPal / virement international) seront envoyées par e-mail.</p>
       <p class="orderno" id="shOrderNoRow"><span class="olbl">N° de commande</span> <b id="shOrderNo">—</b><button type="button" class="ocopy" id="shOrderNoCopy">Copier</button></p>
       <p class="orderhelp" id="shOrderHelp">Faites une capture d&#x27;écran ou conservez votre numéro de commande. Pour la confirmation du paiement ou la livraison, indiquez votre numéro de commande et votre nom sur KakaoTalk ou par e-mail et nous vérifierons immédiatement.</p>
+      <div class="emailfield" id="shEmailField">
+        <label class="ef-label" for="shEmail"><span id="shEmailLbl">E-mail pour recevoir l&#x27;eBook</span><span class="ef-req" id="shEmailReq">Obligatoire</span></label>
+        <input class="ef-input" id="shEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="example@email.com" aria-describedby="shEmailHint shEmailErr">
+        <p class="ef-hint" id="shEmailHint">Après paiement, nous enverrons le fichier de l&#x27;eBook à cette adresse.</p>
+        <p class="ef-err" id="shEmailErr" role="alert" hidden>Veuillez saisir une adresse e-mail valide.</p>
+      </div>
       <div class="acct">
         <div class="acct-main">
           <span class="bank">KakaoBank</span>
@@ -1030,6 +1053,12 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
     <ul class="cart-list" id="cartList"></ul>
     <p class="cart-empty" id="cartEmpty" hidden>Votre panier est vide</p>
     <div class="cart-total-row"><span class="cart-total-lbl">Total</span> <b id="cartTotal">0원</b></div>
+    <div class="emailfield" id="ctEmailField">
+      <label class="ef-label" for="ctEmail"><span id="ctEmailLbl">E-mail pour recevoir l&#x27;eBook</span><span class="ef-req" id="ctEmailReq">Obligatoire</span></label>
+      <input class="ef-input" id="ctEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="example@email.com" aria-describedby="ctEmailHint ctEmailErr">
+      <p class="ef-hint" id="ctEmailHint">Après paiement, nous enverrons le fichier de l&#x27;eBook à cette adresse.</p>
+      <p class="ef-err" id="ctEmailErr" role="alert" hidden>Veuillez saisir une adresse e-mail valide.</p>
+    </div>
     <div class="acct" id="ctAcctBox">
       <div class="acct-main">
         <span class="bank">KakaoBank</span>
@@ -1173,7 +1202,7 @@ window.__CATALOG__ = {"meta":{"asof":"2026-12-28","asof_ko":"2026년 12월 28일
 window.__NOTICES__ = [{"id": "order-ebook", "title": "Commander les livres numériques", "date": "", "datetime": "", "source_url": "https://ybbm.net/", "html": "<p>Tous les livres sont affichés avec 10 % de réduction sur le prix normal. Touchez un livre pour ouvrir sa fiche et commander.</p><ul class=\"hs-list\"><li>Virement bancaire · KakaoBank 3333-14-9030927 (Hangyeolsa)</li><li>Carte ou paiement simple · cartes coréennes, Naver Pay, Kakao Pay, Apple Pay (page en coréen)</li><li>Le fichier EPUB est envoyé par e-mail après confirmation du paiement (sous 24 heures)</li></ul>", "files": []}, {"id": "order-paper", "title": "Commander les livres papier", "date": "", "datetime": "", "source_url": "https://ybbm.net/", "html": "<p>Les livres papier se commandent avec le bouton « Commander le livre papier » sur la fiche du livre.</p><p>Expédition sous 3–5 jours ouvrés / précommande des nouveautés 10 jours · livraison offerte</p>", "files": []}, {"id": "order-check", "title": "Confirmation de commande et contact", "date": "", "datetime": "", "source_url": "https://ybbm.net/", "html": "<p>ybbm.net ne propose ni connexion membre ni menu d&#x27;historique des commandes. Après le paiement ou le virement, laissez votre nom et le titre du livre sur KakaoTalk ou par e-mail et nous vérifierons votre commande immédiatement.</p><ul class=\"hs-list\"><li>Faites une capture d&#x27;écran ou notez votre numéro de commande pour accélérer la vérification.</li><li>Confirmation de paiement et livraison : canal KakaoTalk ou e-mail <bdi dir=\"ltr\">wgec211@gmail.com</bdi></li><li>SMS ou appel : <bdi dir=\"ltr\">010-5445-3679</bdi> (commandes de livres · Mihye Park, responsable du bureau)</li></ul><p class=\"tip\">En indiquant le titre du livre et le nom du virement, nous vérifierons encore plus vite.</p>", "files": [{"label": "Contacter sur KakaoTalk", "url": "https://pf.kakao.com/_jwhNX", "primary": true}, {"label": "Contacter par e-mail", "url": "mailto:wgec211@gmail.com"}]}, {"id": "contact-publishing", "title": "Édition, conférences et achats en grand nombre", "date": "", "datetime": "", "source_url": "https://ybbm.net/", "html": "<div class=\"hs-contacts\"><a class=\"hs-contact\" href=\"tel:+8224167869\"><span class=\"k\">Téléphone</span><span class=\"v\"><bdi dir=\"ltr\">02-416-7869</bdi></span></a><a class=\"hs-contact\" id=\"hsNoticeMail\" href=\"mailto:wgec211@gmail.com\"><span class=\"k\">E-mail</span><span class=\"v\"><bdi dir=\"ltr\">wgec211@gmail.com</bdi></span></a><a class=\"hs-contact\" id=\"hsNoticeKakao\" href=\"https://pf.kakao.com/_jwhNX\" target=\"_blank\" rel=\"noopener\"><span class=\"k\">KakaoTalk</span><span class=\"v\">Ouvrir le canal KakaoTalk de Hangyeolsa →</span></a><a class=\"hs-contact\" href=\"https://ybbm.net\" target=\"_blank\" rel=\"noopener\"><span class=\"k\">Site web</span><span class=\"v\"><bdi dir=\"ltr\">ybbm.net</bdi></span></a></div>", "files": []}, {"id": "catalog-guide", "title": "Télécharger la liste complète des livres (PDF)", "date": "", "datetime": "", "source_url": "https://ybbm.net/", "html": "<p>Téléchargez le catalogue complet des livres de Hangyeolsa et Nalgae Media au format PDF.</p><ul class=\"hs-list\"><li>Kim Yeolbang 1 220 · Kim Sara 44 · Traductions 572 · Total 1 833 livres</li><li>26 pages · env. 492 Ko · au 28 décembre 2026</li></ul>", "files": [{"label": "Ouvrir · Télécharger le PDF →", "url": "https://ybbm.net/docs/catalog-guide.pdf", "primary": true}]}, {"id": "speaker-invitation", "title": "Formulaire de demande d’invitation d’intervenant — Pasteur Kim Yeolbang", "date": "8 décembre 2026", "datetime": "2026-12-08", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/804a21ae-1cf3-4d57-af1e-0ac0a69f4ce6", "html": "<p>Pour inviter le pasteur Kim Yeolbang à une réunion d’église, à un séminaire sur le ministère du Saint-Esprit ou à un atelier d’écriture et d’édition, veuillez télécharger et remplir le formulaire ci-dessous.</p><p>Indiquez le nom de l’événement, la date et l’heure souhaitées, le lieu, le public et le nombre de participants, ainsi que le thème de la conférence, puis envoyez le tout à wgec211@gmail.com. Nous vérifierons le planning et vous répondrons.</p>", "files": [{"label": "Télécharger le formulaire Word", "url": "https://hangyeolsa.wgec21.chatgpt.site/downloads/kim-yeolbang-speaker-invitation.docx", "primary": true}, {"label": "Télécharger le formulaire PDF", "url": "https://hangyeolsa.wgec21.chatgpt.site/downloads/kim-yeolbang-speaker-invitation.pdf"}, {"label": "Aperçu du formulaire", "image": "../notice_invitation.jpg", "alt": "Modèle de demande d’invitation du pasteur Kim Yeolbang"}]}, {"id": "reader-iphone", "title": "Comment lire les livres numériques (iPhone)", "date": "21 décembre 2026", "datetime": "2026-12-21", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/4cc38ebd-3279-4cd6-9018-fe2bc8a6ebac", "html": "<p>Voici comment lire sur iPhone les livres numériques EPUB de Hangyeolsa · Wingmedia reçus par KakaoTalk, e-mail ou SMS. Vérifiez d’abord que le nom du fichier se termine par .epub. Contrairement aux livres achetés sur Kyobo, le fichier n’entre pas automatiquement dans la bibliothèque : ouvrez simplement le fichier reçu.</p><h3>① Enregistrer le fichier depuis Mail, KakaoTalk ou Messages</h3><p>Touchez le fichier .epub joint à KakaoTalk, Mail ou Messages pour l’enregistrer sur l’iPhone. Dans KakaoTalk, appuyez longuement sur le fichier ou touchez le bouton « ··· » en haut à droite et choisissez « Envoyer vers une autre app » ou « Enregistrer dans Fichiers ». Si vous l’avez reçu par e-mail, touchez le fichier pour l’enregistrer.</p><h3>② Trouver le livre dans l’app « Fichiers »</h3><p>Ouvrez l’app « Fichiers » sur l’écran d’accueil (icône de dossier bleu) et cherchez le livre que vous venez d’enregistrer dans « Récents » ou « Téléchargements ».</p><h3>③ Touchez « Partager » → choisissez « Livres (Books) »</h3><p>Touchez le fichier du livre ou appuyez longuement dessus, touchez le bouton « Partager » (carré avec flèche vers le haut), puis choisissez « Livres » d’Apple dans la liste des apps. Si vous n’avez pas l’app « Livres », installez « Apple Books » gratuitement depuis l’App Store.</p><h3>④ Lire tout de suite</h3><p>Le livre est enregistré automatiquement dans la bibliothèque de « Livres ». Touchez la couverture dans la bibliothèque pour commencer à lire.</p><h3>⑤ Régler la taille du texte et la luminosité</h3><p>Pendant la lecture, touchez le centre de l’écran. Touchez « Aa » (taille du texte) en haut pour agrandir le texte et déplacez le curseur de luminosité sur le même écran. Vous pouvez aussi changer le fond (clair, sombre, sépia) ici. Le sommaire et les signets apparaissent en touchant le bouton « ≡ » en haut à gauche.</p><h3>Autres apps de lecture</h3><p>Vous pouvez aussi utiliser une app de livres numériques comme Kyobo eBook, RIDI ou Millie à la place de l’app « Livres » d’iPhone. Dans ce cas, ouvrez « Ma bibliothèque » dans l’app, touchez « Importer un fichier (téléverser) » et choisissez le fichier .epub enregistré.</p><p class=\"tip\">Si le fichier ne s’ouvre pas, vérifiez d’abord que son nom se termine par .epub et que le téléchargement est terminé.</p>", "files": []}, {"id": "reader-galaxy", "title": "Comment lire les livres numériques (Galaxy)", "date": "21 décembre 2026", "datetime": "2026-12-21", "source_url": "https://hangyeolsa.wgec21.chatgpt.site/notices/4cc38ebd-3279-4cd6-9018-fe2bc8a6ebac", "html": "<p>Voici comment lire sur un téléphone Galaxy (Android) les livres numériques EPUB de Hangyeolsa · Wingmedia reçus par KakaoTalk, e-mail ou SMS. Vérifiez d’abord que le nom du fichier se termine par .epub.</p><h3>① Installer une app depuis le Play Store</h3><p>Ouvrez le Play Store, recherchez « Google Play Livres » et installez-la gratuitement. Vous pouvez aussi utiliser Kyobo eBook ou RIDI.</p><h3>② Enregistrer le fichier depuis Mail, KakaoTalk ou Messages</h3><p>Touchez le fichier .epub reçu par KakaoTalk, Mail ou Messages pour l’enregistrer. Dans KakaoTalk, appuyez longuement sur le fichier et choisissez « Ouvrir avec une autre app » ou enregistrer. Le fichier enregistré se trouve dans l’app « Mes fichiers » → dossier « Téléchargements ».</p><h3>③ Touchez le fichier et ouvrez-le avec « Google Play Livres »</h3><p>Trouvez le fichier .epub dans l’app « Mes fichiers », touchez-le et choisissez Google Play Livres dans la liste « Ouvrir avec ». Vous pouvez aussi ouvrir d’abord l’app Google Play Livres et ajouter le livre via « Bibliothèque » → « Importer un fichier ».</p><h3>④ Lire tout de suite</h3><p>Une fois le livre dans la bibliothèque, touchez la couverture pour lire.</p><h3>⑤ Régler la taille du texte et la luminosité</h3><p>Touchez le centre de l’écran de lecture pour ouvrir le menu. Touchez « Aa » ou « Taille du texte » en haut pour agrandir le texte et déplacez le curseur de luminosité qui apparaît. Vous pouvez aussi changer le fond (clair, sombre, sépia) dans le même menu. Le sommaire et les signets apparaissent en touchant le bouton « ≡ » en haut à gauche.</p><h3>Autres apps de lecture</h3><p>Si vous utilisez Kyobo eBook ou RIDI, vous pouvez de la même façon aller dans « Ma bibliothèque → Importer un fichier (téléverser) » et choisir le fichier .epub à lire.</p><p class=\"tip\">Si vous ne voyez pas le fichier, vérifiez dans l’app « Mes fichiers » → « Téléchargements » que son nom se termine par .epub.</p>", "files": []}, {"id": "add-to-home", "title": "Comment ajouter le site à l'écran d'accueil ou au bureau", "date": "22 décembre 2026", "datetime": "2026-12-22", "source_url": "https://ybbm.net/", "html": "<p>Enregistrez ybbm.net sur l'écran d'accueil ou sur le bureau comme une app : un seul appui suffit pour l'ouvrir, sans chercher l'adresse.</p><h3>1. iPhone (Safari)</h3><p>1) Ouvrez https://ybbm.net dans Safari</p><p>2) Appuyez sur le bouton Partager (□↑) au centre, en bas de l'écran (sur iOS récent : ≡ à gauche de la barre d'adresse → Partager)</p><p>3) Faites défiler la liste et appuyez sur « Sur l'écran d'accueil »</p><p>4) Appuyez sur « Ajouter » en haut à droite : une icône apparaît sur l'écran d'accueil de l'iPhone.</p><h3>2. Galaxy · Android (Chrome · Samsung Internet)</h3><p>1) Ouvrez https://ybbm.net dans le navigateur</p><p>2) Appuyez sur le menu (⋮ ou ≡) en haut à droite</p><p>3) Appuyez sur « Ajouter à l'écran d'accueil » (ou « Ajouter la page actuelle → Écran d'accueil »)</p><p>4) Appuyez sur « Ajouter » : une icône apparaît sur l'écran d'accueil du téléphone.</p><h3>3. Ordinateur portable · PC (Chrome · Edge)</h3><p>1) Ouvrez https://ybbm.net dans Chrome ou Edge</p><p>2) Dans la barre d'adresse, cliquez sur ⋮ (menu) → « Diffuser, enregistrer et partager » (ou « Plus d'outils ») → « Créer un raccourci »</p><p>3) Cochez « Ouvrir dans une fenêtre » puis cliquez sur « Créer » : une icône apparaît sur le bureau et s'ouvre comme une app.</p><p class=\"tip\">Astuce : si la page est ouverte dans KakaoTalk, les menus ci-dessus peuvent ne pas s'afficher. Appuyez sur « Ouvrir dans un autre navigateur » en bas à droite, ouvrez d'abord Safari ou Chrome, puis ajoutez le site.</p>", "files": [{"image": "../notice_install_guide.jpg", "alt": "Image du guide pour ajouter le site à l'écran d'accueil ou au bureau", "cls": "nf-guide"}, {"image": "../notice_qr_card.jpg", "alt": "Carte QR vers ybbm.net", "cls": "nf-qr"}, {"label": "Enregistrer l'image du guide (JPG)", "url": "../notice_install_guide.jpg", "download": true}, {"label": "Enregistrer la carte QR (JPG)", "url": "../notice_qr_card.jpg", "download": true}, {"label": "Enregistrer le code QR à imprimer (PNG)", "url": "../notice_qr_code.png", "download": true}]}];
 </script>
 <script>
-window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " et autres", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "Religion", "기독교": "Christianisme", "자기계발": "Développement personnel", "경영.경제": "Gestion et économie", "창의력": "Créativité", "성공학": "Réussite", "경제일반": "Économie générale", "인간관계": "Relations", "직장생활": "Vie professionnelle"}, "bundle_tag": "Recueil", "paper_tag": "Papier", "bundle_label": "Recueils", "all_label": "Tout", "author_k": "Kim Yeolbang", "author_s": "Kim Sara", "who_k": "Livres de Kim Yeolbang", "who_s": "Livres de Kim Sara", "who_all": "Tous les livres de Kim Yeolbang · Kim Sara", "ebook": "Livre", "key_label": "N° de livre ", "preparing": "Bientôt disponible", "disc10": " · -10 % ", "src_lib_prefix": "Bibliothèque nationale", "src_see_at": " — voir", "src_map": [["국립중앙도서관", "Bibliothèque nationale de Corée"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " éd."]], "notice_open": " — ouvrir l’annonce", "notice_unit": " annonces", "soon_bundle": "La liste des recueils est en préparation", "soon_desc": "Revenez dans un instant — nous finissons de la préparer.", "more_btn": "Voir {n} livres de plus · {r} restants", "count_filtered": " livres <span style=\"opacity:.8\">/ sur {base} au total</span>", "regular_price": "Prix catalogue", "sale_label": "Prix avec 10 % de réduction", "bookid_bundle": "Recueil · Livres de Kim Yeolbang · Hangyeolsa", "bookid_grp": "{grp} — n° {no} sur {total}", "buy_note_fmt": "{fmt} · Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "buy_note_plain": "Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "tile_aria": ", prix catalogue {price}, -10 % {sale}", "copied": "Copié ✓", "copy_hold": "Appuyez longuement pour copier", "copy_btn": "Copier le compte", "toast_order_mail": "Si l'application de messagerie ne s'ouvre pas, collez le texte dans Naver ou Gmail (wgec211@gmail.com)", "toast_order_copied": "Détails de la commande copiés ! Collez-les dans Naver, Gmail ou un SMS", "toast_order_copy_fail": "Impossible de copier. Veuillez réessayer", "fmt_epub": "EPUB · téléchargement après achat", "fmt_pdf": "PDF · téléchargement après achat", "fmt_pdfs": "PDF · lecture en streaming", "subchip_label": "Filtrer les traductions par langue", "lang_en": "Anglais", "lang_ja": "Japonais", "lang_pt": "Portugais", "lang_zh": "Chinois", "lang_es": "Espagnol", "lang_ru": "Russe", "lang_he": "Hébreu", "lang_fr": "Français", "cart_add": "Ajouter au panier", "cart_added": "Ajouté ✓", "cart_added_toast": "Ajouté au panier", "cart_removed_toast": "Retiré du panier", "cart_cleared_toast": "Panier vidé", "cart_count_fmt": "{n} livres", "cart_count_one": "1 livre", "cart_remove": "Retirer", "cart_etal": " (et {n} de plus)", "orderno_copied": "N° de commande copié", "share_copied": "Lien copié", "share_copy_fail": "Impossible de copier le lien", "extras_loading": "Chargement…", "extras_fail": "Impossible de charger le contenu. Réessayez dans un instant.", "extras_empty": "Contenu introuvable.", "pre_short_note": "La préface est longue : seul le début est affiché.", "invite_copy": "Copier le formulaire", "invite_copied": "Copié ✓", "invite_copy_hold": "Appui long pour copier", "mail_subject": "[Commande ybbm.net] ", "mail_greeting": "Bonjour, je souhaite commander le livre ci-dessous.", "mail_title": "Titre : ", "mail_author": "Auteur : ", "mail_amount": "Montant : {sale} (prix catalogue {list} · -10 %)", "mail_paid": "Paiement : virement effectué", "mail_depositor": "Nom du donneur d’ordre : ", "mail_file": "Fichier à recevoir : EPUB (envoyé par retour à cette adresse e-mail)", "mail_closing": "Merci !", "mail_to_label": "À: ", "mail_subject_label": "Objet: ", "mail_orderno": "N° de commande : ", "mail_total": "Total : ", "mail_books": "Livres ({n}) : ", "empty_title": "Aucun livre trouvé", "empty_desc": "Réessayez avec une partie du titre ou le nom de l’auteur.", "chip_translation": "Traductions", "subchip_all": "Tout", "status_on_sale": "En vente", "src_default": "Librairie"};
+window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " et autres", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "Religion", "기독교": "Christianisme", "자기계발": "Développement personnel", "경영.경제": "Gestion et économie", "창의력": "Créativité", "성공학": "Réussite", "경제일반": "Économie générale", "인간관계": "Relations", "직장생활": "Vie professionnelle"}, "bundle_tag": "Recueil", "paper_tag": "Papier", "bundle_label": "Recueils", "all_label": "Tout", "author_k": "Kim Yeolbang", "author_s": "Kim Sara", "who_k": "Livres de Kim Yeolbang", "who_s": "Livres de Kim Sara", "who_all": "Tous les livres de Kim Yeolbang · Kim Sara", "ebook": "Livre", "key_label": "N° de livre ", "preparing": "Bientôt disponible", "disc10": " · -10 % ", "src_lib_prefix": "Bibliothèque nationale", "src_see_at": " — voir", "src_map": [["국립중앙도서관", "Bibliothèque nationale de Corée"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " éd."]], "notice_open": " — ouvrir l’annonce", "notice_unit": " annonces", "soon_bundle": "La liste des recueils est en préparation", "soon_desc": "Revenez dans un instant — nous finissons de la préparer.", "more_btn": "Voir {n} livres de plus · {r} restants", "count_filtered": " livres <span style=\"opacity:.8\">/ sur {base} au total</span>", "regular_price": "Prix catalogue", "sale_label": "Prix avec 10 % de réduction", "bookid_bundle": "Recueil · Livres de Kim Yeolbang · Hangyeolsa", "bookid_grp": "{grp} — n° {no} sur {total}", "buy_note_fmt": "{fmt} · Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "buy_note_plain": "Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "tile_aria": ", prix catalogue {price}, -10 % {sale}", "copied": "Copié ✓", "copy_hold": "Appuyez longuement pour copier", "copy_btn": "Copier le compte", "toast_order_mail": "Si l'application de messagerie ne s'ouvre pas, collez le texte dans Naver ou Gmail (wgec211@gmail.com)", "toast_order_copied": "Détails de la commande copiés ! Collez-les dans Naver, Gmail ou un SMS", "toast_order_copy_fail": "Impossible de copier. Veuillez réessayer", "fmt_epub": "EPUB · téléchargement après achat", "fmt_pdf": "PDF · téléchargement après achat", "fmt_pdfs": "PDF · lecture en streaming", "subchip_label": "Filtrer les traductions par langue", "lang_en": "Anglais", "lang_ja": "Japonais", "lang_pt": "Portugais", "lang_zh": "Chinois", "lang_es": "Espagnol", "lang_ru": "Russe", "lang_he": "Hébreu", "lang_fr": "Français", "cart_add": "Ajouter au panier", "cart_added": "Ajouté ✓", "cart_added_toast": "Ajouté au panier", "cart_removed_toast": "Retiré du panier", "cart_cleared_toast": "Panier vidé", "cart_count_fmt": "{n} livres", "cart_count_one": "1 livre", "cart_remove": "Retirer", "cart_etal": " (et {n} de plus)", "orderno_copied": "N° de commande copié", "share_copied": "Lien copié", "share_copy_fail": "Impossible de copier le lien", "extras_loading": "Chargement…", "extras_fail": "Impossible de charger le contenu. Réessayez dans un instant.", "extras_empty": "Contenu introuvable.", "pre_short_note": "La préface est longue : seul le début est affiché.", "invite_copy": "Copier le formulaire", "invite_copied": "Copié ✓", "invite_copy_hold": "Appui long pour copier", "email_err": "Veuillez saisir une adresse e-mail valide.", "email_need_toast": "Veuillez d'abord saisir l'e-mail de réception de l'eBook.", "mail_email": "E-mail de livraison : ", "mail_subject": "[Commande ybbm.net] ", "mail_greeting": "Bonjour, je souhaite commander le livre ci-dessous.", "mail_title": "Titre : ", "mail_author": "Auteur : ", "mail_amount": "Montant : {sale} (prix catalogue {list} · -10 %)", "mail_paid": "Paiement : virement effectué", "mail_depositor": "Nom du donneur d’ordre : ", "mail_file": "Fichier à recevoir : EPUB (envoyé par retour à cette adresse e-mail)", "mail_closing": "Merci !", "mail_to_label": "À: ", "mail_subject_label": "Objet: ", "mail_orderno": "N° de commande : ", "mail_total": "Total : ", "mail_books": "Livres ({n}) : ", "empty_title": "Aucun livre trouvé", "empty_desc": "Réessayez avec une partie du titre ou le nom de l’auteur.", "chip_translation": "Traductions", "subchip_all": "Tout", "status_on_sale": "En vente", "src_default": "Librairie"};
 (function(){
   var L = window.__LOC__;
   window.__locAuthor = function(s){
@@ -1205,8 +1234,9 @@ window.__LOC__ = {"cur_prefix": "KRW ", "et_al": " et autres", "pub": {"한결�
    문자 책주문(sms:)은 접힌 '한국 내 독자' 영역용이라 한국어 본문을 그대로 채운다. */
 window.__onCatalogSheet = function(b){
   var MAIL_TO = "wgec211@gmail.com";
-  var L = {"cur_prefix": "KRW ", "et_al": " et autres", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "Religion", "기독교": "Christianisme", "자기계발": "Développement personnel", "경영.경제": "Gestion et économie", "창의력": "Créativité", "성공학": "Réussite", "경제일반": "Économie générale", "인간관계": "Relations", "직장생활": "Vie professionnelle"}, "bundle_tag": "Recueil", "paper_tag": "Papier", "bundle_label": "Recueils", "all_label": "Tout", "author_k": "Kim Yeolbang", "author_s": "Kim Sara", "who_k": "Livres de Kim Yeolbang", "who_s": "Livres de Kim Sara", "who_all": "Tous les livres de Kim Yeolbang · Kim Sara", "ebook": "Livre", "key_label": "N° de livre ", "preparing": "Bientôt disponible", "disc10": " · -10 % ", "src_lib_prefix": "Bibliothèque nationale", "src_see_at": " — voir", "src_map": [["국립중앙도서관", "Bibliothèque nationale de Corée"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " éd."]], "notice_open": " — ouvrir l’annonce", "notice_unit": " annonces", "soon_bundle": "La liste des recueils est en préparation", "soon_desc": "Revenez dans un instant — nous finissons de la préparer.", "more_btn": "Voir {n} livres de plus · {r} restants", "count_filtered": " livres <span style=\"opacity:.8\">/ sur {base} au total</span>", "regular_price": "Prix catalogue", "sale_label": "Prix avec 10 % de réduction", "bookid_bundle": "Recueil · Livres de Kim Yeolbang · Hangyeolsa", "bookid_grp": "{grp} — n° {no} sur {total}", "buy_note_fmt": "{fmt} · Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "buy_note_plain": "Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "tile_aria": ", prix catalogue {price}, -10 % {sale}", "copied": "Copié ✓", "copy_hold": "Appuyez longuement pour copier", "copy_btn": "Copier le compte", "toast_order_mail": "Si l'application de messagerie ne s'ouvre pas, collez le texte dans Naver ou Gmail (wgec211@gmail.com)", "toast_order_copied": "Détails de la commande copiés ! Collez-les dans Naver, Gmail ou un SMS", "toast_order_copy_fail": "Impossible de copier. Veuillez réessayer", "fmt_epub": "EPUB · téléchargement après achat", "fmt_pdf": "PDF · téléchargement après achat", "fmt_pdfs": "PDF · lecture en streaming", "subchip_label": "Filtrer les traductions par langue", "lang_en": "Anglais", "lang_ja": "Japonais", "lang_pt": "Portugais", "lang_zh": "Chinois", "lang_es": "Espagnol", "lang_ru": "Russe", "lang_he": "Hébreu", "lang_fr": "Français", "cart_add": "Ajouter au panier", "cart_added": "Ajouté ✓", "cart_added_toast": "Ajouté au panier", "cart_removed_toast": "Retiré du panier", "cart_cleared_toast": "Panier vidé", "cart_count_fmt": "{n} livres", "cart_count_one": "1 livre", "cart_remove": "Retirer", "cart_etal": " (et {n} de plus)", "orderno_copied": "N° de commande copié", "share_copied": "Lien copié", "share_copy_fail": "Impossible de copier le lien", "extras_loading": "Chargement…", "extras_fail": "Impossible de charger le contenu. Réessayez dans un instant.", "extras_empty": "Contenu introuvable.", "pre_short_note": "La préface est longue : seul le début est affiché.", "invite_copy": "Copier le formulaire", "invite_copied": "Copié ✓", "invite_copy_hold": "Appui long pour copier", "mail_subject": "[Commande ybbm.net] ", "mail_greeting": "Bonjour, je souhaite commander le livre ci-dessous.", "mail_title": "Titre : ", "mail_author": "Auteur : ", "mail_amount": "Montant : {sale} (prix catalogue {list} · -10 %)", "mail_paid": "Paiement : virement effectué", "mail_depositor": "Nom du donneur d’ordre : ", "mail_file": "Fichier à recevoir : EPUB (envoyé par retour à cette adresse e-mail)", "mail_closing": "Merci !", "mail_to_label": "À: ", "mail_subject_label": "Objet: ", "mail_orderno": "N° de commande : ", "mail_total": "Total : ", "mail_books": "Livres ({n}) : ", "empty_title": "Aucun livre trouvé", "empty_desc": "Réessayez avec une partie du titre ou le nom de l’auteur.", "chip_translation": "Traductions", "subchip_all": "Tout", "status_on_sale": "En vente", "src_default": "Librairie"};
+  var L = {"cur_prefix": "KRW ", "et_al": " et autres", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "Religion", "기독교": "Christianisme", "자기계발": "Développement personnel", "경영.경제": "Gestion et économie", "창의력": "Créativité", "성공학": "Réussite", "경제일반": "Économie générale", "인간관계": "Relations", "직장생활": "Vie professionnelle"}, "bundle_tag": "Recueil", "paper_tag": "Papier", "bundle_label": "Recueils", "all_label": "Tout", "author_k": "Kim Yeolbang", "author_s": "Kim Sara", "who_k": "Livres de Kim Yeolbang", "who_s": "Livres de Kim Sara", "who_all": "Tous les livres de Kim Yeolbang · Kim Sara", "ebook": "Livre", "key_label": "N° de livre ", "preparing": "Bientôt disponible", "disc10": " · -10 % ", "src_lib_prefix": "Bibliothèque nationale", "src_see_at": " — voir", "src_map": [["국립중앙도서관", "Bibliothèque nationale de Corée"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " éd."]], "notice_open": " — ouvrir l’annonce", "notice_unit": " annonces", "soon_bundle": "La liste des recueils est en préparation", "soon_desc": "Revenez dans un instant — nous finissons de la préparer.", "more_btn": "Voir {n} livres de plus · {r} restants", "count_filtered": " livres <span style=\"opacity:.8\">/ sur {base} au total</span>", "regular_price": "Prix catalogue", "sale_label": "Prix avec 10 % de réduction", "bookid_bundle": "Recueil · Livres de Kim Yeolbang · Hangyeolsa", "bookid_grp": "{grp} — n° {no} sur {total}", "buy_note_fmt": "{fmt} · Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "buy_note_plain": "Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "tile_aria": ", prix catalogue {price}, -10 % {sale}", "copied": "Copié ✓", "copy_hold": "Appuyez longuement pour copier", "copy_btn": "Copier le compte", "toast_order_mail": "Si l'application de messagerie ne s'ouvre pas, collez le texte dans Naver ou Gmail (wgec211@gmail.com)", "toast_order_copied": "Détails de la commande copiés ! Collez-les dans Naver, Gmail ou un SMS", "toast_order_copy_fail": "Impossible de copier. Veuillez réessayer", "fmt_epub": "EPUB · téléchargement après achat", "fmt_pdf": "PDF · téléchargement après achat", "fmt_pdfs": "PDF · lecture en streaming", "subchip_label": "Filtrer les traductions par langue", "lang_en": "Anglais", "lang_ja": "Japonais", "lang_pt": "Portugais", "lang_zh": "Chinois", "lang_es": "Espagnol", "lang_ru": "Russe", "lang_he": "Hébreu", "lang_fr": "Français", "cart_add": "Ajouter au panier", "cart_added": "Ajouté ✓", "cart_added_toast": "Ajouté au panier", "cart_removed_toast": "Retiré du panier", "cart_cleared_toast": "Panier vidé", "cart_count_fmt": "{n} livres", "cart_count_one": "1 livre", "cart_remove": "Retirer", "cart_etal": " (et {n} de plus)", "orderno_copied": "N° de commande copié", "share_copied": "Lien copié", "share_copy_fail": "Impossible de copier le lien", "extras_loading": "Chargement…", "extras_fail": "Impossible de charger le contenu. Réessayez dans un instant.", "extras_empty": "Contenu introuvable.", "pre_short_note": "La préface est longue : seul le début est affiché.", "invite_copy": "Copier le formulaire", "invite_copied": "Copié ✓", "invite_copy_hold": "Appui long pour copier", "email_err": "Veuillez saisir une adresse e-mail valide.", "email_need_toast": "Veuillez d'abord saisir l'e-mail de réception de l'eBook.", "mail_email": "E-mail de livraison : ", "mail_subject": "[Commande ybbm.net] ", "mail_greeting": "Bonjour, je souhaite commander le livre ci-dessous.", "mail_title": "Titre : ", "mail_author": "Auteur : ", "mail_amount": "Montant : {sale} (prix catalogue {list} · -10 %)", "mail_paid": "Paiement : virement effectué", "mail_depositor": "Nom du donneur d’ordre : ", "mail_file": "Fichier à recevoir : EPUB (envoyé par retour à cette adresse e-mail)", "mail_closing": "Merci !", "mail_to_label": "À: ", "mail_subject_label": "Objet: ", "mail_orderno": "N° de commande : ", "mail_total": "Total : ", "mail_books": "Livres ({n}) : ", "empty_title": "Aucun livre trouvé", "empty_desc": "Réessayez avec une partie du titre ou le nom de l’auteur.", "chip_translation": "Traductions", "subchip_all": "Tout", "status_on_sale": "En vente", "src_default": "Librairie"};
   var ONO = window.__orderNo || "";
+  var EM = (window.__getBuyerEmail ? window.__getBuyerEmail() : "");
   function subjWithOno(base, ono){
     var s = String(base || "").replace(/\s+$/, "");
     if(s.charAt(s.length - 1) === "]") s = s.slice(0, -1) + " · " + ono + "]";
@@ -1220,6 +1250,7 @@ window.__onCatalogSheet = function(b){
     L.mail_greeting,
     "",
     "- " + L.mail_orderno + ONO,
+    "- " + L.mail_email + (EM || "-"),
     "- " + L.mail_title + b.name,
     "- " + L.mail_author + window.__locAuthor(b.author),
     "- " + L.mail_amount.replace("{list}", krw(b.price)).replace("{sale}", krw(sale)),
@@ -1240,6 +1271,7 @@ window.__onCatalogSheet = function(b){
   var smsLines = [
     "[한결사 도서 카탈로그] 책 주문",
     "주문번호: " + ONO,
+    "받으실 이메일: " + (EM || "-"),
     "책 제목: " + b.name,
     "지은이: " + b.author,
     "정가: " + Number(b.price).toLocaleString("ko-KR") + "원 → 10% 할인가: " + sale.toLocaleString("ko-KR") + "원"
@@ -1283,7 +1315,8 @@ window.__onCatalogSheet = function(b){
 /* 장바구니(여러 권 한 번에 주문): 이메일 본문은 페이지 언어, 문자 본문은 한국 내 독자용 한국어 */
 window.__onCatalogCart = function(items, ono){
   if(!items || !items.length) return;
-  var L = {"cur_prefix": "KRW ", "et_al": " et autres", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "Religion", "기독교": "Christianisme", "자기계발": "Développement personnel", "경영.경제": "Gestion et économie", "창의력": "Créativité", "성공학": "Réussite", "경제일반": "Économie générale", "인간관계": "Relations", "직장생활": "Vie professionnelle"}, "bundle_tag": "Recueil", "paper_tag": "Papier", "bundle_label": "Recueils", "all_label": "Tout", "author_k": "Kim Yeolbang", "author_s": "Kim Sara", "who_k": "Livres de Kim Yeolbang", "who_s": "Livres de Kim Sara", "who_all": "Tous les livres de Kim Yeolbang · Kim Sara", "ebook": "Livre", "key_label": "N° de livre ", "preparing": "Bientôt disponible", "disc10": " · -10 % ", "src_lib_prefix": "Bibliothèque nationale", "src_see_at": " — voir", "src_map": [["국립중앙도서관", "Bibliothèque nationale de Corée"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " éd."]], "notice_open": " — ouvrir l’annonce", "notice_unit": " annonces", "soon_bundle": "La liste des recueils est en préparation", "soon_desc": "Revenez dans un instant — nous finissons de la préparer.", "more_btn": "Voir {n} livres de plus · {r} restants", "count_filtered": " livres <span style=\"opacity:.8\">/ sur {base} au total</span>", "regular_price": "Prix catalogue", "sale_label": "Prix avec 10 % de réduction", "bookid_bundle": "Recueil · Livres de Kim Yeolbang · Hangyeolsa", "bookid_grp": "{grp} — n° {no} sur {total}", "buy_note_fmt": "{fmt} · Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "buy_note_plain": "Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "tile_aria": ", prix catalogue {price}, -10 % {sale}", "copied": "Copié ✓", "copy_hold": "Appuyez longuement pour copier", "copy_btn": "Copier le compte", "toast_order_mail": "Si l'application de messagerie ne s'ouvre pas, collez le texte dans Naver ou Gmail (wgec211@gmail.com)", "toast_order_copied": "Détails de la commande copiés ! Collez-les dans Naver, Gmail ou un SMS", "toast_order_copy_fail": "Impossible de copier. Veuillez réessayer", "fmt_epub": "EPUB · téléchargement après achat", "fmt_pdf": "PDF · téléchargement après achat", "fmt_pdfs": "PDF · lecture en streaming", "subchip_label": "Filtrer les traductions par langue", "lang_en": "Anglais", "lang_ja": "Japonais", "lang_pt": "Portugais", "lang_zh": "Chinois", "lang_es": "Espagnol", "lang_ru": "Russe", "lang_he": "Hébreu", "lang_fr": "Français", "cart_add": "Ajouter au panier", "cart_added": "Ajouté ✓", "cart_added_toast": "Ajouté au panier", "cart_removed_toast": "Retiré du panier", "cart_cleared_toast": "Panier vidé", "cart_count_fmt": "{n} livres", "cart_count_one": "1 livre", "cart_remove": "Retirer", "cart_etal": " (et {n} de plus)", "orderno_copied": "N° de commande copié", "share_copied": "Lien copié", "share_copy_fail": "Impossible de copier le lien", "extras_loading": "Chargement…", "extras_fail": "Impossible de charger le contenu. Réessayez dans un instant.", "extras_empty": "Contenu introuvable.", "pre_short_note": "La préface est longue : seul le début est affiché.", "invite_copy": "Copier le formulaire", "invite_copied": "Copié ✓", "invite_copy_hold": "Appui long pour copier", "mail_subject": "[Commande ybbm.net] ", "mail_greeting": "Bonjour, je souhaite commander le livre ci-dessous.", "mail_title": "Titre : ", "mail_author": "Auteur : ", "mail_amount": "Montant : {sale} (prix catalogue {list} · -10 %)", "mail_paid": "Paiement : virement effectué", "mail_depositor": "Nom du donneur d’ordre : ", "mail_file": "Fichier à recevoir : EPUB (envoyé par retour à cette adresse e-mail)", "mail_closing": "Merci !", "mail_to_label": "À: ", "mail_subject_label": "Objet: ", "mail_orderno": "N° de commande : ", "mail_total": "Total : ", "mail_books": "Livres ({n}) : ", "empty_title": "Aucun livre trouvé", "empty_desc": "Réessayez avec une partie du titre ou le nom de l’auteur.", "chip_translation": "Traductions", "subchip_all": "Tout", "status_on_sale": "En vente", "src_default": "Librairie"};
+  var L = {"cur_prefix": "KRW ", "et_al": " et autres", "pub": {"한결사": "Hangyeolsa", "날개미디어": "Wingmedia"}, "field": {"종교": "Religion", "기독교": "Christianisme", "자기계발": "Développement personnel", "경영.경제": "Gestion et économie", "창의력": "Créativité", "성공학": "Réussite", "경제일반": "Économie générale", "인간관계": "Relations", "직장생활": "Vie professionnelle"}, "bundle_tag": "Recueil", "paper_tag": "Papier", "bundle_label": "Recueils", "all_label": "Tout", "author_k": "Kim Yeolbang", "author_s": "Kim Sara", "who_k": "Livres de Kim Yeolbang", "who_s": "Livres de Kim Sara", "who_all": "Tous les livres de Kim Yeolbang · Kim Sara", "ebook": "Livre", "key_label": "N° de livre ", "preparing": "Bientôt disponible", "disc10": " · -10 % ", "src_lib_prefix": "Bibliothèque nationale", "src_see_at": " — voir", "src_map": [["국립중앙도서관", "Bibliothèque nationale de Corée"], ["예스24", "YES24"], ["교보문고", "Kyobo Book Centre"], ["진흥천사닷컴", "jinheungcheonsa.com"], ["년 판본", " éd."]], "notice_open": " — ouvrir l’annonce", "notice_unit": " annonces", "soon_bundle": "La liste des recueils est en préparation", "soon_desc": "Revenez dans un instant — nous finissons de la préparer.", "more_btn": "Voir {n} livres de plus · {r} restants", "count_filtered": " livres <span style=\"opacity:.8\">/ sur {base} au total</span>", "regular_price": "Prix catalogue", "sale_label": "Prix avec 10 % de réduction", "bookid_bundle": "Recueil · Livres de Kim Yeolbang · Hangyeolsa", "bookid_grp": "{grp} — n° {no} sur {total}", "buy_note_fmt": "{fmt} · Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "buy_note_plain": "Après confirmation du paiement, le fichier est envoyé par e-mail sous 24 heures. Lecteurs à l’étranger : instructions de paiement (PayPal / virement international) par e-mail.", "tile_aria": ", prix catalogue {price}, -10 % {sale}", "copied": "Copié ✓", "copy_hold": "Appuyez longuement pour copier", "copy_btn": "Copier le compte", "toast_order_mail": "Si l'application de messagerie ne s'ouvre pas, collez le texte dans Naver ou Gmail (wgec211@gmail.com)", "toast_order_copied": "Détails de la commande copiés ! Collez-les dans Naver, Gmail ou un SMS", "toast_order_copy_fail": "Impossible de copier. Veuillez réessayer", "fmt_epub": "EPUB · téléchargement après achat", "fmt_pdf": "PDF · téléchargement après achat", "fmt_pdfs": "PDF · lecture en streaming", "subchip_label": "Filtrer les traductions par langue", "lang_en": "Anglais", "lang_ja": "Japonais", "lang_pt": "Portugais", "lang_zh": "Chinois", "lang_es": "Espagnol", "lang_ru": "Russe", "lang_he": "Hébreu", "lang_fr": "Français", "cart_add": "Ajouter au panier", "cart_added": "Ajouté ✓", "cart_added_toast": "Ajouté au panier", "cart_removed_toast": "Retiré du panier", "cart_cleared_toast": "Panier vidé", "cart_count_fmt": "{n} livres", "cart_count_one": "1 livre", "cart_remove": "Retirer", "cart_etal": " (et {n} de plus)", "orderno_copied": "N° de commande copié", "share_copied": "Lien copié", "share_copy_fail": "Impossible de copier le lien", "extras_loading": "Chargement…", "extras_fail": "Impossible de charger le contenu. Réessayez dans un instant.", "extras_empty": "Contenu introuvable.", "pre_short_note": "La préface est longue : seul le début est affiché.", "invite_copy": "Copier le formulaire", "invite_copied": "Copié ✓", "invite_copy_hold": "Appui long pour copier", "email_err": "Veuillez saisir une adresse e-mail valide.", "email_need_toast": "Veuillez d'abord saisir l'e-mail de réception de l'eBook.", "mail_email": "E-mail de livraison : ", "mail_subject": "[Commande ybbm.net] ", "mail_greeting": "Bonjour, je souhaite commander le livre ci-dessous.", "mail_title": "Titre : ", "mail_author": "Auteur : ", "mail_amount": "Montant : {sale} (prix catalogue {list} · -10 %)", "mail_paid": "Paiement : virement effectué", "mail_depositor": "Nom du donneur d’ordre : ", "mail_file": "Fichier à recevoir : EPUB (envoyé par retour à cette adresse e-mail)", "mail_closing": "Merci !", "mail_to_label": "À: ", "mail_subject_label": "Objet: ", "mail_orderno": "N° de commande : ", "mail_total": "Total : ", "mail_books": "Livres ({n}) : ", "empty_title": "Aucun livre trouvé", "empty_desc": "Réessayez avec une partie du titre ou le nom de l’auteur.", "chip_translation": "Traductions", "subchip_all": "Tout", "status_on_sale": "En vente", "src_default": "Librairie"};
+  var EM = (window.__getBuyerEmail ? window.__getBuyerEmail() : "");
   function subjWithOno(base, ono){
     var s = String(base || "").replace(/\s+$/, "");
     if(s.charAt(s.length - 1) === "]") s = s.slice(0, -1) + " · " + ono + "]";
@@ -1301,6 +1334,7 @@ window.__onCatalogCart = function(items, ono){
   var titlePart = n === 1 ? items[0].name : items[0].name + String(L.cart_etal || " (+{n})").replace("{n}", n - 1);
   var subject = subjWithOno(L.mail_subject, ono) + titlePart;
   var lines = [L.mail_greeting, "", "- " + L.mail_orderno + ono,
+    "- " + L.mail_email + (EM || "-"),
     "- " + String(L.mail_books).replace("{n}", n)];
   for(i = 0; i < n; i++){ lines.push("  " + (i + 1) + ". " + items[i].name + " — " + krwC(prices[i])); }
   lines.push("- " + L.mail_total + krwC(total));
@@ -1309,6 +1343,7 @@ window.__onCatalogCart = function(items, ono){
   if(em) em.setAttribute("href", "mailto:" + MAIL_TO_C + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n")));
   var SMS_TO_C = "+821054453679";
   var smsLines = ["[한결사 도서 카탈로그] 책 주문", "주문번호: " + ono,
+    "받으실 이메일: " + (EM || "-"),
     "책 제목: " + (n === 1 ? items[0].name : items[0].name + " 외 " + (n - 1) + "권")];
   for(i = 0; i < n; i++){ smsLines.push((i + 1) + ". " + items[i].name + " — " + prices[i].toLocaleString("ko-KR") + "원"); }
   smsLines.push("합계 금액: " + total.toLocaleString("ko-KR") + "원", "", n === 1 ? "이 책을 주문하고 싶습니다." : "이 책들을 주문하고 싶습니다.");
@@ -2021,30 +2056,113 @@ window.__onCatalogCart = function(items, ono){
       return ok;
     }catch(err){ return false; }
   }
+
+  /* ---------- 받으실 이메일 (2026-12-29) — 전자책 파일 발송용·필수 (13개 언어 공통) ----------
+     상세 시트(#shEmail)와 장바구니(#ctEmail)가 같은 값을 쓰고 localStorage(ybbm_buyer_email_v1)에 저장한다.
+     · 카드로 결제하기 · 전자책 주문(메일) · 문자로 주문 · 주문 내용 복사 모두 이메일이 비었거나 형식이 틀리면 막고 안내한다.
+     · 페이앱 memo(요청메모) · var2 · 주문 메일/문자/복사 본문에 들어가고, paid.html 이 읽는 직전 주문 기록에도 저장된다. */
+  var EMAIL_KEY = "ybbm_buyer_email_v1";
+  var shEmailEl = document.getElementById("shEmail");
+  var ctEmailEl = document.getElementById("ctEmail");
+  var shEmailField = document.getElementById("shEmailField");
+  var ctEmailField = document.getElementById("ctEmailField");
+  var shEmailErr = document.getElementById("shEmailErr");
+  var ctEmailErr = document.getElementById("ctEmailErr");
+  var EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/;
+  function emailInputValue(el){ return String((el && el.value) || "").replace(/\s+/g, "").trim(); }
+  function normEmail(s){ return String(s == null ? "" : s).replace(/\s+/g, "").trim(); }
+  function validEmail(s){ s = String(s || ""); return s.length <= 120 && EMAIL_RE.test(s); }
+  function getBuyerEmail(){
+    var v = "";
+    try{ v = normEmail(localStorage.getItem(EMAIL_KEY) || ""); }catch(err){}
+    if(validEmail(v)) return v;
+    var a = emailInputValue(shEmailEl), b = emailInputValue(ctEmailEl);
+    if(validEmail(a)) return a;
+    if(validEmail(b)) return b;
+    return v;
+  }
+  /* 웹 빌드(__onCatalogSheet 훅)의 메일·문자 본문 생성기가 이메일을 읽어 간다 */
+  window.__getBuyerEmail = getBuyerEmail;
+  function emailMsg(k, fb){ return orderLoc(k, fb); }
+  function markEmailBad(surface, bad){
+    var field = (surface === "cart") ? ctEmailField : shEmailField;
+    var input = (surface === "cart") ? ctEmailEl : shEmailEl;
+    var err = (surface === "cart") ? ctEmailErr : shEmailErr;
+    if(field) field.classList.toggle("bad", !!bad);
+    if(input) input.setAttribute("aria-invalid", bad ? "true" : "false");
+    if(err){
+      if(bad){ err.textContent = emailMsg("email_err", "이메일 주소를 정확히 입력해 주세요."); err.hidden = false; }
+      else { err.hidden = true; }
+    }
+  }
+  function checkEmail(surface, focus){
+    var input = (surface === "cart") ? ctEmailEl : shEmailEl;
+    var v = emailInputValue(input);
+    if(validEmail(v)){ markEmailBad(surface, false); return true; }
+    markEmailBad(surface, true);
+    if(focus && input){ try{ input.focus(); }catch(err){} }
+    showOrderToast(v ? emailMsg("email_err", "이메일 주소를 정확히 입력해 주세요.") : emailMsg("email_need_toast", "받으실 이메일을 먼저 입력해 주세요"));
+    logStat("email_invalid", { surface: surface, empty: !v });
+    return false;
+  }
+  function syncEmailInputs(){
+    var v = getBuyerEmail();
+    if(v){
+      if(shEmailEl && shEmailEl.value !== v) shEmailEl.value = v;
+      if(ctEmailEl && ctEmailEl.value !== v) ctEmailEl.value = v;
+    }
+  }
+  function onEmailInput(el, surface){
+    if(!el) return;
+    var v = emailInputValue(el);
+    var other = (surface === "cart") ? shEmailEl : ctEmailEl;
+    if(other && other.value !== v) other.value = v;
+    try{ if(v) localStorage.setItem(EMAIL_KEY, v); else localStorage.removeItem(EMAIL_KEY); }catch(err){}
+    if(el.getAttribute("aria-invalid") === "true") markEmailBad(surface, v && !validEmail(v));
+    /* 메일·문자 링크의 본문(href)을 방금 입력한 이메일로 다시 만들게 한다 */
+    refreshPayHooks();
+  }
+  function onEmailBlur(el, surface){
+    var v = emailInputValue(el);
+    if(v && !validEmail(v)) markEmailBad(surface, true);
+    else if(validEmail(v)) markEmailBad(surface, false);
+  }
+  if(shEmailEl){
+    shEmailEl.addEventListener("input", function(){ onEmailInput(shEmailEl, "sheet"); });
+    shEmailEl.addEventListener("blur", function(){ onEmailBlur(shEmailEl, "sheet"); });
+  }
+  if(ctEmailEl){
+    ctEmailEl.addEventListener("input", function(){ onEmailInput(ctEmailEl, "cart"); });
+    ctEmailEl.addEventListener("blur", function(){ onEmailBlur(ctEmailEl, "cart"); });
+  }
+  window.__ybbmEmail = { get: getBuyerEmail, valid: validEmail };
+
   function orderEmailText(b){
     if(!b) return "";
     if(window.__orderContent) return window.__orderContent;
     var sale = salePrice(b.price);
     var subject = "[ybbm.net 주문] " + b.name;
     var card = (window.__payMethod === "card");
+    var em = getBuyerEmail();
     var lines = [
       "안녕하세요, 아래 도서를 주문합니다.",
       "",
+      "- 주문번호: " + (currentOrderNo || ""),
       "- 책 제목: " + b.name,
       "- 지은이: " + b.author,
       "- 금액: " + won(sale) + " (정가 " + won(b.price) + " · 10% 할인)",
+      "- 받으실 이메일: " + em,
       "- 결제 방식: " + (card ? "카드·간편결제 요청 (페이앱 결제 링크 발송 요청)" : "무통장입금")
     ];
-    if(card){
-      lines.push("- 받으실 연락처(문자/메일): ");
-    } else {
+    if(!card){
       lines.push("- 입금 여부: 입금했습니다", "- 입금자명: ");
     }
     lines.push("- 받으실 파일: EPUB (이 이메일로 회신)", "", "감사합니다!");
     return "받는 사람: wgec211@gmail.com\n제목: " + subject + "\n\n" + lines.join("\n");
   }
   var orderEmailEl = document.getElementById("shOrderEmail");
-  if(orderEmailEl) orderEmailEl.addEventListener("click", function(){
+  if(orderEmailEl) orderEmailEl.addEventListener("click", function(e){
+    if(!checkEmail("sheet", true)){ if(e) e.preventDefault(); return; }
     var text = orderEmailText(orderBook);
     if(text) copyTextSync(text);
     logStat("email_order", { id: orderBook ? orderBook.id : "", name: orderBook ? orderBook.name : "", price: orderBook ? salePrice(orderBook.price) : 0, ono: currentOrderNo, payMethod: payMethod });
@@ -2052,11 +2170,13 @@ window.__onCatalogCart = function(items, ono){
     showOrderToast(orderLoc("toast_order_mail", "메일 앱이 안 열리면 네이버·Gmail 앱에 붙여 넣어 보내세요 (wgec211@gmail.com)"));
   });
   var sheetSmsEl = document.querySelector("#sheet .js-sms");
-  if(sheetSmsEl) sheetSmsEl.addEventListener("click", function(){
+  if(sheetSmsEl) sheetSmsEl.addEventListener("click", function(e){
+    if(!checkEmail("sheet", true)){ if(e) e.preventDefault(); return; }
     logStat("sms_order", { id: orderBook ? orderBook.id : "", name: orderBook ? orderBook.name : "", price: orderBook ? salePrice(orderBook.price) : 0, ono: currentOrderNo, payMethod: payMethod });
   });
   var copyOrderBtn = document.getElementById("copyOrder");
   if(copyOrderBtn) copyOrderBtn.addEventListener("click", function(){
+    if(!checkEmail("sheet", true)) return;
     var text = orderEmailText(orderBook);
     var okMsg = orderLoc("toast_order_copied", "주문 내용 복사 완료! 네이버·Gmail·문자에 붙여 넣어 주세요");
     var failMsg = orderLoc("toast_order_copy_fail", "복사하지 못했습니다. 다시 시도해 주세요");
@@ -2169,13 +2289,84 @@ window.__onCatalogCart = function(items, ono){
     s.onerror = function(){ flush(false); };
     document.head.appendChild(s);
   }
-  function payappGoodName(name, ono){
-    var nm = String(name || "").replace(/\s+/g, " ").trim();
-    if(nm.length > 40) nm = nm.slice(0, 39) + "…";
-    return (nm || "전자책 주문") + (ono ? (" · " + ono) : "");
+  /* ---------- 페이앱 전송 데이터 (2026-12-29) ----------
+     goodname : 페이앱 '상품명' — 제목부 40자(기존부터 쓰던 안전 한도) 안에 가능한 만큼 전체 책 제목을 " / " 로 이어 넣고,
+                다 못 넣으면 앞에서부터 넣은 뒤 말줄임표와 권수("… 외 N권")를 붙인다. 끝에 " · 주문번호"(기존 형식 그대로).
+     memo     : 페이앱 '요청메모' — 판매자 관리자센터 결제현황 상세 모달의 '요청메모' 칸에 그대로 보인다.
+                "이메일: … / 주문번호: … / 책: 책1, 책2, …" (이메일 + 전체 책 제목 + 주문번호). 최대 200자.
+                (페이앱 문서: goodname·memo 에는 URI 주소를 넣을 수 없다 — 이메일 주소는 그대로 들어간다.)
+     var1     : 주문번호 (기존 그대로) · var2 : 받으실 이메일 (임의 변수 · API 문서상 최대 200자)
+     ※ 1회성 결제(payrequest)에는 구매자 이메일 전용 필드가 없다(recvemail 은 정기결제용 수신 이메일). */
+  var PAYAPP_GOODNAME_MAX = 40;
+  var PAYAPP_MEMO_MAX = 200;
+  function payappTitles(items){
+    var out = [], i, s;
+    items = items || [];
+    for(i = 0; i < items.length; i++){
+      s = String((items[i] && items[i].name) || "").replace(/\s+/g, " ").trim();
+      if(s) out.push(s);
+    }
+    return out;
+  }
+  function payappGoodName(items, ono){
+    var list = payappTitles(items);
+    var MAX = PAYAPP_GOODNAME_MAX;
+    var body;
+    if(!list.length){
+      body = orderLoc("payapp_good_default", "전자책 주문");
+    } else if(list.length === 1){
+      body = (list[0].length > MAX) ? (list[0].slice(0, MAX - 1) + "…") : list[0];
+    } else {
+      var full = list.join(" / ");
+      if(full.length <= MAX){
+        body = full;
+      } else {
+        /* 앞에서부터 온전히 들어가는 책 제목만 담고 남은 권수를 붙인다 → "책1 / 책2 … 외 1권" */
+        var more = function(n){ return " " + orderLoc("payapp_more_fmt", "외 {n}권").replace("{n}", n); };
+        var keep = 0, used = 0, i;
+        for(i = 0; i < list.length - 1; i++){
+          var add = (i ? 3 : 0) + list[i].length;
+          if(used + add <= MAX){ used += add; keep = i + 1; } else break;
+        }
+        body = "";
+        for(; keep >= 1; keep--){
+          var trial = list.slice(0, keep).join(" / ") + " …" + more(list.length - keep);
+          if(trial.length <= MAX){ body = trial; break; }
+        }
+        if(!body){
+          /* 첫 책 제목 하나도 40자를 넘을 때 — 앞부분을 줄이고 "… 외 N권" */
+          var tail = more(list.length - 1);
+          var budget = MAX - tail.length - 1;
+          body = (budget >= 4) ? (list[0].slice(0, budget) + "…" + tail) : (list[0].slice(0, MAX - 1) + "…");
+        }
+        if(body.length > MAX) body = body.slice(0, MAX - 1) + "…";
+      }
+    }
+    return body + (ono ? (" · " + ono) : "");
+  }
+  function payappMemo(items, ono, email){
+    var list = payappTitles(items);
+    var head = "이메일: " + (email || "(미입력)") + " / 주문번호: " + (ono || "(없음)") + " / 책: ";
+    var full = head + list.join(", ");
+    if(full.length <= PAYAPP_MEMO_MAX) return full;
+    var room = PAYAPP_MEMO_MAX - head.length;
+    var keep = [], used = 0, i;
+    for(i = 0; i < list.length; i++){
+      var add = (i ? 2 : 0) + list[i].length;
+      if(used + add <= room){ keep.push(list[i]); used += add; } else break;
+    }
+    var rest = list.length - keep.length;
+    var body = keep.join(", ");
+    if(!keep.length && list.length){
+      body = list[0].slice(0, Math.max(1, room - 1)) + "…";
+      rest = list.length - 1;
+    }
+    var out = head + body + (rest > 0 ? (" … 외 " + rest + "권") : "");
+    if(out.length > PAYAPP_MEMO_MAX) out = out.slice(0, PAYAPP_MEMO_MAX - 1) + "…";
+    return out;
   }
   /* 결제 완료 안내 페이지(https://ybbm.net/paid.html)가 읽을 '직전 주문' 기록 — '카드로 결제하기'를 누를 때 저장한다.
-     orderNo · title · price(결제 금액) · type(single/cart) · items([{id,name,price}]) */
+     orderNo · title · price(결제 금액) · type(single/cart) · items([{id,name,price}]) · email(받으실 이메일) */
   var LAST_ORDER_KEY = "ybbm_last_order_v1";
   function saveLastOrder(o){
     try{
@@ -2183,7 +2374,7 @@ window.__onCatalogCart = function(items, ono){
       localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(o));
     }catch(err){}
   }
-  function openPayApp(goodname, price, ono, surface){
+  function openPayApp(goodname, price, ono, surface, memo, email){
     if(!PAYAPP_READY || !(Number(price) > 0)) return;
     loadPayApp(function(ok){
       if(!ok || !window.PayApp){
@@ -2201,25 +2392,31 @@ window.__onCatalogCart = function(items, ono){
       P.setParam("smsuse", "n");
       P.setParam("charset", "utf-8");
       if(ono) P.setParam("var1", ono);
-      logStat("payapp_open", { surface: surface, price: Math.round(Number(price)), ono: ono || "" });
+      if(memo) P.setParam("memo", memo);
+      if(email) P.setParam("var2", email);
+      logStat("payapp_open", { surface: surface, price: Math.round(Number(price)), ono: ono || "", email: !!email, memo: !!memo });
       P.payrequest();
     });
   }
   if(shPayBtn) shPayBtn.addEventListener("click", function(){
     if(!orderBook) return;
+    if(!checkEmail("sheet", true)) return;
     var sp = salePrice(orderBook.price);
-    saveLastOrder({ orderNo: currentOrderNo, title: orderBook.name, price: sp, type: "single",
-                    items: [{ id: orderBook.id, name: orderBook.name, price: sp }] });
-    openPayApp(payappGoodName(orderBook.name, currentOrderNo), sp, currentOrderNo, "sheet");
+    var email = getBuyerEmail();
+    var items = [{ id: orderBook.id, name: orderBook.name, price: sp }];
+    saveLastOrder({ orderNo: currentOrderNo, title: orderBook.name, price: sp, type: "single", items: items, email: email });
+    openPayApp(payappGoodName(items, currentOrderNo), sp, currentOrderNo, "sheet", payappMemo(items, currentOrderNo, email), email);
   });
   if(ctPayBtn) ctPayBtn.addEventListener("click", function(){
     var items = cartItems();
     if(!items.length) return;
+    if(!checkEmail("cart", true)) return;
+    var email = getBuyerEmail();
     var nm = (items.length === 1) ? items[0].name : (items[0].name + " 외 " + (items.length - 1) + "권");
     var total = cartTotalSale(items);
-    saveLastOrder({ orderNo: cart.orderNo, title: nm, price: total, type: "cart",
-                    items: items.map(function(b){ return { id: b.id, name: b.name, price: salePrice(b.price) }; }) });
-    openPayApp(payappGoodName(nm, cart.orderNo), total, cart.orderNo, "cart");
+    var payItems = items.map(function(b){ return { id: b.id, name: b.name, price: salePrice(b.price) }; });
+    saveLastOrder({ orderNo: cart.orderNo, title: nm, price: total, type: "cart", items: payItems, email: email });
+    openPayApp(payappGoodName(payItems, cart.orderNo), total, cart.orderNo, "cart", payappMemo(payItems, cart.orderNo, email), email);
   });
   applyPayUi();
 
@@ -2351,6 +2548,8 @@ window.__onCatalogCart = function(items, ono){
     if(!cart.orderNo) cart.orderNo = newOrderNo();
     cartLastFocus = document.activeElement;
     cartOpen = true;
+    syncEmailInputs();
+    markEmailBad("cart", false);
     renderCart();
     cartSheet.classList.add("on");
     cartSheet.setAttribute("aria-hidden", "false");
@@ -2411,12 +2610,14 @@ window.__onCatalogCart = function(items, ono){
     if(ok) logStat("acct_copy", { surface: "cart" });
     markCartCopied(!!ok);
   });
-  if(cartOrderEmailEl) cartOrderEmailEl.addEventListener("click", function(){
+  if(cartOrderEmailEl) cartOrderEmailEl.addEventListener("click", function(e){
+    if(!checkEmail("cart", true)){ if(e) e.preventDefault(); return; }
     logStat("cart_email_order", { n: cart.ids.length, total: cartTotalSale(cartItems()), ono: cart.orderNo, payMethod: payMethod });
     showOrderToast(cartLoc("toast_order_mail", "메일 앱이 안 열리면 네이버·Gmail 앱에 붙여 넣어 보내세요 (wgec211@gmail.com)"));
     if(cart.clearAfter) clearCart(true);
   });
-  if(cartOrderSmsEl) cartOrderSmsEl.addEventListener("click", function(){
+  if(cartOrderSmsEl) cartOrderSmsEl.addEventListener("click", function(e){
+    if(!checkEmail("cart", true)){ if(e) e.preventDefault(); return; }
     logStat("cart_sms_order", { n: cart.ids.length, total: cartTotalSale(cartItems()), ono: cart.orderNo, payMethod: payMethod });
     if(cart.clearAfter) clearCart(true);
   });
@@ -2648,6 +2849,8 @@ window.__onCatalogCart = function(items, ono){
     currentOrderNo = newOrderNo();
     window.__orderNo = currentOrderNo;
     if(elOrderNo) elOrderNo.textContent = currentOrderNo;
+    syncEmailInputs();
+    markEmailBad("sheet", false);
     syncAddCartBtn();
     logStat("view", { id: b.id, name: b.name, grp: b.grp, no: b.no });
     lastFocus = document.activeElement;
