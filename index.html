@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>김열방저서, 강연일정</title>
+<title>김열방 저서 주문하기</title>
 <meta name="description" content="한결사 · 날개미디어가 펴낸 김열방 1,227권 · 김사라 44권 · 번역본 863권 · 전체 2,131권의 도서 목록. 표지 1,231종, 통합본 6권, 종이책 60종, 10% 할인가를 확인하고 이메일 wgec211@gmail.com 또는 문자로 주문할 수 있습니다.">
-<meta property="og:title" content="김열방저서, 강연일정">
+<meta property="og:title" content="김열방 저서 주문하기">
 <meta property="og:description" content="한결사 · 날개미디어가 펴낸 김열방 1,227권 · 김사라 44권 · 번역본 863권 · 전체 2,131권의 도서 목록. 표지 1,231종, 통합본 6권, 종이책 60종, 10% 할인가를 확인하고 이메일 wgec211@gmail.com 또는 문자로 주문할 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ybbm.net/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="김열방저서, 강연일정">
+<meta name="twitter:title" content="김열방 저서 주문하기">
 <meta name="twitter:description" content="한결사 · 날개미디어가 펴낸 김열방 1,227권 · 김사라 44권 · 번역본 863권 · 전체 2,131권의 도서 목록. 표지 1,231종, 통합본 6권, 종이책 60종, 10% 할인가를 확인하고 이메일 wgec211@gmail.com 또는 문자로 주문할 수 있습니다.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="/manifest.json">
@@ -237,11 +237,13 @@ p{margin:0}
 @media (max-width:480px){ .roles{font-size:13px;} .author-top{gap:12px;} }
 /* 2026-12-29 대표님 확정: 지은이 최종 프로필 문단 — 5줄 약력 바로 아래(전 폭) */
 .author-intro{margin:16px 0 0; padding-top:14px; border-top:1px solid rgba(24,24,27,.10); font-family:Hahmlet,"Noto Serif KR",serif; font-size:15px; line-height:1.76; color:#27272A; word-break:keep-all;}
-.author-meta{display:flex; flex-wrap:wrap; gap:4px 20px; margin:14px 0 0; padding-top:12px; border-top:1px solid rgba(24,24,27,.10); font-size:13.5px;}
-.author-meta > div{display:flex; gap:8px;}
-.author-meta dt{margin:0; color:var(--card-ink-2); font-weight:600;}
-.author-meta dd{margin:0;}
-.author-meta a{color:#18181B; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(24,24,27,.38); word-break:break-all;}
+/* 2026-12-29 대표님 지시: 지은이 카드 연락처 2×2 — 1줄 전화·사무장 / 2줄 사이트·메일 */
+.author-meta{display:grid; grid-template-columns:max-content max-content; justify-content:space-between; gap:5px 12px; margin:14px 0 0; padding-top:12px; border-top:1px solid rgba(24,24,27,.10); font-size:13.5px;}
+.author-meta > div{display:flex; align-items:baseline; gap:7px; min-width:0; white-space:nowrap;}
+.author-meta dt{margin:0; color:var(--card-ink-2); font-weight:600; white-space:nowrap;}
+.author-meta dd{margin:0; min-width:0;}
+.author-meta a{color:#18181B; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(24,24,27,.38); word-break:normal; white-space:nowrap;}
+@media (max-width:420px){ .author-meta{font-size:clamp(10.8px, 3vw, 12px); gap:5px 4px;} .author-meta > div{gap:4px;} html[lang="ko"] .author-meta{font-size:13px;} }
 @media (min-width:760px){
   .author-card{padding:24px;}
   .author-photo{width:46%; max-width:220px;}
@@ -866,8 +868,9 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
       <p class="author-intro">그는 20세에 길을 걷다 성령님을 만나 삶이 완전히 달라졌다. 그날 이후 전국과 세계 곳곳에서 복음을 전하며 수많은 집회를 인도해 왔다. 『성령님과 교제법』과 『김열방의 두뇌개발비법』 등 1,000권이 넘는 저서를 출간했으며, 그의 책은 9개 국어로 번역되어 국경을 넘어 전 세계 독자들의 영혼을 깨우고 있다. 현재 잠실목자교회 담임목사이자 전세계복음화운동본부 대표, 김열방의 책쓰기학교 대표, 천재협회 회장으로 섬기고 있다.</p>
       <dl class="author-meta">
         <div><dt>전화</dt><dd><a href="tel:+8224167869">02-416-7869</a></dd></div>
+        <div><dt>사무장</dt><dd><a href="tel:010-5445-3679">010-5445-3679</a></dd></div>
+        <div><dt>사이트</dt><dd><a href="https://ybbm.net">ybbm.net</a></dd></div>
         <div><dt>메일</dt><dd><a class="js-author-mail" href="mailto:wgec211@gmail.com">wgec211@gmail.com</a></dd></div>
-        <div><dt>홈페이지</dt><dd><a href="https://ybbm.net">ybbm.net</a></dd></div>
       </dl>
     </div>
   </section>

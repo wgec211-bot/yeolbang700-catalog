@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Книги Ким Ёльбана</title>
+<title>Заказать книги Ким Ёльбана</title>
 <meta name="description" content="Полный каталог книг Ким Ёльбана и Ким Сары: Ким Ёльбан 1 227 книг · Ким Сара 44 книг · переводы 863 · всего 2 131 книг, сборники и бумажные издания со скидкой 10%. Корейские издания (EPUB / PDF / печатная книга). Заказ по почте: wgec211@gmail.com">
-<meta property="og:title" content="Книги Ким Ёльбана">
+<meta property="og:title" content="Заказать книги Ким Ёльбана">
 <meta property="og:description" content="Полный каталог книг Ким Ёльбана и Ким Сары: Ким Ёльбан 1 227 книг · Ким Сара 44 книг · переводы 863 · всего 2 131 книг, сборники и бумажные издания со скидкой 10%. Корейские издания (EPUB / PDF / печатная книга). Заказ по почте: wgec211@gmail.com">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ybbm.net/ru/">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Книги Ким Ёльбана">
+<meta name="twitter:title" content="Заказать книги Ким Ёльбана">
 <meta name="twitter:description" content="Полный каталог книг Ким Ёльбана и Ким Сары: Ким Ёльбан 1 227 книг · Ким Сара 44 книг · переводы 863 · всего 2 131 книг, сборники и бумажные издания со скидкой 10%. Корейские издания (EPUB / PDF / печатная книга). Заказ по почте: wgec211@gmail.com">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="/manifest.json">
@@ -238,11 +238,13 @@ p{margin:0}
 @media (max-width:480px){ .roles{font-size:13px;} .author-top{gap:12px;} }
 /* 2026-12-29 대표님 확정: 지은이 최종 프로필 문단 — 5줄 약력 바로 아래(전 폭) */
 .author-intro{margin:16px 0 0; padding-top:14px; border-top:1px solid rgba(24,24,27,.10); font-family:Hahmlet,"Noto Serif","Noto Serif KR",serif; font-size:15px; line-height:1.76; color:#27272A; word-break:keep-all;}
-.author-meta{display:flex; flex-wrap:wrap; gap:4px 20px; margin:14px 0 0; padding-top:12px; border-top:1px solid rgba(24,24,27,.10); font-size:13.5px;}
-.author-meta > div{display:flex; gap:8px;}
-.author-meta dt{margin:0; color:var(--card-ink-2); font-weight:600;}
-.author-meta dd{margin:0;}
-.author-meta a{color:#18181B; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(24,24,27,.38); word-break:break-all;}
+/* 2026-12-29 대표님 지시: 지은이 카드 연락처 2×2 — 1줄 전화·사무장 / 2줄 사이트·메일 */
+.author-meta{display:grid; grid-template-columns:max-content max-content; justify-content:space-between; gap:5px 12px; margin:14px 0 0; padding-top:12px; border-top:1px solid rgba(24,24,27,.10); font-size:13.5px;}
+.author-meta > div{display:flex; align-items:baseline; gap:7px; min-width:0; white-space:nowrap;}
+.author-meta dt{margin:0; color:var(--card-ink-2); font-weight:600; white-space:nowrap;}
+.author-meta dd{margin:0; min-width:0;}
+.author-meta a{color:#18181B; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(24,24,27,.38); word-break:normal; white-space:nowrap;}
+@media (max-width:420px){ .author-meta{font-size:clamp(10.8px, 3vw, 12px); gap:5px 4px;} .author-meta > div{gap:4px;} html[lang="ko"] .author-meta{font-size:13px;} }
 @media (min-width:760px){
   .author-card{padding:24px;}
   .author-photo{width:46%; max-width:220px;}
@@ -868,8 +870,9 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
       <p class="author-intro">В двадцать лет, идя по дороге, он встретил Святого Духа, и его жизнь полностью изменилась. С того дня он проповедует Евангелие по всей Корее и в разных странах мира, проводя многочисленные собрания. Он издал более 1 000 книг, включая «성령님과 교제법» и «김열방의 두뇌개발비법»; его книги переведены на девять языков и, преодолевая границы, пробуждают души читателей по всему миру. Сегодня он служит старшим пастором церкви Чамсиль Мокча, президентом Всемирного движения евангелизации, директором школы писательского мастерства Ким Ёльбана и президентом Ассоциации гениев.</p>
       <dl class="author-meta">
         <div><dt>Телефон</dt><dd><a href="tel:+8224167869">02-416-7869</a></dd></div>
-        <div><dt>Почта</dt><dd><a class="js-author-mail" href="mailto:wgec211@gmail.com">wgec211@gmail.com</a></dd></div>
+        <div><dt>Менеджер</dt><dd><a href="tel:010-5445-3679">010-5445-3679</a></dd></div>
         <div><dt>Сайт</dt><dd><a href="https://ybbm.net">ybbm.net</a></dd></div>
+        <div><dt>Почта</dt><dd><a class="js-author-mail" href="mailto:wgec211@gmail.com">wgec211@gmail.com</a></dd></div>
       </dl>
     </div>
   </section>

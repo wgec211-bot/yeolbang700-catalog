@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>金列邦 书籍订购</title>
+<title>金列邦著作 订购</title>
 <meta name="description" content="金列邦、金莎拉著作目录 — 金列邦 1,227册 · 金莎拉 44册 · 翻译版 863册 · 共计 2,131册及合集、纸质书，全场9折。图书为韩文原版（EPUB / PDF / 纸质书）。通过邮件下单：wgec211@gmail.com">
-<meta property="og:title" content="金列邦 书籍订购">
+<meta property="og:title" content="金列邦著作 订购">
 <meta property="og:description" content="金列邦、金莎拉著作目录 — 金列邦 1,227册 · 金莎拉 44册 · 翻译版 863册 · 共计 2,131册及合集、纸质书，全场9折。图书为韩文原版（EPUB / PDF / 纸质书）。通过邮件下单：wgec211@gmail.com">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ybbm.net/zh/">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="金列邦 书籍订购">
+<meta name="twitter:title" content="金列邦著作 订购">
 <meta name="twitter:description" content="金列邦、金莎拉著作目录 — 金列邦 1,227册 · 金莎拉 44册 · 翻译版 863册 · 共计 2,131册及合集、纸质书，全场9折。图书为韩文原版（EPUB / PDF / 纸质书）。通过邮件下单：wgec211@gmail.com">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="/manifest.json">
@@ -238,11 +238,13 @@ p{margin:0}
 @media (max-width:480px){ .roles{font-size:13px;} .author-top{gap:12px;} }
 /* 2026-12-29 대표님 확정: 지은이 최종 프로필 문단 — 5줄 약력 바로 아래(전 폭) */
 .author-intro{margin:16px 0 0; padding-top:14px; border-top:1px solid rgba(24,24,27,.10); font-family:Hahmlet,"Noto Serif SC","Noto Serif KR",serif; font-size:15px; line-height:1.76; color:#27272A; word-break:keep-all;}
-.author-meta{display:flex; flex-wrap:wrap; gap:4px 20px; margin:14px 0 0; padding-top:12px; border-top:1px solid rgba(24,24,27,.10); font-size:13.5px;}
-.author-meta > div{display:flex; gap:8px;}
-.author-meta dt{margin:0; color:var(--card-ink-2); font-weight:600;}
-.author-meta dd{margin:0;}
-.author-meta a{color:#18181B; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(24,24,27,.38); word-break:break-all;}
+/* 2026-12-29 대표님 지시: 지은이 카드 연락처 2×2 — 1줄 전화·사무장 / 2줄 사이트·메일 */
+.author-meta{display:grid; grid-template-columns:max-content max-content; justify-content:space-between; gap:5px 12px; margin:14px 0 0; padding-top:12px; border-top:1px solid rgba(24,24,27,.10); font-size:13.5px;}
+.author-meta > div{display:flex; align-items:baseline; gap:7px; min-width:0; white-space:nowrap;}
+.author-meta dt{margin:0; color:var(--card-ink-2); font-weight:600; white-space:nowrap;}
+.author-meta dd{margin:0; min-width:0;}
+.author-meta a{color:#18181B; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(24,24,27,.38); word-break:normal; white-space:nowrap;}
+@media (max-width:420px){ .author-meta{font-size:clamp(10.8px, 3vw, 12px); gap:5px 4px;} .author-meta > div{gap:4px;} html[lang="ko"] .author-meta{font-size:13px;} }
 @media (min-width:760px){
   .author-card{padding:24px;}
   .author-photo{width:46%; max-width:220px;}
@@ -868,8 +870,9 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
       <p class="author-intro">他20岁时在行路途中遇见圣灵，生命从此彻底改变。那日以后，他奔走韩国与世界各地传扬福音，带领无数聚会。他出版了《성령님과 교제법》与《김열방의 두뇌개발비법》等1,000多部著作；他的书被译为9种语言，跨越国界，唤醒全世界读者的灵魂。如今他担任蚕室牧者教会主任牧师、全世界福音化运动本部代表、金列邦写作学校代表、天才协会会长。</p>
       <dl class="author-meta">
         <div><dt>电话</dt><dd><a href="tel:+8224167869">02-416-7869</a></dd></div>
-        <div><dt>邮箱</dt><dd><a class="js-author-mail" href="mailto:wgec211@gmail.com">wgec211@gmail.com</a></dd></div>
+        <div><dt>总务</dt><dd><a href="tel:010-5445-3679">010-5445-3679</a></dd></div>
         <div><dt>网站</dt><dd><a href="https://ybbm.net">ybbm.net</a></dd></div>
+        <div><dt>邮箱</dt><dd><a class="js-author-mail" href="mailto:wgec211@gmail.com">wgec211@gmail.com</a></dd></div>
       </dl>
     </div>
   </section>
