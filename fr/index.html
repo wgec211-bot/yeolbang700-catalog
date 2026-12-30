@@ -6,14 +6,21 @@
 <meta name="color-scheme" content="light dark">
 <title>Commander les livres de Kim Yeolbang</title>
 <meta name="description" content="Catalogue complet des livres de Kim Yeolbang et Kim Sara : Kim Yeolbang 1 236 livres · Kim Sara 44 livres · traductions 1 088 · 2 365 livres au total, recueils et brochés avec 10 % de réduction. Éditions coréennes (EPUB / PDF / broché). Commandes par e-mail : wgec211@gmail.com">
+<link rel="canonical" href="https://ybbm.net/fr/">
 <meta property="og:title" content="Commander les livres de Kim Yeolbang">
 <meta property="og:description" content="Catalogue complet des livres de Kim Yeolbang et Kim Sara : Kim Yeolbang 1 236 livres · Kim Sara 44 livres · traductions 1 088 · 2 365 livres au total, recueils et brochés avec 10 % de réduction. Éditions coréennes (EPUB / PDF / broché). Commandes par e-mail : wgec211@gmail.com">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ybbm.net/fr/">
+<meta property="og:site_name" content="Commander les livres de Kim Yeolbang">
 <meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ybbm.net/og-kim-yeolbang-books.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Commander les livres de Kim Yeolbang">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Commander les livres de Kim Yeolbang">
 <meta name="twitter:description" content="Catalogue complet des livres de Kim Yeolbang et Kim Sara : Kim Yeolbang 1 236 livres · Kim Sara 44 livres · traductions 1 088 · 2 365 livres au total, recueils et brochés avec 10 % de réduction. Éditions coréennes (EPUB / PDF / broché). Commandes par e-mail : wgec211@gmail.com">
+<meta name="twitter:image" content="https://ybbm.net/og-kim-yeolbang-books.jpg">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -1585,9 +1592,15 @@ window.__onCatalogCart = function(items, ono){
   };
 
   /* ---------- 표지 HTML ---------- */
+  /* 2026-12-30: 표지 대체 텍스트(alt) — 검색엔진(네이버 이미지 검색)·화면 낭독기용 '지은이 - 책제목'
+     (예: '김열방 - 성령님과 교제법', 번역본은 그 언어의 지은이 이름 그대로) */
+  function coverAlt(b){
+    var who = String(b.author || "").trim(), t = String(b.name || "").trim();
+    return (who ? who + " - " : "") + t;
+  }
   function coverHTML(b, eager){
     if(b.cover){
-      return '<div class="cover real"><img src="../' + esc(b.cover) + '" alt="" ' +
+      return '<div class="cover real"><img src="../' + esc(b.cover) + '" alt="' + esc(coverAlt(b)) + '" ' +
         (eager ? '' : 'loading="lazy" ') + 'decoding="async" width="320" height="453"></div>';
     }
     var p = b.pal;

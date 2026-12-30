@@ -1,0 +1,8 @@
+# ybbm.net robots.txt — 한결사 · 날개미디어 도서 카탈로그 (2026-12-30)
+User-agent: *
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://ybbm.net/sitemap.xml

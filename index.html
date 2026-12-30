@@ -6,14 +6,21 @@
 <meta name="color-scheme" content="light dark">
 <title>김열방 저서 주문하기</title>
 <meta name="description" content="한결사 · 날개미디어가 펴낸 김열방 1,236권 · 김사라 44권 · 번역본 1,088권 · 전체 2,365권의 도서 목록. 표지 1,240종, 통합본 6권, 종이책 60종, 10% 할인가를 확인하고 이메일 wgec211@gmail.com 또는 문자로 주문할 수 있습니다.">
+<link rel="canonical" href="https://ybbm.net/">
 <meta property="og:title" content="김열방 저서 주문하기">
 <meta property="og:description" content="한결사 · 날개미디어가 펴낸 김열방 1,236권 · 김사라 44권 · 번역본 1,088권 · 전체 2,365권의 도서 목록. 표지 1,240종, 통합본 6권, 종이책 60종, 10% 할인가를 확인하고 이메일 wgec211@gmail.com 또는 문자로 주문할 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ybbm.net/">
+<meta property="og:site_name" content="김열방 저서 주문하기">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ybbm.net/og-kim-yeolbang-books.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="김열방 저서 주문하기">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="김열방 저서 주문하기">
 <meta name="twitter:description" content="한결사 · 날개미디어가 펴낸 김열방 1,236권 · 김사라 44권 · 번역본 1,088권 · 전체 2,365권의 도서 목록. 표지 1,240종, 통합본 6권, 종이책 60종, 10% 할인가를 확인하고 이메일 wgec211@gmail.com 또는 문자로 주문할 수 있습니다.">
+<meta name="twitter:image" content="https://ybbm.net/og-kim-yeolbang-books.jpg">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -939,6 +946,7 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
   </div>
 
   <main>
+    <noscript><p><a href="https://ybbm.net/books.html">전체 도서 목록 보기 →</a></p></noscript>
     <ul class="grid" id="grid" aria-label="도서 목록"></ul>
     <section class="notices" id="noticeList" hidden aria-label="공지사항">
       <ul class="notice-cards" id="noticeCards"></ul>
@@ -1575,9 +1583,15 @@ window.__onCatalogCart = function(items, ono){
   };
 
   /* ---------- 표지 HTML ---------- */
+  /* 2026-12-30: 표지 대체 텍스트(alt) — 검색엔진(네이버 이미지 검색)·화면 낭독기용 '지은이 - 책제목'
+     (예: '김열방 - 성령님과 교제법', 번역본은 그 언어의 지은이 이름 그대로) */
+  function coverAlt(b){
+    var who = String(b.author || "").trim(), t = String(b.name || "").trim();
+    return (who ? who + " - " : "") + t;
+  }
   function coverHTML(b, eager){
     if(b.cover){
-      return '<div class="cover real"><img src="' + esc(b.cover) + '" alt="" ' +
+      return '<div class="cover real"><img src="' + esc(b.cover) + '" alt="' + esc(coverAlt(b)) + '" ' +
         (eager ? '' : 'loading="lazy" ') + 'decoding="async" width="320" height="453"></div>';
     }
     var p = b.pal;
