@@ -161,7 +161,7 @@ p{margin:0}
 [dir="rtl"] .orderlink:hover .arr{transform:scaleX(-1) translateX(2px);}
 [dir="rtl"] .orderlink:active .arr{transform:scaleX(-1) translateX(3px);}
 /* 2026-12-29: `주문확인 →` — 도서 목록 상단(#listCheck)은 텍스트 링크(.ordercheck) 그대로 누르면 「주문 확인 · 문의 안내」 공지 상세 시트가 열린다.
-   히어로의 #heroCheck 는 흰 바탕 · 골드 테두리(#DCC07A) 알약 버튼 — 글씨 #7E5A12 · 눌림 #FAEFD6. */
+   히어로의 #heroCheck 색은 2027-01-01 최종 확정(IMG_3200)으로 바뀌었다 — 아래 `.hero-actions .ordercheck` 참고(진한 골드 #8C6621 + 흰 글씨). */
 .ordercheck{display:inline-flex; align-items:baseline; gap:4px; flex:0 0 auto; min-height:44px; padding:11px 3px; margin:-11px -3px; border:0; border-radius:0; background:none; box-shadow:none; color:var(--gold); font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:-.01em; line-height:1.15; white-space:nowrap; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent;}
 .ordercheck .arr{display:inline-block; color:var(--gold); font-weight:700; transition:transform .18s ease;}
 .ordercheck:hover{color:#6B4D14; text-decoration:underline; text-underline-offset:3px;}
@@ -170,10 +170,12 @@ p{margin:0}
 .ordercheck:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px;}
 [dir="rtl"] .ordercheck .arr{transform:scaleX(-1);}
 [dir="rtl"] .ordercheck:hover .arr{transform:scaleX(-1) translateX(2px);}
-.hero-actions .ordercheck{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:32px; padding:6px 13px; margin:0; border:1px solid #DCC07A; border-radius:999px; background:#FFFFFF; box-shadow:none; color:#7E5A12; font-size:13px; font-weight:700; line-height:1.15; text-decoration:none;}
-.hero-actions .ordercheck .arr{color:#7E5A12;}
-.hero-actions .ordercheck:hover{background:#FAEFD6; color:#7E5A12; text-decoration:none;}
-.hero-actions .ordercheck:active{background:#FAEFD6; color:#7E5A12;}
+/* 2027-01-01 대표님 최종 확정(IMG_3200): 히어로 #heroCheck(주문확인 →) = 진한 골드 #8C6621 바탕 + 흰 글씨 #FFFFFF · 누름 #735318.
+   (목록 상단 #listCheck 는 지금처럼 텍스트 링크 그대로) */
+.hero-actions .ordercheck{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:32px; padding:6px 13px; margin:0; border:1px solid #8C6621; border-radius:999px; background:#8C6621; box-shadow:none; color:#FFFFFF; font-size:13px; font-weight:700; line-height:1.15; text-decoration:none;}
+.hero-actions .ordercheck .arr{color:#FFFFFF;}
+.hero-actions .ordercheck:hover{background:#7E5A12; border-color:#7E5A12; color:#FFFFFF; text-decoration:none;}
+.hero-actions .ordercheck:active{background:#735318; border-color:#735318; color:#FFFFFF;}
 .hero-actions .ordercheck:focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:999px;}
 [dir="rtl"] .hero-actions .ordercheck .arr{transform:scaleX(-1);}
 [dir="rtl"] .hero-actions .ordercheck:hover .arr,[dir="rtl"] .hero-actions .ordercheck:active .arr{transform:scaleX(-1) translateX(2px);}
@@ -207,13 +209,16 @@ p{margin:0}
   border:1px solid transparent; border-radius:23px; color:#18181B; font-size:14.5px; font-weight:800;
   letter-spacing:-.02em; white-space:nowrap; text-shadow:none;
 }
+/* 2027-01-01 대표님 최종 확정(IMG_3200 '그래도 강해. 진골드를 주문확인에 넣고 강연장면은 옆과 동일 색으로 제작해'):
+   · 주문하기 → (#heroOrder) = 딥 네이비 #1E2440 + 골드 글씨 #F3D998
+   · 주문확인 → (#heroCheck) = 진한 골드 #8C6621 + 흰 글씨 #FFFFFF (예전 강연장면 색) · 누름 #735318
+   · 강연장면 · 강사초청 · 공지사항 (3개 모두) = 연한 크림 골드 #FAEFD6 / #7E5A12 / #DCC07A 로 통일 */
+.gtabs.herobtns .hbtn[data-hero="stage"],
 .gtabs.herobtns .hbtn[data-hero="notice"],
 .gtabs.herobtns .hbtn[data-hero="invite"]{background:#FAEFD6; color:#7E5A12; border-color:#DCC07A; box-shadow:0 2px 6px -3px rgba(126,90,18,.22), inset 0 1px 0 rgba(255,255,255,.70);}
-/* 2027-01-01 대표님 확정(IMG_3199 · '진한 골드는 집회장면'): 왼쪽 `강연장면` = 진한 골드(#8C6621) 바탕 + 흰 글씨(예전 주문하기 색) */
-.gtabs.herobtns .hbtn[data-hero="stage"]{background:#8C6621; color:#FFFFFF; border-color:#8C6621; box-shadow:0 2px 6px -3px rgba(140,102,33,.34), inset 0 1px 0 rgba(255,255,255,.10);}
+.gtabs.herobtns .hbtn[data-hero="stage"]:active,
 .gtabs.herobtns .hbtn[data-hero="notice"]:active,
 .gtabs.herobtns .hbtn[data-hero="invite"]:active{background:#F4E3BF;}
-.gtabs.herobtns .hbtn[data-hero="stage"]:active{background:#735318; border-color:#735318;}
 .gtabs.herobtns .hbtn:active{transform:translateY(1px);}
 .gtabs.herobtns .hbtn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
 .head-rule{max-width:1080px; margin:15px auto 0; padding:0 18px;}
