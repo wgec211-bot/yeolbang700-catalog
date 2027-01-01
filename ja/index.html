@@ -245,14 +245,14 @@ p{margin:0}
 .author-top{display:flex; gap:16px; align-items:flex-start;}
 .author-photo{flex:0 0 auto; width:40%; max-width:196px; height:auto; border-radius:10px; border:1px solid rgba(24,24,27,.10); box-shadow:0 4px 14px rgba(0,0,0,.10);}
 .author-info{min-width:0; flex:1;}
-.author-info .kicker{color:#8C6621; letter-spacing:.05em;}
-.author-info h2{margin:2px 0 0; font-family:Hahmlet,"Noto Serif JP","Noto Serif KR",serif; font-weight:800; font-size:clamp(30px, 7.4vw, 42px); line-height:1.12; letter-spacing:-.01em; color:#18181B;}
+.author-info h2{margin:0; font-family:Hahmlet,"Noto Serif JP","Noto Serif KR",serif; font-weight:800; font-size:clamp(30px, 7.4vw, 42px); line-height:1.12; letter-spacing:-.01em; color:#18181B;}
 .roles{list-style:none; margin:12px 0 0; padding:0; font-size:13.5px; line-height:1.66; color:#3F3F46; word-break:keep-all;}
 /* 5줄 약력 마지막 줄(천재협회 회장, 저술가) — 2026-12-28 최종 개정: 저서 권수 숫자 제외 */
 @media (max-width:480px){ .roles{font-size:13px;} .author-top{gap:12px;} }
 /* 2026-12-29 대표님 확정: 지은이 최종 프로필 문단 — 5줄 약력 바로 아래(전 폭) */
-.author-intro{margin:16px 0 0; padding-top:14px; border-top:1px solid rgba(24,24,27,.10); font-family:Hahmlet,"Noto Serif JP","Noto Serif KR",serif; font-size:15px; line-height:1.76; color:#27272A; word-break:keep-all;}
-/* 2026-12-29 대표님 지시: 지은이 카드 연락처 2×2 — 1줄 전화·사무장 / 2줄 사이트·메일 */
+/* 2027-01-01 대표님 지시(IMG_3232): 폰트 조금 더 크게 + 줄 간격 조금 붙임 — 15px/1.76 → 16px/1.6 */
+.author-intro{margin:16px 0 0; padding-top:14px; border-top:1px solid rgba(24,24,27,.10); font-family:Hahmlet,"Noto Serif JP","Noto Serif KR",serif; font-size:16px; line-height:1.6; color:#27272A; word-break:keep-all;}
+/* 2026-12-29 대표님 지시: 지은이 카드 연락처 2×2 — 1줄 전화·문자 / 2줄 사이트·메일 (2027-01-01 사무장 → 문자, sms: 링크) */
 .author-meta{display:grid; grid-template-columns:max-content max-content; justify-content:space-between; gap:5px 12px; margin:14px 0 0; padding-top:12px; border-top:1px solid rgba(24,24,27,.10); font-size:13.5px;}
 .author-meta > div{display:flex; align-items:baseline; gap:7px; min-width:0; white-space:nowrap;}
 .author-meta dt{margin:0; color:var(--card-ink-2); font-weight:600; white-space:nowrap;}
@@ -262,7 +262,7 @@ p{margin:0}
 @media (min-width:760px){
   .author-card{padding:24px;}
   .author-photo{width:46%; max-width:220px;}
-  .author-intro{font-size:16px; line-height:1.8;}
+  .author-intro{font-size:17px; line-height:1.62;}
 }
 
 /* ---------- 찾기 · 고르기 (붙박이 머리띠) ---------- */
@@ -908,7 +908,6 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
       <div class="author-top">
         <img class="author-photo" src="../author_profile.jpg?v=20261223b" alt="著者キム・ヨルバンのプロフィール写真" width="1000" height="1282">
         <div class="author-info">
-          <p class="kicker">著者</p>
           <h2>キム・ヨルバン</h2>
           <ul class="roles">
             <li>蚕室（チャムシル）モクチャ教会 主任牧師</li>
@@ -922,7 +921,7 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
       <p class="author-intro">20歳のとき、道を歩いている中で聖霊に出会い、人生はすっかり変えられた。その日以来、全国と世界の各地で福音を伝え、数多くの集会を導いてきた。『성령님과 교제법』と『김열방의 두뇌개발비법』など1,000冊を超える著書を出版し、その本は9か国語に翻訳されて国境を越え、世界中の読者の魂を目覚めさせている。現在は蚕室（チャムシル）モクチャ教会 主任牧師であり、全世界福音化運動本部 代表、キム・ヨルバンの執筆学校 代表、天才協会 会長を務めている。</p>
       <dl class="author-meta">
         <div><dt>電話</dt><dd><a href="tel:+8224167869">02-416-7869</a></dd></div>
-        <div><dt>事務長</dt><dd><a href="tel:010-5445-3679">010-5445-3679</a></dd></div>
+        <div><dt>SMS</dt><dd><a href="sms:01054453679">010-5445-3679</a></dd></div>
         <div><dt>サイト</dt><dd><a href="https://ybbm.net">ybbm.net</a></dd></div>
         <div><dt>メール</dt><dd><a class="js-author-mail" href="mailto:wgec211@gmail.com">wgec211@gmail.com</a></dd></div>
       </dl>
