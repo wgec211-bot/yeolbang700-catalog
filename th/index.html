@@ -116,11 +116,25 @@ p{margin:0}
 
 /* ---------- 머리말 (도록의 판권 머리) ---------- */
 .mast{max-width:1080px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 18px 0;}
-.mast-row{display:flex; align-items:center; gap:10px;}
+.mast-row{display:flex; align-items:flex-start; gap:10px;}
 /* 상단 로고 — 비둘기+앤티크 골드 지구본(투명 PNG)을 딥 로열 퍼플 원형 배지 위에 띄운다 */
 .seal{display:inline-grid; place-items:center; flex:0 0 auto; width:72px; height:72px; border-radius:16px; padding:6px; background:#2B213E; box-shadow:0 4px 12px rgba(0,0,0,.12);}
 .seal img{display:block; width:60px; height:60px; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.32));}
 .eyebrow{font-size:12.5px; letter-spacing:.02em; color:var(--ink-2); font-weight:500;}
+/* ---------- 히어로 상단 책 검색창 (2027-01-02) — 로고 오른쪽 · `출판사 도서 카탈로그` 부제 아래 ----------
+   상단 알약 버튼(강연장면·강사초청·공지사항)과 같은 크림(#FFFBF2)+연골드(#DCC07A) 알약.
+   입력하면 아래쪽 기존 검색창(#q)과 실시간 양방향 동기화, Enter 시 결과(#controls)로 부드럽게 스크롤. */
+.mast-lead{display:flex; flex-direction:column; gap:4px; flex:1 1 0; min-width:0; max-width:420px;}
+.topsearch{position:relative; display:flex; align-items:center; min-width:0; margin:0;}
+.topsearch .ts-lens{position:absolute; inset-inline-start:13px; top:50%; width:17px; height:17px; margin-top:-8.5px; color:#8C6621; pointer-events:none;}
+.topsearch input{display:block; width:100%; min-width:0; height:44px; margin:0; padding-block:0; padding-inline-start:36px; padding-inline-end:44px; border:1px solid #DCC07A; border-radius:999px; background:#FFFBF2; color:#2B2110; font:inherit; font-size:16px; font-weight:600; letter-spacing:-.01em; line-height:1.2; outline:none; -webkit-appearance:none; appearance:none; box-shadow:0 2px 6px -3px rgba(126,90,18,.22), inset 0 1px 0 rgba(255,255,255,.70);}
+.topsearch input::placeholder{color:#7E5A12; font-weight:600; opacity:1;}
+.topsearch input::-webkit-search-cancel-button{display:none;}
+.topsearch input:focus{border-color:#8C6621; background:#FFFDF8; box-shadow:0 0 0 3px var(--focus);}
+.topsearch .ts-clear{position:absolute; inset-inline-end:0; top:0; width:44px; height:44px; padding:0; border:0; border-radius:999px; background:none; color:#7E5A12; display:grid; place-items:center; cursor:pointer;}
+.topsearch .ts-clear:active{opacity:.6;}
+.topsearch .ts-clear:focus-visible{outline:2px solid var(--gold); outline-offset:-2px;}
+@media (max-width:360px){ .mast-row{gap:8px;} .topsearch .ts-lens{inset-inline-start:11px;} .topsearch input{padding-inline-start:32px; padding-inline-end:40px;} }
 .mast h1{
   margin:14px 0 0;
   font-family:Hahmlet,"Noto Serif Thai","Noto Serif KR",serif;
@@ -869,7 +883,16 @@ html:not([lang="ko"]) .gtabs.herobtns .hbtn{font-size:12.5px; padding:0 4px; let
     <div class="mast-util"><button type="button" class="minipill" id="installBtn">ติดตั้งแอป</button><nav class="langpick" id="langpick" aria-label="Language"><button type="button" class="langpick-btn" id="langpickBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langpickMenu"><svg class="lp-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="lp-cur">ภาษาไทย</span><svg class="lp-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="langpick-menu" id="langpickMenu" role="listbox" aria-label="Language" hidden><li role="none"><a role="option" href="../" lang="ko" hreflang="ko"><span class="lp-native">한국어</span><span class="lp-code">KO</span></a></li><li role="none"><a role="option" href="../en/" lang="en" hreflang="en"><span class="lp-native">English</span><span class="lp-code">EN</span></a></li><li role="none"><a role="option" href="../ja/" lang="ja" hreflang="ja"><span class="lp-native">日本語</span><span class="lp-code">JA</span></a></li><li role="none"><a role="option" href="../zh/" lang="zh-Hans" hreflang="zh-Hans"><span class="lp-native">中文（简体）</span><span class="lp-code">ZH</span></a></li><li role="none"><a role="option" href="../ru/" lang="ru" hreflang="ru"><span class="lp-native">Русский</span><span class="lp-code">RU</span></a></li><li role="none"><a role="option" href="../he/" lang="he" hreflang="he"><span class="lp-native">עברית</span><span class="lp-code">HE</span></a></li><li role="none"><a role="option" href="../es/" lang="es" hreflang="es"><span class="lp-native">Español</span><span class="lp-code">ES</span></a></li><li role="none"><a role="option" href="../pt/" lang="pt" hreflang="pt"><span class="lp-native">Português</span><span class="lp-code">PT</span></a></li><li role="none"><a role="option" href="../fr/" lang="fr" hreflang="fr"><span class="lp-native">Français</span><span class="lp-code">FR</span></a></li><li role="none"><a role="option" href="../de/" lang="de" hreflang="de"><span class="lp-native">Deutsch</span><span class="lp-code">DE</span></a></li><li role="none"><a role="option" href="../vi/" lang="vi" hreflang="vi"><span class="lp-native">Tiếng Việt</span><span class="lp-code">VI</span></a></li><li role="none"><a role="option" href="../id/" lang="id" hreflang="id"><span class="lp-native">Bahasa Indonesia</span><span class="lp-code">ID</span></a></li><li role="none"><a role="option" href="./" lang="th" hreflang="th" aria-selected="true"><span class="lp-native">ภาษาไทย</span><span class="lp-code">TH</span></a></li></ul></nav></div>
     <div class="mast-row">
       <span class="seal" aria-hidden="true"><img src="../logo_globe.png" alt="" width="60" height="60"></span>
-      <span class="eyebrow">แคตตาล็อกหนังสือ</span>
+      <div class="mast-lead">
+        <span class="eyebrow">แคตตาล็อกหนังสือ</span>
+        <form class="topsearch" id="topSearchForm" role="search" action="#" novalidate>
+          <svg class="ts-lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <input id="topQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ค้นหาหนังสือ" aria-label="ค้นหาหนังสือ">
+          <button type="button" class="ts-clear" id="topClear" aria-label="ล้างการค้นหา" hidden>
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+      </div>
     </div>
     <h1>สั่งซื้อหนังสือของคิม ยอลบัง</h1>
     <div class="counts">
@@ -1651,6 +1674,10 @@ window.__onCatalogCart = function(items, ono){
   var countEl = document.getElementById("countline");
   var qEl = document.getElementById("q");
   var clearEl = document.getElementById("clear");
+  /* 2027-01-02: 히어로 상단 책 검색창(#topQ) — 아래쪽 검색창(#q)과 양방향 동기화 · Enter 시 결과로 스크롤 */
+  var topSearchForm = document.getElementById("topSearchForm");
+  var topQEl = document.getElementById("topQ");
+  var topClearEl = document.getElementById("topClear");
   var chipsEl = document.getElementById("chips");
   var subChipsEl = document.getElementById("subChips");
   var topicChipsEl = document.getElementById("topicChips");
@@ -1859,17 +1886,52 @@ window.__onCatalogCart = function(items, ono){
 
   /* ---------- 입력 · 고르기 ---------- */
   var qTimer = null;
-  qEl.addEventListener("input", function(){
-    clearEl.hidden = qEl.value.length === 0;
+  function syncSearchBoxes(src){
+    /* 상단(#topQ) ↔ 아래쪽(#q) 검색창 값과 지우기 버튼(×)을 항상 같게 맞춘다 */
+    var v = (src === "top" && topQEl) ? topQEl.value : qEl.value;
+    if(topQEl && topQEl.value !== v) topQEl.value = v;
+    if(qEl.value !== v) qEl.value = v;
+    clearEl.hidden = v.length === 0;
+    if(topClearEl) topClearEl.hidden = v.length === 0;
+    return v;
+  }
+  function applyQuery(v){
     if(qTimer) clearTimeout(qTimer);
     qTimer = setTimeout(function(){
-      if(state.filter === "notice" && qEl.value.length > 0){ state.filter = "all"; syncChips(); }
-      state.q = qEl.value; state.shown = PAGE; render();
+      if(state.filter === "notice" && v.length > 0){ state.filter = "all"; syncChips(); }
+      state.q = v; state.shown = PAGE; render();
     }, 110);
-  });
-  clearEl.addEventListener("click", function(){
-    qEl.value = ""; clearEl.hidden = true; state.q = ""; state.shown = PAGE; render(); qEl.focus();
-  });
+  }
+  function resetQueryValues(){
+    if(topQEl) topQEl.value = "";
+    qEl.value = ""; clearEl.hidden = true;
+    if(topClearEl) topClearEl.hidden = true;
+    state.q = ""; state.shown = PAGE;
+  }
+  function clearQuery(){ resetQueryValues(); render(); }
+  function goTopSearchResults(){
+    /* 상단 검색창 Enter / 키보드 검색 버튼 — 키보드를 닫고 도서 검색 결과(#controls)로 부드럽게 스크롤 */
+    try{ if(topQEl) topQEl.blur(); }catch(e){}
+    var target = document.getElementById("controls");
+    if(!target) return;
+    if(target.scrollIntoView) target.scrollIntoView({behavior:"smooth", block:"start"});
+    else window.scrollTo(0, target.getBoundingClientRect().top + (window.pageYOffset || 0));
+    logStat("top_search_go", {});
+  }
+  qEl.addEventListener("input", function(){ applyQuery(syncSearchBoxes("bottom")); });
+  clearEl.addEventListener("click", function(){ clearQuery(); qEl.focus(); });
+  if(topQEl){
+    topQEl.addEventListener("input", function(){ applyQuery(syncSearchBoxes("top")); });
+    topQEl.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.keyCode === 13){ e.preventDefault(); goTopSearchResults(); }
+    });
+  }
+  if(topClearEl){
+    topClearEl.addEventListener("click", function(){ clearQuery(); if(topQEl) topQEl.focus(); });
+  }
+  if(topSearchForm){
+    topSearchForm.addEventListener("submit", function(e){ e.preventDefault(); goTopSearchResults(); });
+  }
   chipsEl.addEventListener("click", function(e){
     var btn = e.target.closest(".chip");
     if(!btn) return;
@@ -2099,7 +2161,7 @@ window.__onCatalogCart = function(items, ono){
     state.shown += PAGE; render();
   });
   document.getElementById("emptyReset").addEventListener("click", function(){
-    qEl.value = ""; clearEl.hidden = true; state.q = ""; state.tlang = "all"; state.topic = "all"; state.shown = PAGE;
+    resetQueryValues(); state.tlang = "all"; state.topic = "all";
     state.filter = state.grp === "s" ? "sara" : state.grp === "all" ? "all" : "kim";
     syncChips();
     render();
